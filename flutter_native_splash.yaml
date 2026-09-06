@@ -1,0 +1,11 @@
+flutter_native_splash:
+  color: "#000000"
+  image: "assets/images/movies_logo_for_splash_native.png"
+  android: true
+  ios: true
+
+  android_12:
+    image: "assets/images/movies_logo_for_splash_native.png"
+    color: "#000000"
+
+
