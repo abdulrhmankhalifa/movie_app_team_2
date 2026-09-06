@@ -5,8 +5,15 @@ import 'package:flutter/widgets.dart';
 class Assets {
   Assets._();
 
-  static const $AssetsImagesGen images = $AssetsImagesGen();
-  static const $AssetsProfileGen profile = $AssetsProfileGen();
+  static const $AssetsAssetsGen assets = $AssetsAssetsGen();
+  static const $AssetsLibGen lib = $AssetsLibGen();
+}
+
+class $AssetsAssetsGen {
+  const $AssetsAssetsGen();
+
+  final $AssetsImagesGen images = const $AssetsImagesGen();
+  final $AssetsProfileGen profile = const $AssetsProfileGen();
 }
 
 class $AssetsImagesGen {
@@ -80,6 +87,31 @@ class $AssetsProfileGen {
   final AssetGenImage profileImage9 = const AssetGenImage(
     'assets/profile/profile_image_9.png',
   );
+}
+
+class $AssetsLibGen {
+  const $AssetsLibGen();
+
+  final $AssetsFeaturesGen features = const $AssetsFeaturesGen();
+}
+
+class $AssetsFeaturesGen {
+  const $AssetsFeaturesGen();
+
+  final $AssetsOnboardingGen onboarding = const $AssetsOnboardingGen();
+}
+
+class $AssetsOnboardingGen {
+  const $AssetsOnboardingGen();
+
+  final $AssetsUiGen ui = const $AssetsUiGen();
+}
+
+class $AssetsUiGen {
+  const $AssetsUiGen();
+
+  final String onboardingScreen =
+      'lib/features/onboarding/ui/onboarding_screen.dart';
 }
 
 class AssetGenImage {
