@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:movies_app/core/assets/splash_assets.dart';
-import 'package:movies_app/core/routes/app_router.dart';
 import 'package:movies_app/core/theme/app_theme.dart';
+
+import '../../../core/routes/app_router.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -10,13 +11,35 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> {
+class _SplashScreenState extends State<SplashScreen>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _animation;
+
   @override
   void initState() {
     super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2000),
+    );
+
+    _animation = CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeOutCubic,
+    );
+
+    _controller.forward();
+
     Future.delayed(const Duration(seconds: 3), () {
       Navigator.pushReplacement(context, AppRouter.onboarding);
     });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
   }
 
   @override
@@ -26,12 +49,8 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Spacer(),
-            Image.asset(
-              SplashAssets.splashLogo,
-              width: MediaQuery.of(context).size.width * 0.27,
-              height: MediaQuery.of(context).size.height * 0.13,
-            ),
+            const Spacer(),
+            buildSplashLogo(),
             const Spacer(),
             Image.asset(
               SplashAssets.routeLogo,
@@ -42,8 +61,22 @@ class _SplashScreenState extends State<SplashScreen> {
               'Supervised by Mohamed Nabil',
               style: AppTheme.appTheme.textTheme.labelLarge,
             ),
-            SizedBox(height: 22),
+            const SizedBox(height: 22),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget buildSplashLogo() {
+    return ScaleTransition(
+      scale: Tween<double>(begin: 0.3, end: 1.0).animate(_animation),
+      child: FadeTransition(
+        opacity: _animation,
+        child: SizedBox(
+          width: MediaQuery.of(context).size.width * 0.27,
+          height: MediaQuery.of(context).size.height * 0.13,
+          child: Image.asset(SplashAssets.splashLogo),
         ),
       ),
     );
