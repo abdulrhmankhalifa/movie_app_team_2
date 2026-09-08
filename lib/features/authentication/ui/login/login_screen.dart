@@ -70,7 +70,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 CustomElevatedButton(
                   text: 'Login With Google',
                   onPressed: () {},
-                  icon: Image.asset(AuthAssets.logoGoogle),
+                  icon: Image.asset(AuthAssets.Icongoogle),
                 ),
                 SizedBox(height: 33),
                 LanguageToggle(),

@@ -12,7 +12,8 @@ abstract final class AppColors {
 
   /// white color with 60% opacity
   static const Color white60Opacity = Color(0x99FFFFFF);
-
+  // gray color
+  static const Color gray = Color(0xff282A28);
   ///red color
   static const Color red = Color(0xFFE82626);
 

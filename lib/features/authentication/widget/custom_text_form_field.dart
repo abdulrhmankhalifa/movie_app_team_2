@@ -7,7 +7,7 @@ class CustomTextFormField extends StatelessWidget {
   final Icon? icon;
   final Icon ? passwordIcon;
 
-  const CustomTextFormField({
+  const CustomTextFormField({super.key,
     required this.hintText ,
     required this.icon,
     this.passwordIcon
