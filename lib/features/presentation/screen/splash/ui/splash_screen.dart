@@ -15,7 +15,7 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
     Future.delayed(const Duration(seconds: 3), () {
-      Navigator.pushReplacement(context, AppRouter.onboarding);
+      Navigator.pushReplacement(context, AppRouter.loginScreen);
     });
   }
 

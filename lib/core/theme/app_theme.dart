@@ -44,7 +44,7 @@ abstract final class AppTheme {
         ),
       ),
 
-      dividerTheme: DividerThemeData(thickness: 1, color: AppColors.onPrimary),
+      dividerTheme : DividerThemeData(thickness: 1, color: AppColors.onPrimary),
       textTheme: const TextTheme(
         ///title on onboarding screen in first page
         bodyLarge: TextStyle(
@@ -95,6 +95,7 @@ abstract final class AppTheme {
           color: AppColors.white,
         ),
       ),
+
     );
   }
 }

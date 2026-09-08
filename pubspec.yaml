@@ -36,7 +36,7 @@ flutter:
   assets:
     - assets/images/
     - assets/profile/
-    - lib/features/onboarding/ui/
+#    - lib/features/onboarding/ui/
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
