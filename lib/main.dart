@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:movies_app/features/splash/ui/splash_screen.dart';
 
 import 'core/theme/app_theme.dart';
-import 'features/splash/ui/splash_screen.dart';
 
 void main() {
   runApp(const MyApp());
