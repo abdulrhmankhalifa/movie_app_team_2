@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movies_app/core/assets/onboarding_assets.dart';
+import 'package:movies_app/core/routes/app_router.dart';
 import 'package:movies_app/core/theme/app_theme.dart';
 import 'package:movies_app/core/theme/colors.dart';
 import 'package:movies_app/features/onboarding/ui/widgets/custom_elevated_button_onboarding.dart';
@@ -11,9 +12,10 @@ class OnboardingScreenOne extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomWidgetOnboarding(
+      colorGradient: AppColors.darkBlack,
       image: OnboardingAssets.onboardingImage1,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        // crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisAlignment: MainAxisAlignment.end,
         children: [CustomBottomCardOnboarding()],
       ),
@@ -65,7 +67,10 @@ class CustomBottomCardOnboarding extends StatelessWidget {
 
             CustomElevatedButtonOnboarding(
               colorSide: AppColors.onPrimary,
-              onpressed: () {},
+              onpressed: () => Navigator.pushReplacement(
+                context,
+                AppRouter.onboardingScreenTwo,
+              ),
               textButton: "Explore Now",
               textStyle: AppTheme.appTheme.textTheme.titleMedium!.copyWith(
                 fontWeight: FontWeight.w600,

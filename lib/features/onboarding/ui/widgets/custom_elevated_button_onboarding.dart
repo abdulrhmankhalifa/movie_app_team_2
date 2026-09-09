@@ -8,12 +8,14 @@ class CustomElevatedButtonOnboarding extends StatelessWidget {
     required this.textStyle,
     this.backgroundColorButton,
     required this.colorSide,
+    this.textColor,
   });
   final String textButton;
   final Function() onpressed;
   final TextStyle textStyle;
   Color? backgroundColorButton;
   final Color colorSide;
+  Color? textColor;
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
@@ -29,7 +31,7 @@ class CustomElevatedButtonOnboarding extends StatelessWidget {
 
         textStyle: textStyle,
       ),
-      child: Text(textButton),
+      child: Text(textButton, style: TextStyle(color: textColor)),
     );
   }
 }

@@ -1,23 +1,39 @@
 import 'package:flutter/material.dart';
-import 'package:movies_app/core/assets/onboarding_assets.dart';
 
 class CustomWidgetOnboarding extends StatelessWidget {
-  const new({super.key, required this.child, required this.image});
+  const CustomWidgetOnboarding({
+    super.key,
+    required this.child,
+    required this.image,
+    required this.colorGradient,
+  });
+
   final Widget child;
   final String image;
+  final Color colorGradient;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
-          image: DecorationImage(
-            opacity: 0.5,
-            image: AssetImage(image),
-            fit: BoxFit.fill,
-          ),
+          image: DecorationImage(image: AssetImage(image), fit: BoxFit.fill),
         ),
-
-        child: child,
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Colors.white.withOpacity(0.5),
+                colorGradient.withOpacity(0.0),
+                colorGradient,
+              ],
+              stops: [0.0, 0.2, 1.0],
+            ),
+          ),
+          child: child,
+        ),
       ),
     );
   }
