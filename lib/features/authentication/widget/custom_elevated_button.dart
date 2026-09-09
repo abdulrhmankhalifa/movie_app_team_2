@@ -12,29 +12,37 @@ class CustomElevatedButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton(
-      style: ElevatedButton.styleFrom(
-        padding: EdgeInsets.symmetric(horizontal: 19),
-        fixedSize: Size(392, 50),
-        elevation: 1,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-      ),
-
-      ///! I will leave it like thisfor now so the button’s appearance is visible.
-      onPressed: onPressed ?? () {},
-
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (icon != null) icon!,
-          const SizedBox(width: 8),
-          Text(
-            text!,
-            style: AppTheme.appTheme.textTheme.labelMedium!.copyWith(
-              color: AppColors.gray,
-            ),
+    return Container(
+      margin: EdgeInsets.symmetric(horizontal: 16),
+      width: double.infinity,
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          padding: EdgeInsets.symmetric(horizontal: 19),
+          elevation: 1,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(15),
           ),
-        ],
+        ),
+
+        ///! I will leave it like thisfor now so the button’s appearance is visible.
+        onPressed: onPressed ?? () {},
+
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 16.0),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (icon != null) icon!,
+              const SizedBox(width: 8),
+              Text(
+                text!,
+                style: AppTheme.appTheme.textTheme.labelMedium!.copyWith(
+                  color: AppColors.gray,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

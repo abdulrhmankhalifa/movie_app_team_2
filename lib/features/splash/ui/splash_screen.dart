@@ -50,17 +50,10 @@ class _SplashScreenState extends State<SplashScreen>
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Spacer(),
-            buildSplashLogo(),
+            buildSplashLogo(SplashAssets.splashLogo),
             const Spacer(),
-            Image.asset(
-              SplashAssets.routeLogo,
-              width: MediaQuery.of(context).size.width * 0.42,
-              height: MediaQuery.of(context).size.height * 0.08,
-            ),
-            Text(
-              'Supervised by Mohamed Nabil',
-              style: AppTheme.appTheme.textTheme.labelLarge,
-            ),
+            buildSplashLogo(SplashAssets.routeLogo),
+            buildSplashText('Supervised by Mohamed Nabil'),
             const SizedBox(height: 22),
           ],
         ),
@@ -68,7 +61,7 @@ class _SplashScreenState extends State<SplashScreen>
     );
   }
 
-  Widget buildSplashLogo() {
+  Widget buildSplashLogo(String imagePath) {
     return ScaleTransition(
       scale: Tween<double>(begin: 0.3, end: 1.0).animate(_animation),
       child: FadeTransition(
@@ -76,7 +69,21 @@ class _SplashScreenState extends State<SplashScreen>
         child: SizedBox(
           width: MediaQuery.of(context).size.width * 0.27,
           height: MediaQuery.of(context).size.height * 0.13,
-          child: Image.asset(SplashAssets.splashLogo),
+          child: Image.asset(imagePath),
+        ),
+      ),
+    );
+  }
+
+  Widget buildSplashText(String text) {
+    return ScaleTransition(
+      scale: Tween<double>(begin: 0.3, end: 1.0).animate(_animation),
+      child: FadeTransition(
+        opacity: _animation,
+        child: Text(
+          text,
+          maxLines: 1,
+          style: AppTheme.appTheme.textTheme.labelLarge,
         ),
       ),
     );
