@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:movies_app/features/onboarding/ui/screens/onboarding_screen.dart';
 
 import 'core/theme/app_theme.dart';
 import 'features/splash/ui/splash_screen.dart';
@@ -16,7 +17,8 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: AppTheme.appTheme,
-      home: const SplashScreen(),
+      home: OnboardingScreen(),
+      //const SplashScreen(),
     );
   }
 }
