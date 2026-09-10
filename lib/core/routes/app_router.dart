@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movies_app/features/onboarding/ui/onboarding_screen.dart';
+import 'package:movies_app/features/onboarding/ui/screens/on_boarding_screen_four.dart';
 import 'package:movies_app/features/onboarding/ui/screens/onboarding_screen_three.dart';
 import 'package:movies_app/features/onboarding/ui/screens/onboarding_screen_two.dart';
 
@@ -12,8 +13,10 @@ abstract class AppRouter {
       MaterialPageRoute(builder: (context) => const LoginScreen());
 
   static MaterialPageRoute get onboardingScreenTwo =>
-      MaterialPageRoute(builder: (context) => const OnboardingScreenTwo());
+      MaterialPageRoute(builder: (context) => const OnBoardingScreenTwo());
 
   static MaterialPageRoute get onboardingScreenThree =>
-      MaterialPageRoute(builder: (context) => const OnboardingScreenThree());
+      MaterialPageRoute(builder: (context) => const OnBoardingScreenThree());
+  static MaterialPageRoute get onboardingScreenFour =>
+      MaterialPageRoute(builder: (context) => const OnBoardingScreenFour());
 }

@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:movies_app/core/assets/onboarding_assets.dart';
+import 'package:movies_app/core/routes/app_router.dart';
 import 'package:movies_app/core/theme/app_theme.dart';
 import 'package:movies_app/core/theme/colors.dart';
 import 'package:movies_app/features/onboarding/ui/widgets/custom_elevated_button_onboarding.dart';
 import 'package:movies_app/features/onboarding/ui/widgets/custom_widget_onboarding.dart';
 
-class OnboardingScreenThree extends StatelessWidget {
+class OnBoardingScreenThree extends StatelessWidget {
   const new({super.key});
 
   @override
@@ -41,7 +42,9 @@ class OnboardingScreenThree extends StatelessWidget {
                 SizedBox(height: 10),
                 CustomElevatedButtonOnboarding(
                   textButton: "Next",
-                  onpressed: () {},
+                  onpressed: () {
+                    Navigator.push(context, AppRouter.onboardingScreenFour);
+                  },
                   textStyle: AppTheme.appTheme.textTheme.titleMedium!.copyWith(
                     fontWeight: FontWeight.w600,
                   ),

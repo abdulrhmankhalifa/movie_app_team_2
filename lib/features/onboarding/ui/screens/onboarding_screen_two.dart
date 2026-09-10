@@ -6,8 +6,8 @@ import 'package:movies_app/core/theme/colors.dart';
 import 'package:movies_app/features/onboarding/ui/widgets/custom_elevated_button_onboarding.dart';
 import 'package:movies_app/features/onboarding/ui/widgets/custom_widget_onboarding.dart';
 
-class OnboardingScreenTwo extends StatelessWidget {
-  const OnboardingScreenTwo({super.key});
+class OnBoardingScreenTwo extends StatelessWidget {
+  const OnBoardingScreenTwo({super.key});
 
   @override
   Widget build(BuildContext context) {
