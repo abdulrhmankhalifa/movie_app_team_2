@@ -27,7 +27,7 @@ class CustomWidgetOnboarding extends StatelessWidget {
                 end: Alignment.bottomCenter,
                 colors: [
                   Colors.white.withOpacity(0.3),
-                  colorGradient.withOpacity(0.0),
+                  colorGradient.withOpacity(0.2),
                   colorGradient,
                 ],
                 stops: [0.0, 0.2, 1.0],

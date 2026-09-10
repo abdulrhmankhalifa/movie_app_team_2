@@ -15,7 +15,12 @@ class CustomBottomCardWidget extends StatelessWidget {
         ),
       ),
       child: Padding(
-        padding: const EdgeInsets.only(top: 16, left: 8, bottom: 10, right: 8),
+        padding: const EdgeInsets.only(
+          top: 16,
+          left: 10,
+          bottom: 10,
+          right: 10,
+        ),
         child: childBody,
       ),
     );
