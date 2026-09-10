@@ -3,6 +3,7 @@ import 'package:movies_app/core/assets/onboarding_assets.dart';
 import 'package:movies_app/core/routes/app_router.dart';
 import 'package:movies_app/core/theme/app_theme.dart';
 import 'package:movies_app/core/theme/colors.dart';
+import 'package:movies_app/features/onboarding/ui/widgets/custom_bottom_card_widget.dart';
 import 'package:movies_app/features/onboarding/ui/widgets/custom_elevated_button_onboarding.dart';
 import 'package:movies_app/features/onboarding/ui/widgets/custom_widget_onboarding.dart';
 
@@ -18,16 +19,8 @@ class OnBoardingScreenThree extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.end,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
-            padding: EdgeInsets.only(top: 20, left: 16, right: 16),
-            decoration: BoxDecoration(
-              color: AppColors.primary,
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(50),
-                topRight: Radius.circular(40),
-              ),
-            ),
-            child: Column(
+          CustomBottomCardWidget(
+            childBody: Column(
               children: [
                 Text(
                   "Explore All Genres",

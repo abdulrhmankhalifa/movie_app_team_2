@@ -15,7 +15,7 @@ class OnboardingScreenOne extends StatelessWidget {
       colorGradient: AppColors.darkBlack,
       image: OnboardingAssets.onboardingImage1,
       child: Column(
-        // crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisAlignment: MainAxisAlignment.end,
         children: [CustomBottomCardOnboarding()],
       ),
