@@ -15,6 +15,8 @@ class OnBoardingScreenFive extends StatelessWidget {
       image: OnboardingAssets.onboardingImage5,
       colorGradient: AppColors.darkMaroon,
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
             decoration: BoxDecoration(

@@ -15,24 +15,26 @@ class CustomWidgetOnboarding extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        decoration: BoxDecoration(
-          image: DecorationImage(image: AssetImage(image), fit: BoxFit.fill),
-        ),
+      body: SafeArea(
         child: Container(
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                Colors.white.withOpacity(0.5),
-                colorGradient.withOpacity(0.0),
-                colorGradient,
-              ],
-              stops: [0.0, 0.2, 1.0],
-            ),
+            image: DecorationImage(image: AssetImage(image), fit: BoxFit.cover),
           ),
-          child: child,
+          child: Container(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Colors.white.withOpacity(0.3),
+                  colorGradient.withOpacity(0.0),
+                  colorGradient,
+                ],
+                stops: [0.0, 0.2, 1.0],
+              ),
+            ),
+            child: child,
+          ),
         ),
       ),
     );
