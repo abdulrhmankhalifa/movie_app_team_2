@@ -14,9 +14,16 @@ abstract final class AppColors {
   static const Color white60Opacity = Color(0x99FFFFFF);
   // gray color
   static const Color gray = Color(0xff282A28);
+
   ///red color
   static const Color red = Color(0xFFE82626);
 
   ///transparent
   static const Color transparent = Colors.transparent;
+  static const Color darkGreen = Color(0xff084250);
+  static const Color darkBlack = Color(0xff121312);
+  static const Color bloodRed = Color(0xff85210E);
+  static const Color darkPurple = Color(0xff4C2471);
+  static const Color darkMaroon = Color(0xff601321);
+  static const Color darkGray = Color(0xff2A2C30);
 }
