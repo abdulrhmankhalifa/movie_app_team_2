@@ -39,3 +39,26 @@ Widget textCreateOne(VoidCallback onPressed) {
     ],
   );
 }
+Widget alreadyHaveAccount(VoidCallback onPressed) {
+  return Row(
+    mainAxisAlignment: MainAxisAlignment.center,
+    children: [
+      Text(
+        "Already Have Account ? ",
+        style: AppTheme.appTheme.textTheme.labelSmall!.copyWith(
+          fontWeight: .w900,
+        ),
+      ),
+      TextButton(
+        onPressed: onPressed,
+        child: Text(
+          "Login",
+          style: AppTheme.appTheme.textTheme.labelSmall!.copyWith(
+            fontWeight: .w900,
+            color: AppColors.onPrimary,
+          ),
+        ),
+      ),
+    ],
+  );
+}
