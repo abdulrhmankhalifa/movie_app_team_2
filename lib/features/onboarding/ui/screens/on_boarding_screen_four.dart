@@ -39,6 +39,7 @@ class OnBoardingScreenFour extends StatelessWidget {
                     "Create Watchlists",
                     style: AppTheme.appTheme.textTheme.titleLarge,
                   ),
+                  SizedBox(height: 10),
                   Text(
                     "Save movies to your watchlist to keep track of what you want to watch next. Enjoy films in various qualities and genres.",
                     style: AppTheme.appTheme.textTheme.titleMedium,
@@ -48,7 +49,7 @@ class OnBoardingScreenFour extends StatelessWidget {
                   CustomElevatedButtonOnboarding(
                     textButton: "Next",
                     onpressed: () {
-                      Navigator.push(context, AppRouter.onboardingScreenFour);
+                      Navigator.push(context, AppRouter.onboardingScreenFive);
                     },
                     textStyle: AppTheme.appTheme.textTheme.titleMedium!
                         .copyWith(fontWeight: FontWeight.w600),
