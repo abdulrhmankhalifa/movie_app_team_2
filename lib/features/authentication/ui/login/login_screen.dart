@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:movies_app/core/routes/app_router.dart';
 import 'package:movies_app/core/theme/app_theme.dart';
 import 'package:movies_app/core/theme/colors.dart';
 
@@ -7,6 +8,7 @@ import '../../widget/custom_elevated_button.dart';
 import '../../widget/custom_text_form_field.dart';
 import '../../widget/language_toggle.dart';
 import '../../widget/texts_navigator.dart';
+import '../register/register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -51,7 +53,9 @@ class _LoginScreenState extends State<LoginScreen> {
                 SizedBox(height: 33),
                 CustomElevatedButton(text: 'Login'),
                 SizedBox(height: 22),
-                textCreateOne(() {}),
+                textCreateOne(() {
+                  Navigator.push(context, AppRouter.registerScreen);
+                }),
                 SizedBox(height: 27),
                 Row(
                   mainAxisAlignment: .center,

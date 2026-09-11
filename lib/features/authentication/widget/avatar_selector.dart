@@ -1,0 +1,90 @@
+import 'package:flutter/material.dart';
+import 'package:movies_app/core/assets/auth_assets.dart';
+import 'package:movies_app/core/theme/app_theme.dart';
+
+class AvatarSelector extends StatefulWidget {
+  const AvatarSelector({super.key});
+
+  @override
+  State<AvatarSelector> createState() => _AvatarSelectorState();
+}
+
+class _AvatarSelectorState extends State<AvatarSelector> {
+  int selectedAvatar = 1;
+
+  final List<String> avatars = [
+    AuthAssets.profileImage1,
+    AuthAssets.profileImage2,
+    AuthAssets.profileImage3,
+    AuthAssets.profileImage4,
+    AuthAssets.profileImage5,
+    AuthAssets.profileImage6,
+    AuthAssets.profileImage7,
+    AuthAssets.profileImage8,
+    AuthAssets.profileImage9,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        SizedBox(
+          height: 260,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+
+              _buildAvatar(selectedAvatar - 1),
+
+
+              _buildAvatar(selectedAvatar),
+
+
+              _buildAvatar(selectedAvatar + 1),
+            ],
+          ),
+        ),
+
+        const SizedBox(height: 10),
+
+        Text(
+          'Avatar',
+          style: AppTheme.appTheme.textTheme.labelMedium,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildAvatar(int index) {
+
+    if (index < 0 || index >= avatars.length) {
+      return const SizedBox(width: 90);
+    }
+
+    final bool isSelected = index == selectedAvatar;
+
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          selectedAvatar = index;
+        });
+      },
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeInOut,
+
+        margin: const EdgeInsets.symmetric(horizontal: 8),
+
+        width: isSelected ? 180 : 100,
+        height: isSelected ? 180 : 100,
+
+        child: ClipOval(
+          child: Image.asset(
+            avatars[index],
+            fit: BoxFit.cover,
+          ),
+        ),
+      ),
+    );
+  }
+}
