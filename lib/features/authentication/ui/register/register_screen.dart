@@ -5,7 +5,7 @@ import 'package:movies_app/features/authentication/widget/avatar_selector.dart';
 import 'package:movies_app/features/authentication/widget/custom_text_form_field.dart';
 import 'package:movies_app/features/authentication/widget/language_toggle.dart';
 
-import '../../widget/custom_elevated_button.dart';
+import '../../../common/widgets/custom_elevated_button.dart';
 import '../../widget/texts_navigator.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -18,6 +18,9 @@ class RegisterScreen extends StatefulWidget {
 class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
+    final heightQuery = MediaQuery.of(context).size.height;
+    final widthQuery = MediaQuery.of(context).size.width;
+
     return Scaffold(
       appBar: AppBar(
         title: Text('Register'),
@@ -35,40 +38,40 @@ class _RegisterScreenState extends State<RegisterScreen> {
             child: Column(
               children: [
                 AvatarSelector(),
-                SizedBox(height: 12),
+                SizedBox(height: heightQuery * 0.012),
                 CustomTextFormField(
                   hintText: "Name",
                   icon: Icon(Icons.badge_outlined, size: 30),
                 ),
-                SizedBox(height: 24),
+                SizedBox(height: heightQuery * 0.025),
                 CustomTextFormField(
                   hintText: 'Email',
                   icon: Icon(Icons.email_outlined, size: 30),
                 ),
-                SizedBox(height: 24),
+                SizedBox(height: heightQuery * 0.025),
                 CustomTextFormField(
                   hintText: 'Password',
                   icon: Icon(Icons.lock_rounded, size: 30),
                   passwordIcon: Icon(Icons.visibility_off_rounded, size: 25),
                 ),
-                SizedBox(height: 24),
+                SizedBox(height: heightQuery * 0.025),
                 CustomTextFormField(
                   hintText: 'Confirm Password',
                   icon: Icon(Icons.lock_rounded, size: 30),
                   passwordIcon: Icon(Icons.visibility_off_rounded, size: 25),
                 ),
-                SizedBox(height: 24),
+                SizedBox(height: heightQuery * 0.025),
                 CustomTextFormField(
                   hintText: 'Phone Number',
                   icon: Icon(Icons.phone_rounded, size: 30),
                 ),
-                SizedBox(height: 24),
+                SizedBox(height: heightQuery * 0.025),
                 CustomElevatedButton(text: "Create Account"),
-                SizedBox(height: 18),
+                SizedBox(height: heightQuery * 0.019),
                 alreadyHaveAccount(() {
                   Navigator.push(context, AppRouter.loginScreen);
                 }),
-                SizedBox(height: 18),
+                SizedBox(height: heightQuery * 0.019),
                 LanguageToggle(),
               ],
             ),

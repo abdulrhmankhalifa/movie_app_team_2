@@ -3,7 +3,7 @@ import 'package:movies_app/core/theme/colors.dart';
 import 'package:movies_app/features/authentication/ui/update_profile/widgets/avatar_option.dart';
 
 import '../../../../core/assets/auth_assets.dart';
-import '../../widget/custom_elevated_button.dart';
+import '../../../common/widgets/custom_elevated_button.dart';
 import '../../widget/custom_text_form_field.dart';
 
 class UpdateProfileScreen extends StatefulWidget {
@@ -29,6 +29,8 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   ];
   @override
   Widget build(BuildContext context) {
+    final heightQuery = MediaQuery.of(context).size.height;
+    final widthQuery = MediaQuery.of(context).size.width;
     final TextEditingController nameEditingController = TextEditingController(
       text: 'John Safwat',
     );
@@ -46,7 +48,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
         ),
       ),
       body: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 36),
+        padding: EdgeInsets.symmetric(vertical: heightQuery * 0.038),
         child: Column(
           children: [
             Center(
@@ -74,12 +76,12 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                 ),
               ),
             ),
-            const SizedBox(height: 34),
+            SizedBox(height: heightQuery * 0.036),
             CustomTextFormField(
               icon: Icon(Icons.person, size: 30),
               controller: nameEditingController,
             ),
-            const SizedBox(height: 20),
+            SizedBox(height: heightQuery * 0.021),
             CustomTextFormField(
               icon: Icon(Icons.phone_rounded, size: 30),
               controller: phoneNumberEditingController,
@@ -90,7 +92,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
               bottomColor: AppColors.red,
               textColor: AppColors.white,
             ),
-            const SizedBox(height: 20),
+            SizedBox(height: heightQuery * 0.021),
             CustomElevatedButton(text: 'Update Data'),
           ],
         ),

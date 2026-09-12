@@ -4,7 +4,7 @@ import 'package:movies_app/core/theme/app_theme.dart';
 import 'package:movies_app/core/theme/colors.dart';
 
 import '../../../../core/assets/auth_assets.dart';
-import '../../widget/custom_elevated_button.dart';
+import '../../../common/widgets/custom_elevated_button.dart';
 import '../../widget/custom_text_form_field.dart';
 import '../../widget/language_toggle.dart';
 import '../../widget/texts_navigator.dart';
@@ -19,6 +19,8 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
+    final heightQuery = MediaQuery.of(context).size.height;
+    final widthQuery = MediaQuery.of(context).size.width;
     return Scaffold(
       backgroundColor: AppColors.primary,
 
@@ -28,7 +30,7 @@ class _LoginScreenState extends State<LoginScreen> {
             child: Column(
               crossAxisAlignment: .center,
               children: [
-                const SizedBox(height: 16),
+                SizedBox(height: heightQuery * 0.07),
                 Image.asset(
                   AuthAssets.moviesLogo,
                   width: MediaQuery.of(context).size.width * 0.28,
@@ -39,13 +41,13 @@ class _LoginScreenState extends State<LoginScreen> {
                   hintText: 'Email',
                   icon: Icon(Icons.email_outlined, size: 30),
                 ),
-                SizedBox(height: 22),
+                SizedBox(height: heightQuery * 0.023),
                 CustomTextFormField(
                   hintText: 'Password',
                   icon: Icon(Icons.lock_rounded, size: 30),
                   passwordIcon: Icon(Icons.visibility_off_rounded, size: 25),
                 ),
-                SizedBox(height: 18),
+                SizedBox(height: heightQuery * 0.019),
                 Padding(
                   padding: const EdgeInsets.only(right: 10),
                   child: Align(
@@ -55,13 +57,13 @@ class _LoginScreenState extends State<LoginScreen> {
                     }),
                   ),
                 ),
-                SizedBox(height: 32),
+                SizedBox(height: heightQuery * 0.034),
                 CustomElevatedButton(text: 'Login'),
-                SizedBox(height: 22),
+                SizedBox(height: heightQuery * 0.023),
                 textCreateOne(() {
                   Navigator.push(context, AppRouter.registerScreen);
                 }),
-                SizedBox(height: 28),
+                SizedBox(height: heightQuery * 0.03),
                 Row(
                   mainAxisAlignment: .center,
                   children: [
@@ -75,13 +77,13 @@ class _LoginScreenState extends State<LoginScreen> {
                     Expanded(child: Divider(indent: 15, endIndent: 50)),
                   ],
                 ),
-                SizedBox(height: 28),
+                SizedBox(height: heightQuery * 0.03),
                 CustomElevatedButton(
                   text: 'Login With Google',
                   onPressed: () {},
                   icon: Image.asset(AuthAssets.Icongoogle),
                 ),
-                SizedBox(height: 33),
+                SizedBox(height: heightQuery * 0.03),
                 LanguageToggle(),
               ],
             ),

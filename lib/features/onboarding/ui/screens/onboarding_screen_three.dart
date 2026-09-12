@@ -4,8 +4,9 @@ import 'package:movies_app/core/routes/app_router.dart';
 import 'package:movies_app/core/theme/app_theme.dart';
 import 'package:movies_app/core/theme/colors.dart';
 import 'package:movies_app/features/onboarding/ui/widgets/custom_bottom_card_widget.dart';
-import 'package:movies_app/features/onboarding/ui/widgets/custom_elevated_button_onboarding.dart';
 import 'package:movies_app/features/onboarding/ui/widgets/custom_widget_onboarding.dart';
+
+import '../../../common/widgets/custom_elevated_button.dart';
 
 class OnBoardingScreenThree extends StatelessWidget {
   const new({super.key});
@@ -33,28 +34,20 @@ class OnBoardingScreenThree extends StatelessWidget {
                   style: AppTheme.appTheme.textTheme.titleMedium,
                 ),
                 SizedBox(height: 10),
-                CustomElevatedButtonOnboarding(
-                  textButton: "Next",
-                  onpressed: () {
+                CustomElevatedButton(
+                  text: "Next",
+                  onPressed: () {
                     Navigator.push(context, AppRouter.onboardingScreenFour);
                   },
-                  textStyle: AppTheme.appTheme.textTheme.titleMedium!.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
-                  colorSide: AppColors.onPrimary,
+                  textStyle: AppTheme.appTheme.textTheme.displayMedium,
                 ),
-                SizedBox(height: 10),
-                CustomElevatedButtonOnboarding(
-                  textButton: "Back",
-                  onpressed: () {
+                SizedBox(height: 16),
+                CustomElevatedButton(
+                  text: "Back",
+                  onPressed: () {
                     Navigator.pop(context);
                   },
-                  textStyle: AppTheme.appTheme.textTheme.titleMedium!.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
-                  colorSide: AppColors.onPrimary,
-                  backgroundColorButton: AppColors.primary,
-                  textColor: AppColors.onPrimary,
+                  textStyle: AppTheme.appTheme.textTheme.displayMedium,
                 ),
                 SizedBox(height: 10),
               ],

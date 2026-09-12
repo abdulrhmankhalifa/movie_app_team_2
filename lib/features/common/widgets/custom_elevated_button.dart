@@ -8,6 +8,7 @@ class CustomElevatedButton extends StatelessWidget {
   final Color? textColor;
   final String? text;
   final Widget? icon;
+  final TextStyle? textStyle;
 
   const CustomElevatedButton({
     super.key,
@@ -16,12 +17,12 @@ class CustomElevatedButton extends StatelessWidget {
     this.onPressed,
     this.bottomColor,
     this.textColor,
+    this.textStyle,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: MediaQuery.of(context).size.height * 0.06,
       margin: EdgeInsets.symmetric(horizontal: 16),
       width: double.infinity,
       child: ElevatedButton(
@@ -46,9 +47,11 @@ class CustomElevatedButton extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 text!,
-                style: AppTheme.appTheme.textTheme.labelSmall!.copyWith(
-                  color: textColor ?? AppColors.gray,
-                ),
+                style:
+                    textStyle ??
+                    AppTheme.appTheme.textTheme.labelMedium!.copyWith(
+                      color: textColor ?? AppColors.gray,
+                    ),
               ),
             ],
           ),
