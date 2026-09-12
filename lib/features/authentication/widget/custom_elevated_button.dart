@@ -3,20 +3,30 @@ import 'package:movies_app/core/theme/app_theme.dart';
 import 'package:movies_app/core/theme/colors.dart';
 
 class CustomElevatedButton extends StatelessWidget {
-  CustomElevatedButton({this.icon, this.text, this.onPressed});
-
   final VoidCallback? onPressed;
-
+  final Color? bottomColor;
+  final Color? textColor;
   final String? text;
   final Widget? icon;
+
+  const CustomElevatedButton({
+    super.key,
+    this.icon,
+    this.text,
+    this.onPressed,
+    this.bottomColor,
+    this.textColor,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      height: MediaQuery.of(context).size.height * 0.06,
       margin: EdgeInsets.symmetric(horizontal: 16),
       width: double.infinity,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
+          backgroundColor: bottomColor,
           padding: EdgeInsets.symmetric(horizontal: 19),
           elevation: 1,
           shape: RoundedRectangleBorder(
@@ -32,12 +42,12 @@ class CustomElevatedButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (icon != null) icon!,
+              ?icon,
               const SizedBox(width: 8),
               Text(
                 text!,
-                style: AppTheme.appTheme.textTheme.labelMedium!.copyWith(
-                  color: AppColors.gray,
+                style: AppTheme.appTheme.textTheme.labelSmall!.copyWith(
+                  color: textColor ?? AppColors.gray,
                 ),
               ),
             ],

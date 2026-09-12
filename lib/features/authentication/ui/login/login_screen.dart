@@ -8,7 +8,6 @@ import '../../widget/custom_elevated_button.dart';
 import '../../widget/custom_text_form_field.dart';
 import '../../widget/language_toggle.dart';
 import '../../widget/texts_navigator.dart';
-import '../register/register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -29,9 +28,13 @@ class _LoginScreenState extends State<LoginScreen> {
             child: Column(
               crossAxisAlignment: .center,
               children: [
-                SizedBox(height: 69),
-                Image.asset(AuthAssets.moviesLogo, width: 121, height: 118),
-                SizedBox(height: 69),
+                const SizedBox(height: 16),
+                Image.asset(
+                  AuthAssets.moviesLogo,
+                  width: MediaQuery.of(context).size.width * 0.28,
+                  height: MediaQuery.of(context).size.height * 0.12,
+                ),
+                SizedBox(height: MediaQuery.of(context).size.height * 0.07),
                 CustomTextFormField(
                   hintText: 'Email',
                   icon: Icon(Icons.email_outlined, size: 30),
@@ -47,16 +50,18 @@ class _LoginScreenState extends State<LoginScreen> {
                   padding: const EdgeInsets.only(right: 10),
                   child: Align(
                     alignment: Alignment.centerRight,
-                    child: textForgetPassword(() {}),
+                    child: textForgetPassword(() {
+                      Navigator.push(context, AppRouter.forgetPassword);
+                    }),
                   ),
                 ),
-                SizedBox(height: 33),
+                SizedBox(height: 32),
                 CustomElevatedButton(text: 'Login'),
                 SizedBox(height: 22),
                 textCreateOne(() {
                   Navigator.push(context, AppRouter.registerScreen);
                 }),
-                SizedBox(height: 27),
+                SizedBox(height: 28),
                 Row(
                   mainAxisAlignment: .center,
                   children: [

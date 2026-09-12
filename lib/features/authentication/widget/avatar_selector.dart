@@ -29,16 +29,13 @@ class _AvatarSelectorState extends State<AvatarSelector> {
     return Column(
       children: [
         SizedBox(
-          height: 260,
+          height: MediaQuery.of(context).size.height * 0.17,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-
               _buildAvatar(selectedAvatar - 1),
 
-
               _buildAvatar(selectedAvatar),
-
 
               _buildAvatar(selectedAvatar + 1),
             ],
@@ -47,16 +44,12 @@ class _AvatarSelectorState extends State<AvatarSelector> {
 
         const SizedBox(height: 10),
 
-        Text(
-          'Avatar',
-          style: AppTheme.appTheme.textTheme.labelMedium,
-        ),
+        Text('Avatar', style: AppTheme.appTheme.textTheme.labelMedium),
       ],
     );
   }
 
   Widget _buildAvatar(int index) {
-
     if (index < 0 || index >= avatars.length) {
       return const SizedBox(width: 90);
     }
@@ -75,15 +68,14 @@ class _AvatarSelectorState extends State<AvatarSelector> {
 
         margin: const EdgeInsets.symmetric(horizontal: 8),
 
-        width: isSelected ? 180 : 100,
-        height: isSelected ? 180 : 100,
+        width: isSelected
+            ? MediaQuery.of(context).size.width * 0.367
+            : MediaQuery.of(context).size.width * 0.218,
+        height: isSelected
+            ? MediaQuery.of(context).size.height * 0.17
+            : MediaQuery.of(context).size.height * 0.10,
 
-        child: ClipOval(
-          child: Image.asset(
-            avatars[index],
-            fit: BoxFit.cover,
-          ),
-        ),
+        child: ClipOval(child: Image.asset(avatars[index], fit: BoxFit.cover)),
       ),
     );
   }

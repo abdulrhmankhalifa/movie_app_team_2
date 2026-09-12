@@ -30,10 +30,7 @@ class OnBoardingScreenSix extends StatelessWidget {
                 CustomElevatedButtonOnboarding(
                   textButton: "Finish",
                   onpressed: () {
-                    Navigator.pushReplacement(
-                      context,
-                      AppRouter.onboardingScreenSix,
-                    );
+                    Navigator.pushReplacement(context, AppRouter.loginScreen);
                   },
                   textStyle: AppTheme.appTheme.textTheme.titleMedium!.copyWith(
                     fontWeight: FontWeight.w600,
