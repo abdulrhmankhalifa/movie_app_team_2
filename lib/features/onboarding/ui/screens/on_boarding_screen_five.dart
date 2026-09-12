@@ -45,10 +45,13 @@ class OnBoardingScreenFive extends StatelessWidget {
                 SizedBox(height: 16),
                 CustomElevatedButton(
                   text: "Back",
+                  borderSide: AppColors.onPrimary,
                   onPressed: () {
                     Navigator.pop(context);
                   },
-                  textStyle: AppTheme.appTheme.textTheme.displayMedium,
+                  bottomColor: AppColors.primary,
+                  textStyle: AppTheme.appTheme.textTheme.displayMedium
+                      ?.copyWith(color: AppColors.onPrimary),
                 ),
               ],
             ),

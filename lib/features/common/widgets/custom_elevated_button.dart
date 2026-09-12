@@ -9,6 +9,7 @@ class CustomElevatedButton extends StatelessWidget {
   final String? text;
   final Widget? icon;
   final TextStyle? textStyle;
+  final Color? borderSide;
 
   const CustomElevatedButton({
     super.key,
@@ -18,6 +19,7 @@ class CustomElevatedButton extends StatelessWidget {
     this.bottomColor,
     this.textColor,
     this.textStyle,
+    this.borderSide,
   });
 
   @override
@@ -31,6 +33,7 @@ class CustomElevatedButton extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 19),
           elevation: 1,
           shape: RoundedRectangleBorder(
+            side: BorderSide(color: borderSide ?? AppColors.transparent),
             borderRadius: BorderRadius.circular(15),
           ),
         ),

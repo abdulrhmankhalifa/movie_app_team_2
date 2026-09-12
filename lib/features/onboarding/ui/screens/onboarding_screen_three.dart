@@ -44,10 +44,13 @@ class OnBoardingScreenThree extends StatelessWidget {
                 SizedBox(height: 16),
                 CustomElevatedButton(
                   text: "Back",
+                  bottomColor: AppColors.primary,
+                  borderSide: AppColors.onPrimary,
                   onPressed: () {
                     Navigator.pop(context);
                   },
-                  textStyle: AppTheme.appTheme.textTheme.displayMedium,
+                  textStyle: AppTheme.appTheme.textTheme.displayMedium
+                      ?.copyWith(color: AppColors.onPrimary),
                 ),
                 SizedBox(height: 10),
               ],
