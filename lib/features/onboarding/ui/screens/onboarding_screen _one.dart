@@ -3,8 +3,9 @@ import 'package:movies_app/core/assets/onboarding_assets.dart';
 import 'package:movies_app/core/routes/app_router.dart';
 import 'package:movies_app/core/theme/app_theme.dart';
 import 'package:movies_app/core/theme/colors.dart';
-import 'package:movies_app/features/onboarding/ui/widgets/custom_elevated_button_onboarding.dart';
 import 'package:movies_app/features/onboarding/ui/widgets/custom_widget_onboarding.dart';
+
+import '../../../common/widgets/custom_elevated_button.dart';
 
 class OnboardingScreenOne extends StatelessWidget {
   const OnboardingScreenOne({super.key});
@@ -64,18 +65,14 @@ class CustomBottomCardOnboarding extends StatelessWidget {
               style: AppTheme.appTheme.textTheme.bodyMedium,
             ),
             SizedBox(height: 20),
-
-            CustomElevatedButtonOnboarding(
-              colorSide: AppColors.onPrimary,
-              onpressed: () => Navigator.pushReplacement(
-                context,
-                AppRouter.onboardingScreenTwo,
-              ),
-              textButton: "Explore Now",
-              textStyle: AppTheme.appTheme.textTheme.titleMedium!.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
+            CustomElevatedButton(
+              text: "Explore Now",
+              onPressed: () {
+                Navigator.push(context, AppRouter.onboardingScreenTwo);
+              },
+              textStyle: AppTheme.appTheme.textTheme.displayMedium,
             ),
+            SizedBox(height: 16),
           ],
         ),
       ),

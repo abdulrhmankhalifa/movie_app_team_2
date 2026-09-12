@@ -94,6 +94,12 @@ abstract final class AppTheme {
           fontWeight: FontWeight.w400,
           color: AppColors.white,
         ),
+
+        displayMedium: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w600,
+          color: AppColors.primary,
+        ),
       ),
     );
   }

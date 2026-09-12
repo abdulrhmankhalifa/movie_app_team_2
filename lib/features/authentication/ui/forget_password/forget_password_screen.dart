@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/assets/auth_assets.dart';
-import '../../widget/custom_elevated_button.dart';
+import '../../../common/widgets/custom_elevated_button.dart';
 import '../../widget/custom_text_form_field.dart';
 
 class ForgetPasswordScreen extends StatelessWidget {

@@ -4,8 +4,9 @@ import 'package:movies_app/core/routes/app_router.dart';
 import 'package:movies_app/core/theme/app_theme.dart';
 import 'package:movies_app/core/theme/colors.dart';
 import 'package:movies_app/features/onboarding/ui/widgets/custom_bottom_card_widget.dart';
-import 'package:movies_app/features/onboarding/ui/widgets/custom_elevated_button_onboarding.dart';
 import 'package:movies_app/features/onboarding/ui/widgets/custom_widget_onboarding.dart';
+
+import '../../../common/widgets/custom_elevated_button.dart';
 
 class OnBoardingScreenTwo extends StatelessWidget {
   const OnBoardingScreenTwo({super.key});
@@ -35,14 +36,12 @@ class OnBoardingScreenTwo extends StatelessWidget {
                 SizedBox(height: 10),
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10),
-                  child: CustomElevatedButtonOnboarding(
-                    textButton: "Next",
-                    onpressed: () {
+                  child: CustomElevatedButton(
+                    text: "Next",
+                    onPressed: () {
                       Navigator.push(context, AppRouter.onboardingScreenThree);
                     },
-                    textStyle: AppTheme.appTheme.textTheme.titleMedium!
-                        .copyWith(fontWeight: FontWeight.w600),
-                    colorSide: AppColors.onPrimary,
+                    textStyle: AppTheme.appTheme.textTheme.displayMedium,
                   ),
                 ),
               ],
