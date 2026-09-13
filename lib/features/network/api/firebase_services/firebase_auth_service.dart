@@ -1,0 +1,100 @@
+import 'dart:developer';
+
+import 'package:firebase_auth/firebase_auth.dart';
+
+import '../../models/firebase_model/user_model.dart';
+import 'firebase_firestore_auth_service.dart';
+
+abstract class FirebaseAuthService {
+  /// Login User
+  static Future<User?> signin({
+    required String email,
+    required String password,
+  }) async {
+    try {
+      final credential = await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+
+      ///this line to save the data of user if we needed to use any where
+      UserModel.user = await FirebaseFirestoreAuthService.getUserFromFirestore(
+        credential.user!.uid,
+      );
+      return credential.user;
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'user-not-found') {
+        log('No user found for that email.');
+      } else if (e.code == 'wrong-password') {
+        log('Wrong password provided for that user.');
+      }
+    } catch (e) {
+      log(e.toString());
+    }
+    return null;
+  }
+
+  /// Create Account
+  static Future<User?> signup({
+    required String name,
+    required String email,
+    required String password,
+    required String phoneNumber,
+    required String avatar,
+  }) async {
+    try {
+      final credential = await FirebaseAuth.instance
+          .createUserWithEmailAndPassword(email: email, password: password);
+      UserModel.user = UserModel(
+        id: credential.user!.uid,
+        name: name,
+        email: email,
+        phoneNumber: phoneNumber,
+        avatar: avatar,
+        favorites: [],
+      );
+
+      /// add the user in firestore
+      FirebaseFirestoreAuthService.registerUserInFirestore(UserModel.user);
+      return credential.user;
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'weak-password') {
+        throw "The password provided is too weak.";
+      } else if (e.code == 'email-already-in-use') {
+        throw "The account already exists for that email.";
+      }
+    } catch (e) {
+      rethrow;
+    }
+    return null;
+  }
+
+  /// reset password
+  static Future<void> resetPassword({required String email}) async {
+    final credential = await FirebaseAuth.instance;
+    try {
+      credential.sendPasswordResetEmail(email: email.trim());
+      log('check your email');
+    } on FirebaseAuthException catch (e) {
+      String errorMessage = 'something Wrong Happen';
+
+      switch (e.code) {
+        case 'invalid-email':
+          errorMessage = 'Invalid email address.';
+          break;
+        case 'user-not-found':
+          errorMessage =
+              'There is no account associated with this email address.';
+          break;
+        case 'too-many-requests':
+          errorMessage =
+              'Too many attempts have been made; please try again later';
+          break;
+      }
+
+      log('wrong: $errorMessage');
+    } catch (e) {
+      log('wrong: ${e.toString()}');
+    }
+  }
+}
