@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_theme.dart';
-import '../../../../core/theme/colors.dart';
+import '../../../../../core/theme/app_theme.dart';
+import '../../../../../core/theme/colors.dart';
 
 Widget textForgetPassword(VoidCallback onPressed) {
   return TextButton(

@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-import '../../../../core/app_constants.dart';
-import '../../models/firebase_model/user_model.dart';
+import '../../../core/app_constants.dart';
+import '../domain/entity/user_model.dart';
 
 abstract class FirebaseFirestoreAuthService {
   static final FirebaseFirestore db = FirebaseFirestore.instance;

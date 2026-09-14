@@ -7,6 +7,7 @@ class CustomTextFormField extends StatelessWidget {
   final Icon? icon;
   final Icon? passwordIcon;
   final TextEditingController? controller;
+  final String? Function(String?)? validator;
 
   const CustomTextFormField({
     super.key,
@@ -14,6 +15,7 @@ class CustomTextFormField extends StatelessWidget {
     this.icon,
     this.passwordIcon,
     this.controller,
+    this.validator,
   });
 
   @override
@@ -25,7 +27,7 @@ class CustomTextFormField extends StatelessWidget {
         width: double.infinity,
         child: TextFormField(
           controller: controller,
-
+          validator: validator,
           textAlignVertical: TextAlignVertical.center,
           style: AppTheme.appTheme.textTheme.labelMedium,
           cursorColor: AppColors.onPrimary,

@@ -4,7 +4,7 @@ import 'package:movies_app/features/authentication/ui/update_profile/widgets/ava
 
 import '../../../../core/assets/auth_assets.dart';
 import '../../../common/widgets/custom_elevated_button.dart';
-import '../../widget/custom_text_form_field.dart';
+import '../widgets/custom_text_form_field.dart';
 
 class UpdateProfileScreen extends StatefulWidget {
   const UpdateProfileScreen({super.key});

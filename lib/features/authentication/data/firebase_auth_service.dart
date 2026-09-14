@@ -2,7 +2,7 @@ import 'dart:developer';
 
 import 'package:firebase_auth/firebase_auth.dart';
 
-import '../../models/firebase_model/user_model.dart';
+import '../domain/entity/user_model.dart';
 import 'firebase_firestore_auth_service.dart';
 
 abstract class FirebaseAuthService {
@@ -31,6 +31,7 @@ abstract class FirebaseAuthService {
     } catch (e) {
       log(e.toString());
     }
+    print('walk here');
     return null;
   }
 
