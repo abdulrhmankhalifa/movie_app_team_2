@@ -40,7 +40,7 @@ class _LoginScreenState extends State<LoginScreen> {
             SnackBar(content: Text(state.loginResource.errorMessage)),
           );
         } else if (state.loginResource.isSuccess) {
-          Navigator.pushReplacement(context, AppRouter.home);
+          Navigator.pushReplacement(context, AppRouter.updateProfile);
         }
       },
       child: Scaffold(

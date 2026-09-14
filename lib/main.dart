@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:movies_app/features/splash/ui/splash_screen.dart';
 
 import 'core/di/di.dart';
+import 'core/sheared_prefrences/sheared_prefrences_srevice.dart';
 import 'core/theme/app_theme.dart';
 import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await SharedPrefService.init();
   configureDependencies();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const MyApp());

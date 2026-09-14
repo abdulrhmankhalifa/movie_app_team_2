@@ -98,4 +98,36 @@ abstract class FirebaseAuthService {
       log('wrong: ${e.toString()}');
     }
   }
+
+  /// Delete Account
+  static Future<void> deleteAccount() async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) {
+      log('deleteAccount error: FirebaseAuth.instance.currentUser is null');
+      throw 'No user is currently signed in to Firebase Auth.';
+    }
+    try {
+      log('Attempting to delete Firebase Auth user: ${user.uid}');
+      await user.delete();
+      log('User account deleted from Firebase Auth successfully.');
+    } on FirebaseAuthException catch (e) {
+      log('FirebaseAuthException code: ${e.code}, message: ${e.message}');
+      if (e.code == 'requires-recent-login') {
+        throw 'This operation is sensitive and requires recent authentication. Please log out and log in again before deleting your account.';
+      } else {
+        rethrow;
+      }
+    } catch (e) {
+      log('Error deleting account from Firebase Auth: ${e.toString()}');
+      rethrow;
+    }
+  }
+
+  static Future<void> logout() async {
+    try {
+      await FirebaseAuth.instance.signOut();
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

@@ -1,8 +1,11 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:movies_app/core/assets/splash_assets.dart';
 import 'package:movies_app/core/theme/app_theme.dart';
 
 import '../../../core/routes/app_router.dart';
+import '../../authentication/data/firebase_firestore_auth_service.dart';
+import '../../authentication/domain/entity/user_model.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -31,8 +34,18 @@ class _SplashScreenState extends State<SplashScreen>
 
     _controller.forward();
 
-    Future.delayed(const Duration(seconds: 3), () {
-      Navigator.pushReplacement(context, AppRouter.onboarding);
+    Future.delayed(const Duration(seconds: 3), () async {
+      if (context.mounted) {
+        if (FirebaseAuth.instance.currentUser != null) {
+          UserModel.user =
+              await FirebaseFirestoreAuthService.getUserFromFirestore(
+                FirebaseAuth.instance.currentUser!.uid,
+              );
+          Navigator.pushReplacement(context, AppRouter.updateProfile);
+        } else {
+          Navigator.pushReplacement(context, AppRouter.loginScreen);
+        }
+      }
     });
   }
 

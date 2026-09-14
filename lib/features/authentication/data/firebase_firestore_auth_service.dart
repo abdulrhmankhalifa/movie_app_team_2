@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../../../core/app_constants.dart';
@@ -7,11 +9,17 @@ abstract class FirebaseFirestoreAuthService {
   static final FirebaseFirestore db = FirebaseFirestore.instance;
 
   static Future registerUserInFirestore(UserModel user) async {
+    try {
+      await db
+          .collection(AppConstants.usersCollection)
+          .doc(user.id)
+          .set(user.toJson());
+      log('data saved successufly');
+    } catch (e) {
+      log('some error happen $e');
+    }
+
     /// add the user in firestore
-    var collection = FirebaseFirestore.instance.collection(
-      AppConstants.usersCollection,
-    );
-    collection.doc(user.id).set(user.toJson());
   }
 
   static Future<UserModel> getUserFromFirestore(String id) async {
@@ -36,6 +44,15 @@ abstract class FirebaseFirestoreAuthService {
       print('update data successfully');
     } catch (e) {
       print('some error happen $e');
+    }
+  }
+
+  static Future<void> deleteUserData(String id) async {
+    try {
+      await db.collection(AppConstants.usersCollection).doc(id).delete();
+      log('User data deleted from firestore successfully');
+    } catch (e) {
+      log('Error deleting user data: $e');
     }
   }
 }
