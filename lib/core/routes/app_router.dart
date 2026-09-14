@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:movies_app/features/authentication/ui/forget_password/forget_password_screen.dart';
 import 'package:movies_app/features/authentication/ui/register/register_screen.dart';
 import 'package:movies_app/features/authentication/ui/update_profile/update_profile_screen.dart';
+import 'package:movies_app/features/movies/ui/screens/home/home.dart';
 import 'package:movies_app/features/onboarding/ui/screens/on_boarding_screen_five.dart';
 import 'package:movies_app/features/onboarding/ui/screens/on_boarding_screen_four.dart';
 import 'package:movies_app/features/onboarding/ui/screens/onboarding_screen%20_one.dart';
@@ -24,7 +25,6 @@ abstract class AppRouter {
       MaterialPageRoute(builder: (context) => const OnboardingScreenOne());
   static MaterialPageRoute get onboardingScreenTwo =>
       MaterialPageRoute(builder: (context) => const OnBoardingScreenTwo());
-
   static MaterialPageRoute get onboardingScreenThree =>
       MaterialPageRoute(builder: (context) => const OnBoardingScreenThree());
   static MaterialPageRoute get onboardingScreenFour =>
@@ -33,4 +33,7 @@ abstract class AppRouter {
       MaterialPageRoute(builder: (context) => const OnBoardingScreenFive());
   static MaterialPageRoute get onboardingScreenSix =>
       MaterialPageRoute(builder: (context) => const OnBoardingScreenSix());
+
+  static MaterialPageRoute get home =>
+      MaterialPageRoute(builder: (context) => const Home());
 }

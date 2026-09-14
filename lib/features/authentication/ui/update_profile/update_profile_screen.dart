@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movies_app/core/theme/colors.dart';
+import 'package:movies_app/features/authentication/ui/update_profile/cubit/update_profile_cubit.dart';
+import 'package:movies_app/features/authentication/ui/update_profile/cubit/update_profile_state.dart';
 import 'package:movies_app/features/authentication/ui/update_profile/widgets/avatar_option.dart';
 
 import '../../../../core/assets/auth_assets.dart';
+import '../../../../core/di/di.dart';
+import '../../../../core/routes/app_router.dart';
 import '../../../common/widgets/custom_elevated_button.dart';
-import '../../widget/custom_text_form_field.dart';
+import '../../domain/entity/user_model.dart';
+import '../widgets/custom_text_form_field.dart';
 
 class UpdateProfileScreen extends StatefulWidget {
   const UpdateProfileScreen({super.key});
@@ -14,7 +20,13 @@ class UpdateProfileScreen extends StatefulWidget {
 }
 
 class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
-  int selectedAvatar = 1;
+  final UpdateProfileCubit _updateProfileCubit = getIt();
+  int selectedAvatar = int.parse(UserModel.user.avatar);
+  final TextEditingController nameEditingController = TextEditingController(
+    text: UserModel.user.name,
+  );
+  final TextEditingController phoneNumberEditingController =
+      TextEditingController(text: UserModel.user.phoneNumber);
 
   final List<String> avatars = [
     AuthAssets.profileImage1,
@@ -31,70 +43,121 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   Widget build(BuildContext context) {
     final heightQuery = MediaQuery.of(context).size.height;
     final widthQuery = MediaQuery.of(context).size.width;
-    final TextEditingController nameEditingController = TextEditingController(
-      text: 'John Safwat',
-    );
-    final TextEditingController phoneNumberEditingController =
-        TextEditingController(text: '01000000000');
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('pick avatar'),
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back),
-          onPressed: () {
-            Navigator.pop(context);
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<UpdateProfileCubit, UpdateProfileState>(
+          bloc: _updateProfileCubit,
+          listener: (context, state) {
+            if (state.updateProfileResource.hasError) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(state.updateProfileResource.errorMessage),
+                ),
+              );
+            } else if (state.updateProfileResource.isSuccess) {
+              setState(() {});
+              // Navigator.pushReplacement(context, AppRouter.home);
+            }
           },
         ),
-      ),
-      body: Padding(
-        padding: EdgeInsets.symmetric(vertical: heightQuery * 0.038),
-        child: Column(
-          children: [
-            Center(
-              child: GestureDetector(
-                onTap: openAvatarPicker,
+        BlocListener<UpdateProfileCubit, UpdateProfileState>(
+          bloc: _updateProfileCubit,
+          listener: (context, state) {
+            if (state.deleteAccountResource.hasError) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(state.deleteAccountResource.errorMessage),
+                ),
+              );
+            } else if (state.deleteAccountResource.isSuccess) {
+              Navigator.pushReplacement(context, AppRouter.loginScreen);
+            }
+          },
+        ),
+      ],
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text('pick avatar'),
+          leading: IconButton(
+            icon: Icon(Icons.arrow_back),
+            onPressed: () {
+              Navigator.pop(context);
+            },
+          ),
+        ),
+        body: Padding(
+          padding: EdgeInsets.symmetric(vertical: heightQuery * 0.038),
+          child: Column(
+            children: [
+              Center(
+                child: GestureDetector(
+                  onTap: openAvatarPicker,
 
-                child: Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    Container(
-                      width: MediaQuery.of(context).size.width * 0.34,
-                      height: MediaQuery.of(context).size.height * 0.16,
-                      decoration: const BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Color(0xFFA8D8E8),
-                      ),
-                      child: ClipOval(
-                        child: Image.asset(
-                          avatars[selectedAvatar],
-                          fit: BoxFit.cover,
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      Container(
+                        width: MediaQuery.of(context).size.width * 0.34,
+                        height: MediaQuery.of(context).size.height * 0.16,
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Color(0xFFA8D8E8),
+                        ),
+                        child: ClipOval(
+                          child: Image.asset(
+                            avatars[selectedAvatar],
+                            fit: BoxFit.cover,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
-            SizedBox(height: heightQuery * 0.036),
-            CustomTextFormField(
-              icon: Icon(Icons.person, size: 30),
-              controller: nameEditingController,
-            ),
-            SizedBox(height: heightQuery * 0.021),
-            CustomTextFormField(
-              icon: Icon(Icons.phone_rounded, size: 30),
-              controller: phoneNumberEditingController,
-            ),
-            const Spacer(),
-            CustomElevatedButton(
-              text: 'Delete Account',
-              bottomColor: AppColors.red,
-              textColor: AppColors.white,
-            ),
-            SizedBox(height: heightQuery * 0.021),
-            CustomElevatedButton(text: 'Update Data'),
-          ],
+              SizedBox(height: heightQuery * 0.036),
+              CustomTextFormField(
+                icon: Icon(Icons.person, size: 30),
+                controller: nameEditingController,
+              ),
+              SizedBox(height: heightQuery * 0.021),
+              CustomTextFormField(
+                icon: Icon(Icons.phone_rounded, size: 30),
+                controller: phoneNumberEditingController,
+              ),
+              const Spacer(),
+              BlocBuilder<UpdateProfileCubit, UpdateProfileState>(
+                bloc: _updateProfileCubit,
+                builder: (context, state) {
+                  return Column(
+                    children: [
+                      CustomElevatedButton(
+                        onPressed: () {
+                          _updateProfileCubit.deleteAccount(
+                            id: UserModel.user.id,
+                          );
+                        },
+                        text: 'Delete Account',
+                        bottomColor: AppColors.red,
+                        textColor: AppColors.white,
+                      ),
+                      SizedBox(height: heightQuery * 0.021),
+                      CustomElevatedButton(
+                        onPressed: () {
+                          _updateProfileCubit.updateProfile(
+                            name: nameEditingController.text,
+                            phoneNumber: phoneNumberEditingController.text,
+                            avatar: selectedAvatar.toString(),
+                          );
+                        },
+                        text: 'Update Data',
+                      ),
+                    ],
+                  );
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -191,5 +254,12 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
         );
       },
     );
+  }
+
+  @override
+  void dispose() {
+    nameEditingController.dispose();
+    phoneNumberEditingController.dispose();
+    super.dispose();
   }
 }

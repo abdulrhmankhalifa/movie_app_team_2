@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/assets/auth_assets.dart';
 import '../../../common/widgets/custom_elevated_button.dart';
-import '../../widget/custom_text_form_field.dart';
+import '../widgets/custom_text_form_field.dart';
 
 class ForgetPasswordScreen extends StatelessWidget {
   const ForgetPasswordScreen({super.key});
