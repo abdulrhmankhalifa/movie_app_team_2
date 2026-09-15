@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 import '../domain/entity/user_model.dart';
 import 'firebase_firestore_auth_service.dart';
@@ -18,9 +19,9 @@ abstract class FirebaseAuthService {
       );
 
       ///this line to save the data of user if we needed to use any where
-      UserModel.user = await FirebaseFirestoreAuthService.getUserFromFirestore(
+      UserModel.user = (await FirebaseFirestoreAuthService.getUserFromFirestore(
         credential.user!.uid,
-      );
+      ))!;
       return credential.user;
     } on FirebaseAuthException catch (e) {
       if (e.code == 'user-not-found') {
@@ -33,6 +34,57 @@ abstract class FirebaseAuthService {
     }
     print('walk here');
     return null;
+  }
+
+  // login with google
+  static Future signInWithGoogle() async {
+    try {
+      final GoogleSignInAccount? googleUser = await GoogleSignIn.instance
+          .authenticate();
+      //if user don't login with google
+      if (googleUser == null) {
+        return;
+      }
+
+      final GoogleSignInAuthentication googleAuth = googleUser.authentication;
+
+      final credential = GoogleAuthProvider.credential(
+        idToken: googleAuth.idToken,
+      );
+
+      final userCredential = await FirebaseAuth.instance.signInWithCredential(
+        credential,
+      );
+      final firebaseUser = userCredential.user;
+
+      final existingUser =
+          await FirebaseFirestoreAuthService.getUserFromFirestore(
+            firebaseUser!.uid,
+          );
+      if (existingUser != null) {
+        UserModel.user = existingUser;
+        log("exist in firestore");
+      } else {
+        final newUser = UserModel(
+          id: firebaseUser.uid,
+          name: firebaseUser.displayName ?? googleUser.displayName ?? '',
+          email: firebaseUser.email ?? googleUser.email,
+          phoneNumber: firebaseUser.phoneNumber ?? '',
+          avatar: firebaseUser.photoURL ?? googleUser.photoUrl ?? '',
+          favorites: [],
+        );
+
+        await FirebaseFirestoreAuthService.registerUserInFirestore(newUser);
+        UserModel.user = newUser;
+        log("added to firestore");
+      }
+    } on GoogleSignInException catch (e) {
+      log("Google sign In error ${e.code}");
+    } on FirebaseAuthException catch (e) {
+      log("Firebase Auth  error ${e.code}");
+    } catch (e) {
+      log("Unexpected Error $e");
+    }
   }
 
   /// Create Account

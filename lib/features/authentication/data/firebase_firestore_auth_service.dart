@@ -22,7 +22,7 @@ abstract class FirebaseFirestoreAuthService {
     /// add the user in firestore
   }
 
-  static Future<UserModel> getUserFromFirestore(String id) async {
+  static Future<UserModel?> getUserFromFirestore(String id) async {
     var collection = FirebaseFirestore.instance.collection(
       AppConstants.usersCollection,
     );

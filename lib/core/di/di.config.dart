@@ -15,6 +15,8 @@ import 'package:injectable/injectable.dart' as _i526;
 
 import '../../features/authentication/domain/usecases/delete_account_usecase.dart'
     as _i758;
+import '../../features/authentication/domain/usecases/google_sign_In_usecase.dart'
+    as _i438;
 import '../../features/authentication/domain/usecases/login_usecase.dart'
     as _i995;
 import '../../features/authentication/domain/usecases/register_usecase.dart'
@@ -22,6 +24,8 @@ import '../../features/authentication/domain/usecases/register_usecase.dart'
 import '../../features/authentication/domain/usecases/update_profile_usecase.dart'
     as _i899;
 import '../../features/authentication/ui/login/cubit/login_cubit.dart' as _i229;
+import '../../features/authentication/ui/login/cubit_google_sign_in/google_sign_in_cubit.dart'
+    as _i849;
 import '../../features/authentication/ui/register/cubit/register_cubit.dart'
     as _i860;
 import '../../features/authentication/ui/update_profile/cubit/update_profile_cubit.dart'
@@ -35,6 +39,7 @@ extension GetItInjectableX on _i174.GetIt {
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     gh.factory<_i758.DeleteAccountUsecase>(() => _i758.DeleteAccountUsecase());
+    gh.factory<_i438.GoogleSignInUsecase>(() => _i438.GoogleSignInUsecase());
     gh.factory<_i995.LoginUsecase>(() => _i995.LoginUsecase());
     gh.factory<_i257.RegisterUsecase>(() => _i257.RegisterUsecase());
     gh.factory<_i899.UpdateProfileUsecase>(() => _i899.UpdateProfileUsecase());
@@ -49,6 +54,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i899.UpdateProfileUsecase>(),
         gh<_i758.DeleteAccountUsecase>(),
       ),
+    );
+    gh.factory<_i849.GoogleSignInCubit>(
+      () => _i849.GoogleSignInCubit(gh<_i438.GoogleSignInUsecase>()),
     );
     return this;
   }

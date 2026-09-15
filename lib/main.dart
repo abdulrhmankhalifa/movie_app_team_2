@@ -1,5 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:movies_app/features/splash/ui/splash_screen.dart';
 
 import 'core/di/di.dart';
@@ -12,6 +13,9 @@ void main() async {
   await SharedPrefService.init();
   configureDependencies();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await GoogleSignIn.instance.initialize(
+    serverClientId: "471184640009-hg4kns11tvqui83qklt7q7vshrnudip5.apps.googleusercontent.com",
+  );
   runApp(const MyApp());
 }
 

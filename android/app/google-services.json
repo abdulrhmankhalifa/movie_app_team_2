@@ -12,7 +12,20 @@
           "package_name": "com.moviesapp.movies_app"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "471184640009-254gjbdc7boe12v51g3468n3pamnkfdd.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.moviesapp.movies_app",
+            "certificate_hash": "5caa41e6ef8b54582a656b5005a1301ee95284d8"
+          }
+        },
+        {
+          "client_id": "471184640009-hg4kns11tvqui83qklt7q7vshrnudip5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBuxwZf0nURjtemZr0gX1DCgY8FSXto3Iw"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "471184640009-hg4kns11tvqui83qklt7q7vshrnudip5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "471184640009-n8jdlfkb92p08077fp7gdv1r6c79etob.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.moviesapp.moviesApp"
+              }
+            }
+          ]
         }
       }
     }
