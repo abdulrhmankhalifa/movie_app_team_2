@@ -21,6 +21,8 @@ abstract final class AppColors {
   ///transparent
   static const Color transparent = Colors.transparent;
   static const Color darkGreen = Color(0xff084250);
+  static const Color green = Color(0xff00ff00);
+
   static const Color darkBlack = Color(0xff121312);
   static const Color bloodRed = Color(0xff85210E);
   static const Color darkPurple = Color(0xff4C2471);

@@ -1,9 +1,12 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:injectable/injectable.dart';
 import 'package:movies_app/features/authentication/domain/usecases/delete_account_usecase.dart';
 import 'package:movies_app/features/authentication/domain/usecases/update_profile_usecase.dart';
 import 'package:movies_app/features/authentication/ui/update_profile/cubit/update_profile_state.dart';
 
+import '../../../../../core/app_constants.dart';
+import '../../../../../core/theme/colors.dart';
 import '../../../../common/utils/resource.dart';
 
 @injectable
@@ -30,6 +33,14 @@ class UpdateProfileCubit extends Cubit<UpdateProfileState> {
         emit(
           state.copyWith(updateProfileResource: Resource.success(data: user)),
         );
+        Fluttertoast.showToast(
+          msg: AppConstants.profileUpdated,
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+          backgroundColor: AppColors.green,
+          textColor: AppColors.white,
+          fontSize: 16,
+        );
       } else {
         emit(
           state.copyWith(
@@ -39,12 +50,28 @@ class UpdateProfileCubit extends Cubit<UpdateProfileState> {
             ),
           ),
         );
+        Fluttertoast.showToast(
+          msg: AppConstants.profileUpdateFailed,
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+          backgroundColor: AppColors.red,
+          textColor: AppColors.white,
+          fontSize: 16,
+        );
       }
     } catch (e) {
       emit(
         state.copyWith(
           updateProfileResource: Resource.error(errorMessage: e.toString()),
         ),
+      );
+      Fluttertoast.showToast(
+        msg: AppConstants.profileUpdateFailed,
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+        backgroundColor: AppColors.red,
+        textColor: AppColors.white,
+        fontSize: 16,
       );
     }
   }

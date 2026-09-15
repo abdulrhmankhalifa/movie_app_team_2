@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
+import '../../../core/sheared_prefrences/sheared_prefrences_srevice.dart';
 import '../domain/entity/user_model.dart';
 import 'firebase_firestore_auth_service.dart';
 
@@ -124,12 +125,11 @@ abstract class FirebaseAuthService {
 
   /// reset password
   static Future<void> resetPassword({required String email}) async {
-    final credential = await FirebaseAuth.instance;
     try {
-      credential.sendPasswordResetEmail(email: email.trim());
+      await FirebaseAuth.instance.sendPasswordResetEmail(email: email.trim());
       log('check your email');
     } on FirebaseAuthException catch (e) {
-      String errorMessage = 'something Wrong Happen';
+      String errorMessage = 'Something went wrong';
 
       switch (e.code) {
         case 'invalid-email':
@@ -143,11 +143,16 @@ abstract class FirebaseAuthService {
           errorMessage =
               'Too many attempts have been made; please try again later';
           break;
+        default:
+          errorMessage = e.message ?? 'An error occurred. Please try again.';
+          break;
       }
 
       log('wrong: $errorMessage');
+      throw errorMessage;
     } catch (e) {
       log('wrong: ${e.toString()}');
+      rethrow;
     }
   }
 
@@ -177,6 +182,10 @@ abstract class FirebaseAuthService {
 
   static Future<void> logout() async {
     try {
+      // Clear all saved SharedPreferences data
+      await SharedPrefService.clear();
+
+      // Sign out from Firebase
       await FirebaseAuth.instance.signOut();
     } catch (e) {
       rethrow;

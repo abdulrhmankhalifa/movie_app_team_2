@@ -41,9 +41,13 @@ abstract class FirebaseFirestoreAuthService {
           .collection(AppConstants.usersCollection)
           .doc(UserModel.user.id)
           .update({'name': name, 'phoneNumber': phoneNumber, 'avatar': avatar});
-      print('update data successfully');
+      UserModel.user.name = name;
+      UserModel.user.phoneNumber = phoneNumber;
+      UserModel.user.avatar = avatar;
+      log('update data successfully');
     } catch (e) {
-      print('some error happen $e');
+      log('some error happen $e');
+      rethrow;
     }
   }
 

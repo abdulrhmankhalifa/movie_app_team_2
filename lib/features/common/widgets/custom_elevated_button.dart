@@ -29,31 +29,31 @@ class CustomElevatedButton extends StatelessWidget {
       width: double.infinity,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          backgroundColor: bottomColor,
-          padding: EdgeInsets.symmetric(horizontal: 19),
+          backgroundColor: bottomColor ?? AppColors.onPrimary,
+          disabledBackgroundColor: AppColors.gray,
+          disabledForegroundColor: AppColors.white60Opacity,
+          padding: const EdgeInsets.symmetric(horizontal: 19),
           elevation: 1,
           shape: RoundedRectangleBorder(
             side: BorderSide(color: borderSide ?? AppColors.transparent),
             borderRadius: BorderRadius.circular(15),
           ),
         ),
-
-        ///! I will leave it like thisfor now so the button’s appearance is visible.
-        onPressed: onPressed ?? () {},
-
+        onPressed: onPressed,
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 16.0),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              ?icon,
-              const SizedBox(width: 8),
+              if (icon != null) icon!,
+              if (icon != null) const SizedBox(width: 8),
               Text(
                 text!,
-                style:
-                    textStyle ??
+                style: textStyle ??
                     AppTheme.appTheme.textTheme.labelMedium!.copyWith(
-                      color: textColor ?? AppColors.gray,
+                      color: onPressed == null
+                          ? AppColors.white60Opacity
+                          : (textColor ?? AppColors.gray),
                     ),
               ),
             ],
