@@ -22,11 +22,8 @@ class UpdateProfileScreen extends StatefulWidget {
 class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   final UpdateProfileCubit _updateProfileCubit = getIt();
   int selectedAvatar = int.parse(UserModel.user.avatar);
-  final TextEditingController nameEditingController = TextEditingController(
-    text: UserModel.user.name,
-  );
-  final TextEditingController phoneNumberEditingController =
-      TextEditingController(text: UserModel.user.phoneNumber);
+  late final TextEditingController nameEditingController;
+  late final TextEditingController phoneNumberEditingController;
 
   final List<String> avatars = [
     AuthAssets.profileImage1,
@@ -39,10 +36,50 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
     AuthAssets.profileImage8,
     AuthAssets.profileImage9,
   ];
+
+  int _getAvatarIndex(String avatarStr) {
+    final parsed = int.tryParse(avatarStr);
+    if (parsed != null && parsed >= 0 && parsed < avatars.length) {
+      return parsed;
+    }
+    final index = avatars.indexOf(avatarStr);
+    if (index != -1) {
+      return index;
+    }
+    return 0;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    selectedAvatar = _getAvatarIndex(UserModel.user.avatar);
+    nameEditingController = TextEditingController(text: UserModel.user.name);
+    phoneNumberEditingController = TextEditingController(
+      text: UserModel.user.phoneNumber,
+    );
+
+    nameEditingController.addListener(_onFieldChanged);
+    phoneNumberEditingController.addListener(_onFieldChanged);
+  }
+
+  void _onFieldChanged() {
+    setState(() {});
+  }
+
+  bool get isDataChanged {
+    final nameChanged =
+        nameEditingController.text.trim() != UserModel.user.name.trim();
+    final phoneChanged =
+        phoneNumberEditingController.text.trim() !=
+        UserModel.user.phoneNumber.trim();
+    final avatarChanged =
+        selectedAvatar != _getAvatarIndex(UserModel.user.avatar);
+    return nameChanged || phoneChanged || avatarChanged;
+  }
+
   @override
   Widget build(BuildContext context) {
     final heightQuery = MediaQuery.of(context).size.height;
-    final widthQuery = MediaQuery.of(context).size.width;
 
     return MultiBlocListener(
       listeners: [
@@ -57,7 +94,6 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
               );
             } else if (state.updateProfileResource.isSuccess) {
               setState(() {});
-              // Navigator.pushReplacement(context, AppRouter.home);
             }
           },
         ),
@@ -78,9 +114,9 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
       ],
       child: Scaffold(
         appBar: AppBar(
-          title: Text('pick avatar'),
+          title: const Text('pick avatar'),
           leading: IconButton(
-            icon: Icon(Icons.arrow_back),
+            icon: const Icon(Icons.arrow_back),
             onPressed: () {
               Navigator.pop(context);
             },
@@ -93,7 +129,6 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
               Center(
                 child: GestureDetector(
                   onTap: openAvatarPicker,
-
                   child: Stack(
                     clipBehavior: Clip.none,
                     children: [
@@ -117,12 +152,12 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
               ),
               SizedBox(height: heightQuery * 0.036),
               CustomTextFormField(
-                icon: Icon(Icons.person, size: 30),
+                icon: const Icon(Icons.person, size: 30),
                 controller: nameEditingController,
               ),
               SizedBox(height: heightQuery * 0.021),
               CustomTextFormField(
-                icon: Icon(Icons.phone_rounded, size: 30),
+                icon: const Icon(Icons.phone_rounded, size: 30),
                 controller: phoneNumberEditingController,
               ),
               const Spacer(),
@@ -143,13 +178,18 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                       ),
                       SizedBox(height: heightQuery * 0.021),
                       CustomElevatedButton(
-                        onPressed: () {
-                          _updateProfileCubit.updateProfile(
-                            name: nameEditingController.text,
-                            phoneNumber: phoneNumberEditingController.text,
-                            avatar: selectedAvatar.toString(),
-                          );
-                        },
+                        onPressed:
+                            isDataChanged &&
+                                !state.updateProfileResource.isLoading
+                            ? () {
+                                _updateProfileCubit.updateProfile(
+                                  name: nameEditingController.text.trim(),
+                                  phoneNumber: phoneNumberEditingController.text
+                                      .trim(),
+                                  avatar: selectedAvatar.toString(),
+                                );
+                              }
+                            : null,
                         text: 'Update Data',
                       ),
                     ],
@@ -226,8 +266,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
 
                       itemBuilder: (context, index) {
                         final avatar = avatars[index];
-
-                        final isSelected = avatar == selectedAvatar;
+                        final isSelected = index == selectedAvatar;
 
                         return AvatarOption(
                           imagePath: avatar,
@@ -258,8 +297,11 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
 
   @override
   void dispose() {
+    nameEditingController.removeListener(_onFieldChanged);
+    phoneNumberEditingController.removeListener(_onFieldChanged);
     nameEditingController.dispose();
     phoneNumberEditingController.dispose();
+    _updateProfileCubit.close();
     super.dispose();
   }
 }
