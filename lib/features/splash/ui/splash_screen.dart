@@ -38,9 +38,9 @@ class _SplashScreenState extends State<SplashScreen>
       if (context.mounted) {
         if (FirebaseAuth.instance.currentUser != null) {
           UserModel.user =
-              await FirebaseFirestoreAuthService.getUserFromFirestore(
+              (await FirebaseFirestoreAuthService.getUserFromFirestore(
                 FirebaseAuth.instance.currentUser!.uid,
-              );
+              ))!;
           Navigator.pushReplacement(context, AppRouter.updateProfile);
         } else {
           Navigator.pushReplacement(context, AppRouter.loginScreen);

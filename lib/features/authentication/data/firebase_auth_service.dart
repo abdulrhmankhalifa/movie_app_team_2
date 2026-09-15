@@ -19,9 +19,9 @@ abstract class FirebaseAuthService {
       );
 
       ///this line to save the data of user if we needed to use any where
-      UserModel.user = await FirebaseFirestoreAuthService.getUserFromFirestore(
+      UserModel.user = (await FirebaseFirestoreAuthService.getUserFromFirestore(
         credential.user!.uid,
-      );
+      ))!;
       return credential.user;
     } on FirebaseAuthException catch (e) {
       if (e.code == 'user-not-found') {
@@ -52,10 +52,32 @@ abstract class FirebaseAuthService {
         idToken: googleAuth.idToken,
       );
 
-      await FirebaseAuth.instance.signInWithCredential(credential);
-      //  UserModel.user = await FirebaseFirestoreAuthService.getUserFromFirestore(
-      //   credential.idToke,
-      // );
+      final userCredential = await FirebaseAuth.instance.signInWithCredential(
+        credential,
+      );
+      final firebaseUser = userCredential.user;
+
+      final existingUser =
+          await FirebaseFirestoreAuthService.getUserFromFirestore(
+            firebaseUser!.uid,
+          );
+      if (existingUser != null) {
+        UserModel.user = existingUser;
+        log("exist in firestore");
+      } else {
+        final newUser = UserModel(
+          id: firebaseUser.uid,
+          name: firebaseUser.displayName ?? googleUser.displayName ?? '',
+          email: firebaseUser.email ?? googleUser.email,
+          phoneNumber: firebaseUser.phoneNumber ?? '',
+          avatar: firebaseUser.photoURL ?? googleUser.photoUrl ?? '',
+          favorites: [],
+        );
+
+        await FirebaseFirestoreAuthService.registerUserInFirestore(newUser);
+        UserModel.user = newUser;
+        log("added to firestore");
+      }
     } on GoogleSignInException catch (e) {
       log("Google sign In error ${e.code}");
     } on FirebaseAuthException catch (e) {
@@ -63,7 +85,6 @@ abstract class FirebaseAuthService {
     } catch (e) {
       log("Unexpected Error $e");
     }
-    //   Navigator.pushReplacement(context, AppRouter.updateProfile);
   }
 
   /// Create Account

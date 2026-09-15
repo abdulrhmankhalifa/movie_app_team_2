@@ -13,8 +13,10 @@ class GoogleSignInCubit extends Cubit<GoogleSignInState> {
   Future googleSignIn() async {
     emit(GoogleSignInState(googleSignInResource: Resource.loading()));
     try {
-      await _googleSignInUsecase.call();
-      emit(GoogleSignInState(googleSignInResource: Resource.success()));
+      final user = await _googleSignInUsecase.call();
+      emit(
+        GoogleSignInState(googleSignInResource: Resource.success(data: user)),
+      );
     } catch (e) {
       emit(
         GoogleSignInState(
