@@ -1,9 +1,13 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:movies_app/core/routes/app_router.dart';
 import 'package:movies_app/core/theme/app_theme.dart';
 import 'package:movies_app/core/theme/colors.dart';
 import 'package:movies_app/features/authentication/ui/login/cubit/login_cubit.dart';
+import 'package:movies_app/features/authentication/ui/login/cubit_google_sign_in/google_sign_in_cubit.dart';
+import 'package:movies_app/features/authentication/ui/login/cubit_google_sign_in/google_sign_in_state.dart';
 import 'package:movies_app/features/authentication/ui/widgets/app_validator.dart';
 
 import '../../../../core/assets/auth_assets.dart';
@@ -27,22 +31,42 @@ class _LoginScreenState extends State<LoginScreen> {
       TextEditingController();
 
   LoginCubit loginCubit = getIt();
+  GoogleSignInCubit googleSignInCubit = getIt();
 
   @override
   Widget build(BuildContext context) {
     final heightQuery = MediaQuery.of(context).size.height;
     final widthQuery = MediaQuery.of(context).size.width;
-    return BlocListener<LoginCubit, LoginState>(
-      bloc: loginCubit,
-      listener: (context, state) {
-        if (state.loginResource.hasError) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.loginResource.errorMessage)),
-          );
-        } else if (state.loginResource.isSuccess) {
-          Navigator.pushReplacement(context, AppRouter.updateProfile);
-        }
-      },
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<LoginCubit, LoginState>(
+          bloc: loginCubit,
+          listener: (context, state) {
+            if (state.loginResource.hasError) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(state.loginResource.errorMessage)),
+              );
+            } else if (state.loginResource.isSuccess) {
+              Navigator.pushReplacement(context, AppRouter.updateProfile);
+            }
+          },
+        ),
+        BlocListener<GoogleSignInCubit, GoogleSignInState>(
+          bloc: googleSignInCubit,
+          listener: (context, state) {
+            if (state.googleSignInResource.hasError) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(state.googleSignInResource.errorMessage),
+                ),
+              );
+            } else if (state.googleSignInResource.isSuccess) {
+              ScaffoldMessenger.of(context)
+                  .showSnackBar(SnackBar(content: Text("Every thing is done")));
+            }
+          },
+        ),
+      ],
       child: Scaffold(
         backgroundColor: AppColors.primary,
         body: SingleChildScrollView(
@@ -118,7 +142,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   SizedBox(height: heightQuery * 0.03),
                   CustomElevatedButton(
                     text: 'Login With Google',
-                    onPressed: () {},
+                    onPressed: () {
+                      googleSignInCubit.googleSignIn();
+                    },
                     icon: Image.asset(AuthAssets.Icongoogle),
                   ),
 
@@ -139,4 +165,7 @@ class _LoginScreenState extends State<LoginScreen> {
     _passwordEditingController.dispose();
     super.dispose();
   }
+
+  // final  GoogleSignIn _googleSignIn=GoogleSignIn();
+  //   _googleSignIn.
 }

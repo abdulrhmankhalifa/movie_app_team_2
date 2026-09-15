@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 import '../domain/entity/user_model.dart';
 import 'firebase_firestore_auth_service.dart';
@@ -33,6 +34,36 @@ abstract class FirebaseAuthService {
     }
     print('walk here');
     return null;
+  }
+
+  // login with google
+  static Future signInWithGoogle() async {
+    try {
+      final GoogleSignInAccount? googleUser = await GoogleSignIn.instance
+          .authenticate();
+      //if user don't login with google
+      if (googleUser == null) {
+        return;
+      }
+
+      final GoogleSignInAuthentication googleAuth = googleUser.authentication;
+
+      final credential = GoogleAuthProvider.credential(
+        idToken: googleAuth.idToken,
+      );
+
+      await FirebaseAuth.instance.signInWithCredential(credential);
+      //  UserModel.user = await FirebaseFirestoreAuthService.getUserFromFirestore(
+      //   credential.idToke,
+      // );
+    } on GoogleSignInException catch (e) {
+      log("Google sign In error ${e.code}");
+    } on FirebaseAuthException catch (e) {
+      log("Firebase Auth  error ${e.code}");
+    } catch (e) {
+      log("Unexpected Error $e");
+    }
+    //   Navigator.pushReplacement(context, AppRouter.updateProfile);
   }
 
   /// Create Account
