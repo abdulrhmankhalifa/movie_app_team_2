@@ -4,7 +4,7 @@ abstract final class AuthAssets {
   static const String usaIcon = 'assets/images/usa_icon.png';
   static const String egyptIcon = 'assets/images/egypt_icon.png';
   static const String moviesLogo = 'assets/images/movies_logo.png';
-  static const String Icongoogle = 'assets/images/icon_google_.png';
+  static const String icongoogle = 'assets/images/icon_google_.png';
   static const String profileImage1 = 'assets/profile/profile_image_1.png';
   static const String profileImage2 = 'assets/profile/profile_image_2.png';
   static const String profileImage3 = 'assets/profile/profile_image_3.png';

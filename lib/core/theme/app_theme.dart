@@ -101,6 +101,16 @@ abstract final class AppTheme {
           color: AppColors.primary,
         ),
       ),
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
+        showSelectedLabels: false,
+        showUnselectedLabels: false,
+        selectedIconTheme: const IconThemeData(size: 28),
+        unselectedIconTheme: const IconThemeData(size: 28),
+        type: BottomNavigationBarType.fixed,
+        backgroundColor: AppColors.darkGray,
+        unselectedItemColor: AppColors.white,
+        selectedItemColor: AppColors.onPrimary,
+      ),
     );
   }
 }

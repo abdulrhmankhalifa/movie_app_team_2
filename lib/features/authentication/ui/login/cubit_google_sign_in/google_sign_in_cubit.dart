@@ -1,7 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:movies_app/features/authentication/domain/usecases/google_sign_In_usecase.dart';
-
 import 'package:movies_app/features/authentication/ui/login/cubit_google_sign_in/google_sign_in_state.dart';
 import 'package:movies_app/features/common/utils/resource.dart';
 
