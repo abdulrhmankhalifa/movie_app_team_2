@@ -9,14 +9,14 @@ import 'package:movies_app/features/movies/ui/screens/home/widget/available_now_
 import 'package:movies_app/features/movies/ui/screens/home/widget/movie_category_section.dart';
 import 'package:movies_app/features/movies/ui/screens/home/widget/watch_now_section.dart';
 
-class Home extends StatefulWidget {
-  const Home({super.key});
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
 
   @override
-  State<Home> createState() => _HomeState();
+  State<HomeScreen> createState() => _HomeState();
 }
 
-class _HomeState extends State<Home> {
+class _HomeState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
