@@ -1,10 +1,127 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:movies_app/core/di/di.dart';
+import 'package:movies_app/core/theme/colors.dart';
+import 'package:movies_app/features/movies/domain/entity/movie.dart';
+import 'package:movies_app/features/movies/ui/screens/home/cubit/home_cubit.dart';
+import 'package:movies_app/features/movies/ui/screens/home/cubit/home_state.dart';
+import 'package:movies_app/features/movies/ui/screens/home/widget/available_now_section.dart';
+import 'package:movies_app/features/movies/ui/screens/home/widget/movie_category_section.dart';
+import 'package:movies_app/features/movies/ui/screens/home/widget/watch_now_section.dart';
 
-class Home extends StatelessWidget {
+class Home extends StatefulWidget {
   const Home({super.key});
 
   @override
+  State<Home> createState() => _HomeState();
+}
+
+class _HomeState extends State<Home> {
+  @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return BlocProvider(
+      create: (context) => getIt<HomeCubit>()..getMovies(),
+      child: Scaffold(
+        backgroundColor: AppColors.primary,
+        body: BlocBuilder<HomeCubit, HomeState>(
+          builder: (context, state) {
+            if (state is HomeLoading) {
+              return const Center(
+                child: CircularProgressIndicator(color: AppColors.onPrimary),
+              );
+            } else if (state is HomeError) {
+              return Center(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(Icons.error_outline, color: AppColors.red, size: 48),
+                      const SizedBox(height: 12),
+                      Text(
+                        state.message,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: AppColors.white, fontSize: 16),
+                      ),
+                      const SizedBox(height: 16),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(backgroundColor: AppColors.onPrimary),
+                        onPressed: () => context.read<HomeCubit>().getMovies(),
+                        child: const Text(
+                          'Retry',
+                          style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            } else if (state is HomeSuccess) {
+              final movies = state.movies;
+              if (movies.isEmpty) {
+                return const Center(
+                  child: Text(
+                    "No movies available",
+                    style: TextStyle(color: AppColors.white, fontSize: 16),
+                  ),
+                );
+              }
+
+              // Top movies for Available Now carousel
+              final availableNowMovies = movies.take(6).toList();
+
+              // Dynamically extract all movie categories/genres from existing movies data
+              final Map<String, List<MovieEntity>> categoryMap = {};
+              for (final movie in movies) {
+                for (final genre in movie.genres) {
+                  final trimmed = genre.trim();
+                  if (trimmed.isNotEmpty) {
+                    categoryMap.putIfAbsent(trimmed, () => []).add(movie);
+                  }
+                }
+              }
+
+              // Order categories: ensure 'Action' is first if available (matching the design reference)
+              final categories = categoryMap.keys.toList();
+              if (categories.any((c) => c.toLowerCase() == 'action')) {
+                final actionKey = categories.firstWhere((c) => c.toLowerCase() == 'action');
+                categories.remove(actionKey);
+                categories.insert(0, actionKey);
+              }
+
+              // Fallback if no genres were populated
+              if (categories.isEmpty) {
+                categories.add('All Movies');
+                categoryMap['All Movies'] = movies;
+              }
+
+              return SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AvailableNowSection(movies: availableNowMovies),
+                    const SizedBox(height: 24),
+                    const WatchNowSection(),
+                    const SizedBox(height: 16),
+                    ...categories.map(
+                      (category) => Padding(
+                        padding: const EdgeInsets.only(bottom: 24.0),
+                        child: MovieCategorySection(
+                          categoryName: category,
+                          movies: categoryMap[category]!,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 100), // Reserved spacing for Bottom Navigation
+                  ],
+                ),
+              );
+            }
+            return const SizedBox.shrink();
+          },
+        ),
+      ),
+    );
   }
 }

@@ -1,0 +1,84 @@
+﻿import 'package:flutter/material.dart';
+import 'package:movies_app/core/theme/colors.dart';
+import 'package:movies_app/features/movies/domain/entity/movie.dart';
+import 'package:movies_app/features/movies/ui/screens/home/widget/movie_card.dart';
+
+class MovieCategorySection extends StatelessWidget {
+  final String categoryName;
+  final List<MovieEntity> movies;
+  final VoidCallback? onSeeMore;
+
+  const MovieCategorySection({
+    super.key,
+    required this.categoryName,
+    required this.movies,
+    this.onSeeMore,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (movies.isEmpty) return const SizedBox.shrink();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                categoryName,
+                style: const TextStyle(
+                  color: AppColors.white,
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              InkWell(
+                onTap: onSeeMore ?? () {},
+                borderRadius: BorderRadius.circular(4),
+                child: const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 4.0, horizontal: 2.0),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'See More',
+                        style: TextStyle(
+                          color: AppColors.onPrimary,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      SizedBox(width: 4),
+                      Icon(
+                        Icons.arrow_forward_ios,
+                        color: AppColors.onPrimary,
+                        size: 12,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 14),
+        SizedBox(
+          height: 220,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            physics: const BouncingScrollPhysics(),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            itemCount: movies.length,
+            separatorBuilder: (context, index) => const SizedBox(width: 12),
+            itemBuilder: (context, index) {
+              return MovieCard(movie: movies[index]);
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
