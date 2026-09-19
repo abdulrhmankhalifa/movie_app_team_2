@@ -45,7 +45,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             SnackBar(content: Text(state.registerResource.errorMessage)),
           );
         } else if (state.registerResource.isSuccess) {
-          Navigator.pushReplacement(context, AppRouter.homeScreen);
+          Navigator.pushReplacement(context, AppRouter.main);
         }
       },
       child: Scaffold(
@@ -64,7 +64,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
             child: Center(
               child: Column(
                 children: [
-                  AvatarSelector(selectedAvatar: selectedAvatar),
+                  AvatarSelector(
+                    selectedAvatar: selectedAvatar,
+                    onAvatarSelected: (index) {
+                      setState(() {
+                        selectedAvatar = index;
+                      });
+                    },
+                  ),
                   SizedBox(height: heightQuery * 0.012),
                   CustomTextFormField(
                     controller: _nameEditingController,

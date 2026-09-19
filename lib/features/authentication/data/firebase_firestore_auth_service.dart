@@ -8,7 +8,7 @@ import '../domain/entity/user_model.dart';
 abstract class FirebaseFirestoreAuthService {
   static final FirebaseFirestore db = FirebaseFirestore.instance;
 
-  static Future registerUserInFirestore(UserModel user) async {
+  static Future<void> registerUserInFirestore(UserModel user) async {
     try {
       await db
           .collection(AppConstants.usersCollection)
@@ -17,9 +17,8 @@ abstract class FirebaseFirestoreAuthService {
       log('data saved successufly');
     } catch (e) {
       log('some error happen $e');
+      rethrow;
     }
-
-    /// add the user in firestore
   }
 
   static Future<UserModel?> getUserFromFirestore(String id) async {
@@ -27,7 +26,10 @@ abstract class FirebaseFirestoreAuthService {
       AppConstants.usersCollection,
     );
     var docSnapShot = await collection.doc(id).get();
-    Map<String, dynamic> json = docSnapShot.data() ?? {};
+    if (!docSnapShot.exists || docSnapShot.data() == null) {
+      return null;
+    }
+    Map<String, dynamic> json = docSnapShot.data()!;
     return UserModel.fromJson(json);
   }
 
@@ -57,6 +59,7 @@ abstract class FirebaseFirestoreAuthService {
       log('User data deleted from firestore successfully');
     } catch (e) {
       log('Error deleting user data: $e');
+      rethrow;
     }
   }
 }

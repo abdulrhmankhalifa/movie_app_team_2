@@ -37,11 +37,12 @@ class _SplashScreenState extends State<SplashScreen>
     Future.delayed(const Duration(seconds: 3), () async {
       if (context.mounted) {
         if (FirebaseAuth.instance.currentUser != null) {
+          print(FirebaseAuth.instance.currentUser!.uid);
           UserModel.user =
               (await FirebaseFirestoreAuthService.getUserFromFirestore(
                 FirebaseAuth.instance.currentUser!.uid,
               ))!;
-          Navigator.pushReplacement(context, AppRouter.updateProfile);
+          Navigator.pushReplacement(context, AppRouter.main);
         } else {
           Navigator.pushReplacement(context, AppRouter.loginScreen);
         }

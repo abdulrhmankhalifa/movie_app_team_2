@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:movies_app/core/assets/auth_assets.dart';
+import 'package:movies_app/core/assets/home_assets.dart';
 import 'package:movies_app/core/theme/colors.dart';
 import 'package:movies_app/features/movies/domain/entity/movie.dart';
 
@@ -19,10 +19,7 @@ class _AvailableNowSectionState extends State<AvailableNowSection> {
   @override
   void initState() {
     super.initState();
-    _pageController = PageController(
-      viewportFraction: 0.68,
-      initialPage: 0,
-    );
+    _pageController = PageController(viewportFraction: 0.68, initialPage: 0);
   }
 
   @override
@@ -35,7 +32,8 @@ class _AvailableNowSectionState extends State<AvailableNowSection> {
   Widget build(BuildContext context) {
     if (widget.movies.isEmpty) return const SizedBox.shrink();
 
-    final currentMovie = widget.movies[_currentIndex.clamp(0, widget.movies.length - 1)];
+    final currentMovie =
+        widget.movies[_currentIndex.clamp(0, widget.movies.length - 1)];
     final bgUrl = currentMovie.backgroundImage.isNotEmpty
         ? currentMovie.backgroundImage
         : currentMovie.largeCoverImage;
@@ -55,8 +53,11 @@ class _AvailableNowSectionState extends State<AvailableNowSection> {
                 opacity: 0.35,
                 child: Image.network(
                   bgUrl,
+                  width: double.infinity,
+                  height: MediaQuery.of(context).size.height * 0.70,
                   fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) => const SizedBox.expand(),
+                  errorBuilder: (context, error, stackTrace) =>
+                      const SizedBox.expand(),
                 ),
               ),
             ),
@@ -71,9 +72,9 @@ class _AvailableNowSectionState extends State<AvailableNowSection> {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: const [
-                  Color(0x80000000),
-                  Color(0xD9000000),
-                  AppColors.primary,
+                  AppColors.dark80Opacity,
+                  AppColors.dark60Opacity,
+                  AppColors.darkOpacity,
                 ],
                 stops: const [0.0, 0.65, 1.0],
               ),
@@ -89,9 +90,10 @@ class _AvailableNowSectionState extends State<AvailableNowSection> {
               const SizedBox(height: 12),
               Center(
                 child: Image.asset(
-                  AuthAssets.availableNow,
-                  height: 65,
-                  fit: BoxFit.contain,
+                  HomeAssets.availableNowImage,
+                  height: MediaQuery.of(context).size.height * 0.099,
+                  width: MediaQuery.of(context).size.width * 0.62,
+                  fit: BoxFit.cover,
                 ),
               ),
               const SizedBox(height: 16),
@@ -112,19 +114,21 @@ class _AvailableNowSectionState extends State<AvailableNowSection> {
                       builder: (context, child) {
                         double scale = 1.0;
                         if (_pageController.position.haveDimensions) {
-                          final page = _pageController.page ?? _pageController.initialPage.toDouble();
+                          final page =
+                              _pageController.page ??
+                              _pageController.initialPage.toDouble();
                           final diff = (page - index).abs();
                           scale = (1.0 - (diff * 0.15)).clamp(0.85, 1.0);
                         } else {
                           scale = index == _currentIndex ? 1.0 : 0.85;
                         }
-                        return Transform.scale(
-                          scale: scale,
-                          child: child,
-                        );
+                        return Transform.scale(scale: scale, child: child);
                       },
                       child: Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                        margin: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 8,
+                        ),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(20),
                           boxShadow: [
@@ -143,28 +147,30 @@ class _AvailableNowSectionState extends State<AvailableNowSection> {
                               Image.network(
                                 movie.largeCoverImage,
                                 fit: BoxFit.cover,
-                                loadingBuilder: (context, child, loadingProgress) {
-                                  if (loadingProgress == null) return child;
-                                  return Container(
-                                    color: AppColors.gray,
-                                    child: const Center(
-                                      child: CircularProgressIndicator(
-                                        color: AppColors.onPrimary,
-                                        strokeWidth: 2,
+                                loadingBuilder:
+                                    (context, child, loadingProgress) {
+                                      if (loadingProgress == null) return child;
+                                      return Container(
+                                        color: AppColors.gray,
+                                        child: const Center(
+                                          child: CircularProgressIndicator(
+                                            color: AppColors.onPrimary,
+                                            strokeWidth: 2,
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                errorBuilder: (context, error, stackTrace) =>
+                                    Container(
+                                      color: AppColors.gray,
+                                      child: const Center(
+                                        child: Icon(
+                                          Icons.movie_outlined,
+                                          color: AppColors.white60Opacity,
+                                          size: 48,
+                                        ),
                                       ),
                                     ),
-                                  );
-                                },
-                                errorBuilder: (context, error, stackTrace) => Container(
-                                  color: AppColors.gray,
-                                  child: const Center(
-                                    child: Icon(
-                                      Icons.movie_outlined,
-                                      color: AppColors.white60Opacity,
-                                      size: 48,
-                                    ),
-                                  ),
-                                ),
                               ),
 
                               // Subtle bottom gradient
@@ -190,17 +196,25 @@ class _AvailableNowSectionState extends State<AvailableNowSection> {
                                 top: 12,
                                 left: 12,
                                 child: Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 4,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: const Color(0xD9121312),
                                     borderRadius: BorderRadius.circular(8),
-                                    border: Border.all(color: Colors.white12, width: 0.8),
+                                    border: Border.all(
+                                      color: Colors.white12,
+                                      width: 0.8,
+                                    ),
                                   ),
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       Text(
-                                        movie.rating > 0 ? movie.rating.toStringAsFixed(1) : 'N/A',
+                                        movie.rating > 0
+                                            ? movie.rating.toStringAsFixed(1)
+                                            : 'N/A',
                                         style: const TextStyle(
                                           color: AppColors.white,
                                           fontSize: 13,
@@ -223,6 +237,20 @@ class _AvailableNowSectionState extends State<AvailableNowSection> {
                       ),
                     );
                   },
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16.0,
+                  vertical: 8.0,
+                ),
+                child: Center(
+                  child: Image.asset(
+                    HomeAssets.watchNowImage,
+                    height: MediaQuery.of(context).size.height * 0.15,
+                    width: MediaQuery.of(context).size.width * 0.82,
+                    fit: BoxFit.cover,
+                  ),
                 ),
               ),
             ],

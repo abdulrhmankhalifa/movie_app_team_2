@@ -22,7 +22,7 @@ class _HomeState extends State<HomeScreen> {
     return BlocProvider(
       create: (context) => getIt<HomeCubit>()..getMovies(),
       child: Scaffold(
-        backgroundColor: AppColors.primary,
+        backgroundColor: AppColors.darkOpacity,
         body: BlocBuilder<HomeCubit, HomeState>(
           builder: (context, state) {
             if (state is HomeLoading) {
@@ -36,20 +36,32 @@ class _HomeState extends State<HomeScreen> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.error_outline, color: AppColors.red, size: 48),
+                      const Icon(
+                        Icons.error_outline,
+                        color: AppColors.red,
+                        size: 48,
+                      ),
                       const SizedBox(height: 12),
                       Text(
                         state.message,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(color: AppColors.white, fontSize: 16),
+                        style: const TextStyle(
+                          color: AppColors.white,
+                          fontSize: 16,
+                        ),
                       ),
                       const SizedBox(height: 16),
                       ElevatedButton(
-                        style: ElevatedButton.styleFrom(backgroundColor: AppColors.onPrimary),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.onPrimary,
+                        ),
                         onPressed: () => context.read<HomeCubit>().getMovies(),
                         child: const Text(
                           'Retry',
-                          style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                            color: AppColors.primary,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ],
@@ -84,7 +96,9 @@ class _HomeState extends State<HomeScreen> {
               // Order categories: ensure 'Action' is first if available (matching the design reference)
               final categories = categoryMap.keys.toList();
               if (categories.any((c) => c.toLowerCase() == 'action')) {
-                final actionKey = categories.firstWhere((c) => c.toLowerCase() == 'action');
+                final actionKey = categories.firstWhere(
+                  (c) => c.toLowerCase() == 'action',
+                );
                 categories.remove(actionKey);
                 categories.insert(0, actionKey);
               }
@@ -113,7 +127,9 @@ class _HomeState extends State<HomeScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 100), // Reserved spacing for Bottom Navigation
+                    const SizedBox(
+                      height: 100,
+                    ), // Reserved spacing for Bottom Navigation
                   ],
                 ),
               );

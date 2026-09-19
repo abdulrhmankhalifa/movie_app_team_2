@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "471184640009-q4mu9hp1f33e4pac7h4i9qnisbnsnb9p.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.moviesapp.movies_app",
+            "certificate_hash": "b0fdb60cff63d522d03be12d986c87270e7f4a6b"
+          }
+        },
+        {
           "client_id": "471184640009-hg4kns11tvqui83qklt7q7vshrnudip5.apps.googleusercontent.com",
           "client_type": 3
         }

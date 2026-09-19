@@ -45,7 +45,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 SnackBar(content: Text(state.loginResource.errorMessage)),
               );
             } else if (state.loginResource.isSuccess) {
-              Navigator.pushReplacement(context, AppRouter.updateProfile);
+              Navigator.pushReplacement(context, AppRouter.main);
             }
           },
         ),
@@ -53,14 +53,8 @@ class _LoginScreenState extends State<LoginScreen> {
           bloc: googleSignInCubit,
           listener: (context, state) {
             if (state.googleSignInResource.hasError) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(state.googleSignInResource.errorMessage),
-                ),
-              );
             } else if (state.googleSignInResource.isSuccess) {
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(SnackBar(content: Text("Every thing is done")));
+              Navigator.pushReplacement(context, AppRouter.main);
             }
           },
         ),

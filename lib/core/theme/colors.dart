@@ -28,4 +28,9 @@ abstract final class AppColors {
   static const Color darkPurple = Color(0xff4C2471);
   static const Color darkMaroon = Color(0xff601321);
   static const Color darkGray = Color(0xff2A2C30);
+
+  /// gradiant movie
+  static const Color dark80Opacity = Color(0x121312CC);
+  static const Color dark60Opacity = Color(0x12131299);
+  static const Color darkOpacity = Color(0xFF121312);
 }

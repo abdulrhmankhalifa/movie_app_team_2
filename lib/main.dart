@@ -1,13 +1,11 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:movies_app/features/movies/ui/screens/home/home_screen.dart';
-import 'package:movies_app/features/movies/ui/screens/main/mainScreen.dart';
-import 'package:movies_app/features/splash/ui/splash_screen.dart';
 
 import 'core/di/di.dart';
 import 'core/sheared_prefrences/sheared_prefrences_srevice.dart';
 import 'core/theme/app_theme.dart';
+import 'features/splash/ui/splash_screen.dart';
 import 'firebase_options.dart';
 
 void main() async {
@@ -30,7 +28,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: AppTheme.appTheme,
-      home:  SplashScreen(),
+      home: SplashScreen(),
     );
   }
 }

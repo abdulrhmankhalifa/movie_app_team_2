@@ -16,64 +16,75 @@ class CustomNavigationBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(9.0),
-      child: BottomNavigationBar(
-        backgroundColor: AppColors.gray,
-        currentIndex: currentIndex,
-        onTap: onTap,
-        type: BottomNavigationBarType.fixed,
-        showSelectedLabels: false,
-        showUnselectedLabels: false,
+      padding: const EdgeInsets.all(8),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(16),
+        child: MediaQuery.removePadding(
+          context: context,
+          removeBottom: true,
+          child: SizedBox(
+            height: MediaQuery.of(context).size.height * 0.068,
+            child: BottomNavigationBar(
+              backgroundColor: AppColors.gray,
+              currentIndex: currentIndex,
+              onTap: onTap,
+              type: BottomNavigationBarType.fixed,
+              showSelectedLabels: false,
+              showUnselectedLabels: false,
+              selectedFontSize: 0,
+              unselectedFontSize: 0,
+              items: [
+                BottomNavigationBarItem(
+                  icon: SvgPicture.asset(
+                    AppNavigationBarAssets.homeIcon,
+                    colorFilter: ColorFilter.mode(
+                      currentIndex == 0 ? AppColors.onPrimary : AppColors.white,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                  label: '',
+                  tooltip: 'Home',
+                ),
 
-        items: [
-          BottomNavigationBarItem(
-            icon: SvgPicture.asset(
-              AppNavigationBarAssets.homeIcon,
-              colorFilter: ColorFilter.mode(
-                currentIndex == 0 ? AppColors.onPrimary : AppColors.white,
-                BlendMode.srcIn,
-              ),
-            ),
-            label: '',
-            tooltip: 'Home',
-          ),
+                BottomNavigationBarItem(
+                  icon: SvgPicture.asset(
+                    AppNavigationBarAssets.searchIcon,
+                    colorFilter: ColorFilter.mode(
+                      currentIndex == 1 ? AppColors.onPrimary : AppColors.white,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                  label: '',
+                  tooltip: 'Search',
+                ),
 
-          BottomNavigationBarItem(
-            icon: SvgPicture.asset(
-              AppNavigationBarAssets.searchIcon,
-              colorFilter: ColorFilter.mode(
-                currentIndex == 1 ? AppColors.onPrimary : AppColors.white,
-                BlendMode.srcIn,
-              ),
-            ),
-            label: '',
-            tooltip: 'Search',
-          ),
+                BottomNavigationBarItem(
+                  icon: SvgPicture.asset(
+                    AppNavigationBarAssets.exploreIcon,
+                    colorFilter: ColorFilter.mode(
+                      currentIndex == 2 ? AppColors.onPrimary : AppColors.white,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                  label: '',
+                  tooltip: 'Browse',
+                ),
 
-          BottomNavigationBarItem(
-            icon: SvgPicture.asset(
-              AppNavigationBarAssets.exploreIcon,
-              colorFilter: ColorFilter.mode(
-                currentIndex == 2 ?AppColors.onPrimary : AppColors.white,
-                BlendMode.srcIn,
-              ),
+                BottomNavigationBarItem(
+                  icon: SvgPicture.asset(
+                    AppNavigationBarAssets.profileIcon,
+                    colorFilter: ColorFilter.mode(
+                      currentIndex == 3 ? AppColors.onPrimary : AppColors.white,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                  label: '',
+                  tooltip: 'Profile',
+                ),
+              ],
             ),
-            label: '',
-            tooltip: 'Browse',
           ),
-
-          BottomNavigationBarItem(
-            icon: SvgPicture.asset(
-              AppNavigationBarAssets.profileIcon,
-              colorFilter: ColorFilter.mode(
-                currentIndex == 3 ? AppColors.onPrimary : AppColors.white,
-                BlendMode.srcIn,
-              ),
-            ),
-            label: '',
-            tooltip: 'Profile',
-          ),
-        ],
+        ),
       ),
     );
   }

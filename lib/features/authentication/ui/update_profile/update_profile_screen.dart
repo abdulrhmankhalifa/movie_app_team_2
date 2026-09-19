@@ -25,17 +25,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   late final TextEditingController nameEditingController;
   late final TextEditingController phoneNumberEditingController;
 
-  final List<String> avatars = [
-    AuthAssets.profileImage1,
-    AuthAssets.profileImage2,
-    AuthAssets.profileImage3,
-    AuthAssets.profileImage4,
-    AuthAssets.profileImage5,
-    AuthAssets.profileImage6,
-    AuthAssets.profileImage7,
-    AuthAssets.profileImage8,
-    AuthAssets.profileImage9,
-  ];
+  final List<String> avatars = AuthAssets.avatars;
 
   int _getAvatarIndex(String avatarStr) {
     final parsed = int.tryParse(avatarStr);
@@ -113,8 +103,9 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
         ),
       ],
       child: Scaffold(
+        resizeToAvoidBottomInset: true,
         appBar: AppBar(
-          title: const Text('pick avatar'),
+          title: const Text('Pick Avatar'),
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: () {
@@ -122,79 +113,100 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
             },
           ),
         ),
-        body: Padding(
-          padding: EdgeInsets.symmetric(vertical: heightQuery * 0.038),
-          child: Column(
-            children: [
-              Center(
-                child: GestureDetector(
-                  onTap: openAvatarPicker,
-                  child: Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      Container(
-                        width: MediaQuery.of(context).size.width * 0.34,
-                        height: MediaQuery.of(context).size.height * 0.16,
-                        decoration: const BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Color(0xFFA8D8E8),
-                        ),
-                        child: ClipOval(
-                          child: Image.asset(
-                            avatars[selectedAvatar],
-                            fit: BoxFit.cover,
+        body: SafeArea(
+          child: CustomScrollView(
+            physics: const BouncingScrollPhysics(),
+            slivers: [
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: Column(
+                  children: [
+                    SizedBox(height: heightQuery * 0.038),
+
+                    // Profile Avatar Section
+                    Center(
+                      child: GestureDetector(
+                        onTap: openAvatarPicker,
+                        child: Container(
+                          width: MediaQuery.of(context).size.width * 0.34,
+                          height: MediaQuery.of(context).size.height * 0.16,
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Color(0xFFA8D8E8),
+                          ),
+                          child: ClipOval(
+                            child: Image.asset(
+                              avatars[selectedAvatar],
+                              fit: BoxFit.cover,
+                            ),
                           ),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+
+                    SizedBox(height: heightQuery * 0.036),
+
+                    // Input Form Fields
+                    CustomTextFormField(
+                      icon: const Icon(Icons.person, size: 30),
+                      controller: nameEditingController,
+                    ),
+                    SizedBox(height: heightQuery * 0.021),
+                    CustomTextFormField(
+                      icon: const Icon(Icons.phone_rounded, size: 30),
+                      controller: phoneNumberEditingController,
+                    ),
+
+                    // 👈 This pushes the buttons to the bottom when space is available
+                    const Spacer(),
+
+                    // Action Buttons Section
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 16.0),
+                      child:
+                          BlocBuilder<UpdateProfileCubit, UpdateProfileState>(
+                            bloc: _updateProfileCubit,
+                            builder: (context, state) {
+                              return Column(
+                                children: [
+                                  CustomElevatedButton(
+                                    onPressed: () {
+                                      _updateProfileCubit.deleteAccount(
+                                        id: UserModel.user.id,
+                                      );
+                                    },
+                                    text: 'Delete Account',
+                                    bottomColor: AppColors.red,
+                                    textColor: AppColors.white,
+                                  ),
+                                  SizedBox(height: heightQuery * 0.021),
+                                  CustomElevatedButton(
+                                    onPressed:
+                                        isDataChanged &&
+                                            !state
+                                                .updateProfileResource
+                                                .isLoading
+                                        ? () {
+                                            _updateProfileCubit.updateProfile(
+                                              name: nameEditingController.text
+                                                  .trim(),
+                                              phoneNumber:
+                                                  phoneNumberEditingController
+                                                      .text
+                                                      .trim(),
+                                              avatar: selectedAvatar.toString(),
+                                            );
+                                          }
+                                        : null,
+                                    text: 'Update Data',
+                                  ),
+                                ],
+                              );
+                            },
+                          ),
+                    ),
+                  ],
                 ),
-              ),
-              SizedBox(height: heightQuery * 0.036),
-              CustomTextFormField(
-                icon: const Icon(Icons.person, size: 30),
-                controller: nameEditingController,
-              ),
-              SizedBox(height: heightQuery * 0.021),
-              CustomTextFormField(
-                icon: const Icon(Icons.phone_rounded, size: 30),
-                controller: phoneNumberEditingController,
-              ),
-              const Spacer(),
-              BlocBuilder<UpdateProfileCubit, UpdateProfileState>(
-                bloc: _updateProfileCubit,
-                builder: (context, state) {
-                  return Column(
-                    children: [
-                      CustomElevatedButton(
-                        onPressed: () {
-                          _updateProfileCubit.deleteAccount(
-                            id: UserModel.user.id,
-                          );
-                        },
-                        text: 'Delete Account',
-                        bottomColor: AppColors.red,
-                        textColor: AppColors.white,
-                      ),
-                      SizedBox(height: heightQuery * 0.021),
-                      CustomElevatedButton(
-                        onPressed:
-                            isDataChanged &&
-                                !state.updateProfileResource.isLoading
-                            ? () {
-                                _updateProfileCubit.updateProfile(
-                                  name: nameEditingController.text.trim(),
-                                  phoneNumber: phoneNumberEditingController.text
-                                      .trim(),
-                                  avatar: selectedAvatar.toString(),
-                                );
-                              }
-                            : null,
-                        text: 'Update Data',
-                      ),
-                    ],
-                  );
-                },
               ),
             ],
           ),

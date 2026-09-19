@@ -3,25 +3,21 @@ import 'package:movies_app/core/assets/auth_assets.dart';
 import 'package:movies_app/core/theme/app_theme.dart';
 
 class AvatarSelector extends StatefulWidget {
-  int selectedAvatar;
-  AvatarSelector({super.key, required this.selectedAvatar});
+  final int selectedAvatar;
+  final ValueChanged<int> onAvatarSelected;
+
+  const AvatarSelector({
+    super.key,
+    required this.selectedAvatar,
+    required this.onAvatarSelected,
+  });
 
   @override
   State<AvatarSelector> createState() => _AvatarSelectorState();
 }
 
 class _AvatarSelectorState extends State<AvatarSelector> {
-  final List<String> avatars = [
-    AuthAssets.profileImage1,
-    AuthAssets.profileImage2,
-    AuthAssets.profileImage3,
-    AuthAssets.profileImage4,
-    AuthAssets.profileImage5,
-    AuthAssets.profileImage6,
-    AuthAssets.profileImage7,
-    AuthAssets.profileImage8,
-    AuthAssets.profileImage9,
-  ];
+  final List<String> avatars = AuthAssets.avatars;
 
   @override
   Widget build(BuildContext context) {
@@ -57,9 +53,7 @@ class _AvatarSelectorState extends State<AvatarSelector> {
 
     return GestureDetector(
       onTap: () {
-        setState(() {
-          widget.selectedAvatar = index;
-        });
+        widget.onAvatarSelected(index);
       },
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 250),

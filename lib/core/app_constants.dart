@@ -1,5 +1,6 @@
 class AppConstants {
   static const String usersCollection = "users";
+  static const String userIdKey = "userId";
 
   // 1. Authentication - Login
   static const String loginSuccess =

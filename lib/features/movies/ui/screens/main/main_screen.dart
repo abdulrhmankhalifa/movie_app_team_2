@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:movies_app/features/common/widgets/navigation_bar.dart';
 import 'package:movies_app/features/movies/ui/screens/browse/browse_screen.dart';
 import 'package:movies_app/features/movies/ui/screens/home/home_screen.dart';
-import 'package:movies_app/features/movies/ui/screens/profile/profile_screen.dart';
 import 'package:movies_app/features/movies/ui/screens/search/search_screen.dart';
+
+import '../../../../../core/theme/colors.dart';
+import '../../../../authentication/ui/update_profile/update_profile_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -19,14 +21,15 @@ class _MainScreenState extends State<MainScreen> {
     const HomeScreen(),
     const SearchScreen(),
     const BrowseScreen(),
-    const ProfileScreen(),
+    const UpdateProfileScreen(),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBody: true,
+      backgroundColor: AppColors.transparent,
       body: tabs[currentIndex],
-
       bottomNavigationBar: CustomNavigationBar(
         currentIndex: currentIndex,
         onTap: (index) {

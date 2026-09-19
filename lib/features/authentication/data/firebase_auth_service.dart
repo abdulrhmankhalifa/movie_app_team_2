@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
+import '../../../core/app_constants.dart';
 import '../../../core/sheared_prefrences/sheared_prefrences_srevice.dart';
 import '../domain/entity/user_model.dart';
 import 'firebase_firestore_auth_service.dart';
@@ -23,6 +24,12 @@ abstract class FirebaseAuthService {
       UserModel.user = (await FirebaseFirestoreAuthService.getUserFromFirestore(
         credential.user!.uid,
       ))!;
+
+      await SharedPrefService.setString(
+        AppConstants.userIdKey,
+        credential.user!.uid,
+      );
+
       return credential.user;
     } on FirebaseAuthException catch (e) {
       if (e.code == 'user-not-found') {
@@ -38,16 +45,19 @@ abstract class FirebaseAuthService {
   }
 
   // login with google
-  static Future signInWithGoogle() async {
+  static Future<User?> signInWithGoogle() async {
     try {
       final GoogleSignInAccount? googleUser = await GoogleSignIn.instance
           .authenticate();
       //if user don't login with google
       if (googleUser == null) {
-        return;
+        return null;
       }
 
       final GoogleSignInAuthentication googleAuth = googleUser.authentication;
+      if (googleAuth.idToken == null) {
+        throw "Failed to obtain Google ID token. Please verify Web Client ID configuration.";
+      }
 
       final credential = GoogleAuthProvider.credential(
         idToken: googleAuth.idToken,
@@ -58,9 +68,13 @@ abstract class FirebaseAuthService {
       );
       final firebaseUser = userCredential.user;
 
+      if (firebaseUser == null) {
+        return null;
+      }
+
       final existingUser =
           await FirebaseFirestoreAuthService.getUserFromFirestore(
-            firebaseUser!.uid,
+            firebaseUser.uid,
           );
       if (existingUser != null) {
         UserModel.user = existingUser;
@@ -68,10 +82,13 @@ abstract class FirebaseAuthService {
       } else {
         final newUser = UserModel(
           id: firebaseUser.uid,
-          name: firebaseUser.displayName ?? googleUser.displayName ?? '',
+          name:
+              firebaseUser.displayName ??
+              googleUser.displayName ??
+              'New Google User',
           email: firebaseUser.email ?? googleUser.email,
-          phoneNumber: firebaseUser.phoneNumber ?? '',
-          avatar: firebaseUser.photoURL ?? googleUser.photoUrl ?? '',
+          phoneNumber: firebaseUser.phoneNumber ?? '0100000000',
+          avatar: '1',
           favorites: [],
         );
 
@@ -79,12 +96,22 @@ abstract class FirebaseAuthService {
         UserModel.user = newUser;
         log("added to firestore");
       }
+
+      await SharedPrefService.setString(
+        AppConstants.userIdKey,
+        firebaseUser.uid,
+      );
+
+      return firebaseUser;
     } on GoogleSignInException catch (e) {
       log("Google sign In error ${e.code}");
+      throw "Google Sign-In failed [${e.code}]: ${e.description ?? e.toString()}";
     } on FirebaseAuthException catch (e) {
-      log("Firebase Auth  error ${e.code}");
+      log("Firebase Auth error ${e.code}");
+      throw "Firebase Auth error [${e.code}]: ${e.message}";
     } catch (e) {
       log("Unexpected Error $e");
+      rethrow;
     }
   }
 
@@ -109,7 +136,13 @@ abstract class FirebaseAuthService {
       );
 
       /// add the user in firestore
-      FirebaseFirestoreAuthService.registerUserInFirestore(UserModel.user);
+      await FirebaseFirestoreAuthService.registerUserInFirestore(
+        UserModel.user,
+      );
+      await SharedPrefService.setString(
+        AppConstants.userIdKey,
+        credential.user!.uid,
+      );
       return credential.user;
     } on FirebaseAuthException catch (e) {
       if (e.code == 'weak-password') {
@@ -182,7 +215,8 @@ abstract class FirebaseAuthService {
 
   static Future<void> logout() async {
     try {
-      // Clear all saved SharedPreferences data
+      // Clear all saved SharedPreferences data and userId key
+      await SharedPrefService.remove(AppConstants.userIdKey);
       await SharedPrefService.clear();
 
       // Sign out from Firebase
