@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import 'package:movies_app/core/routes/app_router.dart';
 import 'package:movies_app/core/theme/app_theme.dart';
 import 'package:movies_app/core/theme/colors.dart';
@@ -144,7 +143,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     onPressed: () {
                       googleSignInCubit.googleSignIn();
                     },
-                    icon: Image.asset(AuthAssets.Icongoogle),
+                    icon: Image.asset(AuthAssets.icongoogle),
                   ),
 
                   SizedBox(height: heightQuery * 0.03),
