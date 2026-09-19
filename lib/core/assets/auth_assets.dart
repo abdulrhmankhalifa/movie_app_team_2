@@ -14,5 +14,7 @@ abstract final class AuthAssets {
   static const String profileImage7 = 'assets/profile/profile_image_7.png';
   static const String profileImage8 = 'assets/profile/profile_image_8.png';
   static const String profileImage9 = 'assets/profile/profile_image_9.png';
+  static const String availableNow = 'assets/profile/available_now.png';
+  static const String watchNow = 'assets/profile/watch_now.png';
 
 }
