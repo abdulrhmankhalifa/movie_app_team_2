@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:movies_app/core/assets/home_assets.dart';
 
 import '../../../../core/assets/onboarding_assets.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/colors.dart';
 
 class MoviePoster extends StatelessWidget {
@@ -11,7 +13,7 @@ class MoviePoster extends StatelessWidget {
     final heightQuery = MediaQuery.of(context).size.height;
     final widthQuery = MediaQuery.of(context).size.width;
     return Container(
-      height: heightQuery * 0.82,
+      // height: heightQuery * 0.75,
       width: double.infinity,
       decoration: BoxDecoration(
         image: DecorationImage(
@@ -26,19 +28,41 @@ class MoviePoster extends StatelessWidget {
             end: Alignment.bottomCenter,
             colors: [
               Colors.transparent,
-              Colors.black.withOpacity(0.45),
-              Colors.black.withOpacity(0.85),
-              Colors.black,
+              AppColors.dark60Opacity,
+              AppColors.dark80Opacity,
+              AppColors.darkOpacity,
             ],
           ),
         ),
-        child: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [Icon(Icons.arrow_back_ios, color: AppColors.white)],
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Icon(
+                      Icons.arrow_back_ios,
+                      color: AppColors.white,
+                      size: 40,
+                    ),
+                    Icon(Icons.bookmark, color: AppColors.white, size: 30),
+                  ],
+                ),
+                SizedBox(height: heightQuery * 0.2),
+                Image.asset(HomeAssets.posterPlay),
+                SizedBox(height: heightQuery * 0.2),
+                Text(
+                  'name of movie',
+                  style: AppTheme.appTheme.textTheme.titleLarge,
+                ),
+                SizedBox(height: heightQuery * 0.025),
+                Text('year', style: AppTheme.appTheme.textTheme.displaySmall),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
