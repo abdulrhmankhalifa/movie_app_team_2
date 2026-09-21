@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:movies_app/core/assets/splash_assets.dart';
@@ -37,12 +39,11 @@ class _SplashScreenState extends State<SplashScreen>
     Future.delayed(const Duration(seconds: 3), () async {
       if (context.mounted) {
         if (FirebaseAuth.instance.currentUser != null) {
-          print(FirebaseAuth.instance.currentUser!.uid);
           UserModel.user =
               (await FirebaseFirestoreAuthService.getUserFromFirestore(
                 FirebaseAuth.instance.currentUser!.uid,
               ))!;
-          Navigator.pushReplacement(context, AppRouter.main);
+          Navigator.pushReplacement(context, AppRouter.movieDetails);
         } else {
           Navigator.pushReplacement(context, AppRouter.loginScreen);
         }

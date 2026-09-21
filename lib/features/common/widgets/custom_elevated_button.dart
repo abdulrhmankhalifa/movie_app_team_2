@@ -45,11 +45,12 @@ class CustomElevatedButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (icon != null) icon!,
+              ?icon,
               if (icon != null) const SizedBox(width: 8),
               Text(
                 text!,
-                style: textStyle ??
+                style:
+                    textStyle ??
                     AppTheme.appTheme.textTheme.labelMedium!.copyWith(
                       color: onPressed == null
                           ? AppColors.white60Opacity

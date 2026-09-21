@@ -2,7 +2,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:movies_app/features/movies/domain/usecase/get_movies_usecase.dart';
 import 'package:movies_app/features/movies/ui/screens/home/cubit/home_state.dart';
-import 'package:movies_app/features/network/api_resulte.dart';
 
 @injectable
 class HomeCubit extends Cubit<HomeState> {

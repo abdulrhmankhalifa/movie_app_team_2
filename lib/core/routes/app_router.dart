@@ -11,6 +11,7 @@ import 'package:movies_app/features/onboarding/ui/screens/onboarding_screen_thre
 import 'package:movies_app/features/onboarding/ui/screens/onboarding_screen_two.dart';
 
 import '../../features/authentication/ui/login/login_screen.dart';
+import '../../features/movie_detials/ui/movie_detials_screen.dart';
 import '../../features/movies/ui/screens/main/main_screen.dart';
 
 abstract class AppRouter {
@@ -39,4 +40,7 @@ abstract class AppRouter {
       MaterialPageRoute(builder: (context) => HomeScreen());
   static MaterialPageRoute get main =>
       MaterialPageRoute(builder: (context) => MainScreen());
+
+  static MaterialPageRoute get movieDetails =>
+      MaterialPageRoute(builder: (context) => MovieDetailsScreen());
 }
