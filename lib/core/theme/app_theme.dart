@@ -100,6 +100,11 @@ abstract final class AppTheme {
           fontWeight: FontWeight.w600,
           color: AppColors.primary,
         ),
+        displaySmall: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+          color: AppColors.lightGray,
+        ),
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
         showSelectedLabels: false,

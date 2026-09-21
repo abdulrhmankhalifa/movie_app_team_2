@@ -10,7 +10,6 @@ class CustomElevatedButton extends StatelessWidget {
   final Widget? icon;
   final TextStyle? textStyle;
   final Color? borderSide;
-
   const CustomElevatedButton({
     super.key,
     this.icon,

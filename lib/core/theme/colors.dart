@@ -33,4 +33,5 @@ abstract final class AppColors {
   static const Color dark80Opacity = Color(0x121312CC);
   static const Color dark60Opacity = Color(0x12131299);
   static const Color darkOpacity = Color(0xFF121312);
+  static const Color lightGray = Color(0xFFadadad);
 }
