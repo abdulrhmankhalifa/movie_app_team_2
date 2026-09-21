@@ -1,3 +1,5 @@
+// ignore_for_file: file_names, deprecated_member_use
+
 import 'package:flutter/material.dart';
 import 'package:movies_app/core/assets/onboarding_assets.dart';
 import 'package:movies_app/core/routes/app_router.dart';
@@ -41,7 +43,6 @@ class CustomBottomCardOnboarding extends StatelessWidget {
             Colors.black,
           ],
         ),
-
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(40),
           topRight: Radius.circular(40),

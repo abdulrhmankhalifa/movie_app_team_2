@@ -6,7 +6,7 @@ abstract final class AppTheme {
   static ThemeData get appTheme {
     return ThemeData(
       primaryColor: AppColors.primary,
-      scaffoldBackgroundColor: AppColors.primary,
+      scaffoldBackgroundColor: AppColors.darkOpacity,
       colorScheme: ColorScheme(
         brightness: Brightness.dark,
         primary: AppColors.primary,

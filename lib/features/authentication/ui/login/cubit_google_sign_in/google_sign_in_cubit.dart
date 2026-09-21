@@ -38,7 +38,6 @@ class GoogleSignInCubit extends Cubit<GoogleSignInState> {
           googleSignInResource: Resource.error(errorMessage: e.toString()),
         ),
       );
-      print(e.toString());
       Fluttertoast.showToast(
         msg: e.toString(),
         toastLength: Toast.LENGTH_SHORT,

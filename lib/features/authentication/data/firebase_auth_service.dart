@@ -1,3 +1,5 @@
+// ignore_for_file: unnecessary_nullable_for_final_variable_declarations
+
 import 'dart:developer';
 
 import 'package:firebase_auth/firebase_auth.dart';
@@ -40,7 +42,6 @@ abstract class FirebaseAuthService {
     } catch (e) {
       log(e.toString());
     }
-    print('walk here');
     return null;
   }
 
