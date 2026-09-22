@@ -43,7 +43,7 @@ class _SplashScreenState extends State<SplashScreen>
               (await FirebaseFirestoreAuthService.getUserFromFirestore(
                 FirebaseAuth.instance.currentUser!.uid,
               ))!;
-          Navigator.pushReplacement(context, AppRouter.movieDetails);
+          Navigator.pushReplacement(context, AppRouter.main);
         } else {
           Navigator.pushReplacement(context, AppRouter.loginScreen);
         }

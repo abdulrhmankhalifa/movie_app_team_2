@@ -23,6 +23,7 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
+  final _formKey = GlobalKey<FormState>();
   int selectedAvatar = 1;
   final TextEditingController _emailEditingController = TextEditingController();
   final TextEditingController _passwordEditingController =
@@ -64,78 +65,96 @@ class _RegisterScreenState extends State<RegisterScreen> {
         body: SingleChildScrollView(
           child: SafeArea(
             child: Center(
-              child: Column(
-                children: [
-                  AvatarSelector(
-                    selectedAvatar: selectedAvatar,
-                    onAvatarSelected: (index) {
-                      setState(() {
-                        selectedAvatar = index;
-                      });
-                    },
-                  ),
-                  SizedBox(height: heightQuery * 0.012),
-                  CustomTextFormField(
-                    controller: _nameEditingController,
-                    validator: AppValidator.nameValidator,
-                    hintText: "Name",
-                    icon: Icon(Icons.badge_outlined, size: 30),
-                  ),
-                  SizedBox(height: heightQuery * 0.025),
-                  CustomTextFormField(
-                    controller: _emailEditingController,
-                    validator: AppValidator.emailValidator,
-                    hintText: 'Email',
-                    icon: Icon(Icons.email_outlined, size: 30),
-                  ),
-                  SizedBox(height: heightQuery * 0.025),
-                  CustomTextFormField(
-                    controller: _passwordEditingController,
-                    validator: AppValidator.passwordValidator,
-                    hintText: 'Password',
-                    icon: Icon(Icons.lock_rounded, size: 30),
-                    passwordIcon: Icon(Icons.visibility_off_rounded, size: 25),
-                  ),
-                  SizedBox(height: heightQuery * 0.025),
-                  CustomTextFormField(
-                    controller: _confirmPasswordEditingController,
-                    validator: AppValidator.confirmPasswordValidator,
-                    hintText: 'Confirm Password',
-                    icon: Icon(Icons.lock_rounded, size: 30),
-                    passwordIcon: Icon(Icons.visibility_off_rounded, size: 25),
-                  ),
-                  SizedBox(height: heightQuery * 0.025),
-                  CustomTextFormField(
-                    controller: _phoneNumberEditingController,
-                    validator: AppValidator.validatePhoneNumber,
-                    hintText: 'Phone Number',
-                    icon: Icon(Icons.phone_rounded, size: 30),
-                  ),
-                  SizedBox(height: heightQuery * 0.025),
-                  BlocBuilder<RegisterCubit, RegisterState>(
-                    bloc: _registerCubit,
-                    builder: (context, state) {
-                      return CustomElevatedButton(
-                        text: "Create Account",
-                        onPressed: () {
-                          _registerCubit.signUp(
-                            email: _emailEditingController.text,
-                            password: _passwordEditingController.text,
-                            name: _nameEditingController.text,
-                            phoneNumber: _phoneNumberEditingController.text,
-                            avatar: selectedAvatar.toString(),
-                          );
-                        },
-                      );
-                    },
-                  ),
-                  SizedBox(height: heightQuery * 0.019),
-                  alreadyHaveAccount(() {
-                    Navigator.push(context, AppRouter.loginScreen);
-                  }),
-                  SizedBox(height: heightQuery * 0.019),
-                  LanguageToggle(),
-                ],
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  children: [
+                    AvatarSelector(
+                      selectedAvatar: selectedAvatar,
+                      onAvatarSelected: (index) {
+                        setState(() {
+                          selectedAvatar = index;
+                        });
+                      },
+                    ),
+                    SizedBox(height: heightQuery * 0.012),
+                    CustomTextFormField(
+                      controller: _nameEditingController,
+                      validator: AppValidator.nameValidator,
+                      hintText: "Name",
+                      icon: Icon(Icons.badge_outlined, size: 30),
+                    ),
+                    SizedBox(height: heightQuery * 0.025),
+                    CustomTextFormField(
+                      controller: _emailEditingController,
+                      validator: AppValidator.emailValidator,
+                      hintText: 'Email',
+                      icon: Icon(Icons.email_outlined, size: 30),
+                    ),
+                    SizedBox(height: heightQuery * 0.025),
+                    CustomTextFormField(
+                      controller: _passwordEditingController,
+                      validator: AppValidator.passwordValidator,
+                      hintText: 'Password',
+                      icon: Icon(Icons.lock_rounded, size: 30),
+                      passwordIcon: Icon(
+                        Icons.visibility_off_rounded,
+                        size: 25,
+                      ),
+                    ),
+                    SizedBox(height: heightQuery * 0.025),
+                    CustomTextFormField(
+                      controller: _confirmPasswordEditingController,
+                      validator: (value) =>
+                          AppValidator.confirmPasswordValidator(
+                            _passwordEditingController.text,
+                            confirmPassword: value,
+                          ),
+                      hintText: 'Confirm Password',
+                      icon: Icon(Icons.lock_rounded, size: 30),
+                      passwordIcon: Icon(
+                        Icons.visibility_off_rounded,
+                        size: 25,
+                      ),
+                    ),
+                    SizedBox(height: heightQuery * 0.025),
+                    CustomTextFormField(
+                      controller: _phoneNumberEditingController,
+                      validator: AppValidator.validatePhoneNumber,
+                      hintText: 'Phone Number',
+                      icon: Icon(Icons.phone_rounded, size: 30),
+                    ),
+                    SizedBox(height: heightQuery * 0.025),
+                    BlocBuilder<RegisterCubit, RegisterState>(
+                      bloc: _registerCubit,
+                      builder: (context, state) {
+                        return CustomElevatedButton(
+                          text: "Create Account",
+                          onPressed: state.registerResource.isLoading
+                              ? null
+                              : () {
+                                  if (_formKey.currentState!.validate()) {
+                                    _registerCubit.signUp(
+                                      email: _emailEditingController.text,
+                                      password: _passwordEditingController.text,
+                                      name: _nameEditingController.text,
+                                      phoneNumber:
+                                          _phoneNumberEditingController.text,
+                                      avatar: selectedAvatar.toString(),
+                                    );
+                                  }
+                                },
+                        );
+                      },
+                    ),
+                    SizedBox(height: heightQuery * 0.019),
+                    alreadyHaveAccount(() {
+                      Navigator.push(context, AppRouter.loginScreen);
+                    }),
+                    SizedBox(height: heightQuery * 0.019),
+                    LanguageToggle(),
+                  ],
+                ),
               ),
             ),
           ),
