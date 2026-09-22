@@ -1,16 +1,17 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:movies_app/features/movie_detials/ui/movie_detials_screen.dart';
 
 import 'core/di/di.dart';
 import 'core/sheared_prefrences/sheared_prefrences_srevice.dart';
 import 'core/theme/app_theme.dart';
-import 'features/splash/ui/splash_screen.dart';
 import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SharedPrefService.init();
+
   configureDependencies();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await GoogleSignIn.instance.initialize(
@@ -28,7 +29,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: AppTheme.appTheme,
-      home: SplashScreen(),
+      home: MovieDetailsScreen(),
     );
   }
 }

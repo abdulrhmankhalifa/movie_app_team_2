@@ -182,10 +182,11 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                                   SizedBox(height: heightQuery * 0.021),
                                   CustomElevatedButton(
                                     onPressed:
-                                        isDataChanged &&
-                                            !state
-                                                .updateProfileResource
-                                                .isLoading
+                                        state.updateProfileResource.isLoading ||
+                                            isDataChanged &&
+                                                !state
+                                                    .updateProfileResource
+                                                    .isLoading
                                         ? () {
                                             _updateProfileCubit.updateProfile(
                                               name: nameEditingController.text

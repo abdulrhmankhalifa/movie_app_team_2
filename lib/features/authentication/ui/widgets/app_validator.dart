@@ -16,17 +16,18 @@ abstract class AppValidator {
   static String? emailValidator(
     String? email, {
     String? requiredMsg,
-    String? tooShortMsg,
     String? invalidMsg,
   }) {
     if (email == null || email.isEmpty) {
       return requiredMsg ?? 'Please enter your email';
     }
-    if (email.length < 3) {
-      return tooShortMsg ?? 'Email must be at least 3 characters';
-    }
-    if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(email)) {
-      return invalidMsg ?? 'Please enter a valid email';
+    // Must be a valid email ending with @gmail.com
+    final gmailRegex = RegExp(
+      r'^[a-zA-Z0-9._%+\-]+@gmail\.com$',
+      caseSensitive: false,
+    );
+    if (!gmailRegex.hasMatch(email.trim())) {
+      return invalidMsg ?? 'Please enter a valid Gmail address (example@gmail.com)';
     }
     return null;
   }
@@ -35,12 +36,24 @@ abstract class AppValidator {
     String? password, {
     String? requiredMsg,
     String? tooShortMsg,
+    String? noUpperMsg,
+    String? noLowerMsg,
+    String? noDigitMsg,
   }) {
     if (password == null || password.isEmpty) {
       return requiredMsg ?? 'Please enter your password';
     }
-    if (password.length < 6) {
-      return tooShortMsg ?? 'Password must be at least 6 characters';
+    if (password.length < 8) {
+      return tooShortMsg ?? 'Password must be at least 8 characters';
+    }
+    if (!password.contains(RegExp(r'[A-Z]'))) {
+      return noUpperMsg ?? 'Password must contain at least one uppercase letter';
+    }
+    if (!password.contains(RegExp(r'[a-z]'))) {
+      return noLowerMsg ?? 'Password must contain at least one lowercase letter';
+    }
+    if (!password.contains(RegExp(r'[0-9]'))) {
+      return noDigitMsg ?? 'Password must contain at least one number';
     }
     return null;
   }
@@ -60,6 +73,7 @@ abstract class AppValidator {
     return null;
   }
 
+  /// Phone must be exactly 11 digits and start with "01".
   static String? validatePhoneNumber(
     String? phone, {
     String? requiredMsg,
@@ -68,9 +82,10 @@ abstract class AppValidator {
     if (phone == null || phone.trim().isEmpty) {
       return requiredMsg ?? 'Please enter your phone number';
     }
-    final cleanPhone = phone.trim().replaceAll(RegExp(r'[\s-]'), '');
-    if (!RegExp(r'^\+?[0-9]{10,15}$').hasMatch(cleanPhone)) {
-      return invalidMsg ?? 'Please enter a valid phone number';
+    final clean = phone.trim();
+    if (!RegExp(r'^01[0-9]{9}$').hasMatch(clean)) {
+      return invalidMsg ??
+          'Phone must be 11 digits and start with 01 (e.g. 01012345678)';
     }
     return null;
   }

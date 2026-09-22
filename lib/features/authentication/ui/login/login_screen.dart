@@ -26,6 +26,7 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  final _formKey = GlobalKey<FormState>();
   final TextEditingController _emailEditingController = TextEditingController();
   final TextEditingController _passwordEditingController =
       TextEditingController();
@@ -66,85 +67,93 @@ class _LoginScreenState extends State<LoginScreen> {
         body: SingleChildScrollView(
           child: SafeArea(
             child: Center(
-              child: Column(
-                crossAxisAlignment: .center,
-                children: [
-                  SizedBox(height: heightQuery * 0.07),
-                  Image.asset(
-                    AuthAssets.moviesLogo,
-                    width: MediaQuery.of(context).size.width * 0.28,
-                    height: MediaQuery.of(context).size.height * 0.12,
-                  ),
-                  SizedBox(height: MediaQuery.of(context).size.height * 0.07),
-                  CustomTextFormField(
-                    controller: _emailEditingController,
-                    validator: AppValidator.emailValidator,
-                    hintText: 'Email',
-                    icon: Icon(Icons.email_outlined, size: 30),
-                  ),
-                  SizedBox(height: heightQuery * 0.023),
-                  CustomTextFormField(
-                    controller: _passwordEditingController,
-                    validator: AppValidator.passwordValidator,
-                    hintText: 'Password',
-                    icon: Icon(Icons.lock_rounded, size: 30),
-                    passwordIcon: Icon(Icons.visibility_off_rounded, size: 25),
-                  ),
-                  SizedBox(height: heightQuery * 0.019),
-                  Padding(
-                    padding: const EdgeInsets.only(right: 10),
-                    child: Align(
-                      alignment: Alignment.centerRight,
-                      child: textForgetPassword(() {
-                        Navigator.push(context, AppRouter.forgetPassword);
-                      }),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: .center,
+                  children: [
+                    SizedBox(height: heightQuery * 0.07),
+                    Image.asset(
+                      AuthAssets.moviesLogo,
+                      width: MediaQuery.of(context).size.width * 0.28,
+                      height: MediaQuery.of(context).size.height * 0.12,
                     ),
-                  ),
-                  SizedBox(height: heightQuery * 0.034),
-                  BlocBuilder<LoginCubit, LoginState>(
-                    bloc: loginCubit,
-                    builder: (context, state) {
-                      return CustomElevatedButton(
-                        text: 'Login',
-                        onPressed: () {
-                          loginCubit.login(
-                            email: _emailEditingController.text,
-                            password: _passwordEditingController.text,
-                          );
-                        },
-                      );
-                    },
-                  ),
-                  SizedBox(height: heightQuery * 0.023),
-                  textCreateOne(() {
-                    Navigator.push(context, AppRouter.registerScreen);
-                  }),
-                  SizedBox(height: heightQuery * 0.03),
-                  Row(
-                    mainAxisAlignment: .center,
-                    children: [
-                      Expanded(child: Divider(indent: 50, endIndent: 15)),
-                      Text(
-                        'OR',
-                        style: AppTheme.appTheme.textTheme.labelSmall!.copyWith(
-                          color: AppColors.onPrimary,
-                        ),
+                    SizedBox(height: MediaQuery.of(context).size.height * 0.07),
+                    CustomTextFormField(
+                      controller: _emailEditingController,
+                      validator: AppValidator.emailValidator,
+                      hintText: 'Email',
+                      icon: Icon(Icons.email_outlined, size: 30),
+                    ),
+                    SizedBox(height: heightQuery * 0.023),
+                    CustomTextFormField(
+                      controller: _passwordEditingController,
+                      validator: AppValidator.passwordValidator,
+                      hintText: 'Password',
+                      icon: Icon(Icons.lock_rounded, size: 30),
+                      passwordIcon: Icon(
+                        Icons.visibility_off_rounded,
+                        size: 25,
                       ),
-                      Expanded(child: Divider(indent: 15, endIndent: 50)),
-                    ],
-                  ),
-                  SizedBox(height: heightQuery * 0.03),
-                  CustomElevatedButton(
-                    text: 'Login With Google',
-                    onPressed: () {
-                      googleSignInCubit.googleSignIn();
-                    },
-                    icon: Image.asset(AuthAssets.icongoogle),
-                  ),
-
-                  SizedBox(height: heightQuery * 0.03),
-                  LanguageToggle(),
-                ],
+                    ),
+                    SizedBox(height: heightQuery * 0.019),
+                    Padding(
+                      padding: const EdgeInsets.only(right: 10),
+                      child: Align(
+                        alignment: Alignment.centerRight,
+                        child: textForgetPassword(() {
+                          Navigator.push(context, AppRouter.forgetPassword);
+                        }),
+                      ),
+                    ),
+                    SizedBox(height: heightQuery * 0.034),
+                    BlocBuilder<LoginCubit, LoginState>(
+                      bloc: loginCubit,
+                      builder: (context, state) {
+                        return CustomElevatedButton(
+                          text: 'Login',
+                          onPressed: state.loginResource.isLoading
+                              ? null
+                              : () {
+                                  if (_formKey.currentState!.validate()) {
+                                    loginCubit.login(
+                                      email: _emailEditingController.text,
+                                      password: _passwordEditingController.text,
+                                    );
+                                  }
+                                },
+                        );
+                      },
+                    ),
+                    SizedBox(height: heightQuery * 0.023),
+                    textCreateOne(() {
+                      Navigator.push(context, AppRouter.registerScreen);
+                    }),
+                    SizedBox(height: heightQuery * 0.03),
+                    Row(
+                      mainAxisAlignment: .center,
+                      children: [
+                        Expanded(child: Divider(indent: 50, endIndent: 15)),
+                        Text(
+                          'OR',
+                          style: AppTheme.appTheme.textTheme.labelSmall!
+                              .copyWith(color: AppColors.onPrimary),
+                        ),
+                        Expanded(child: Divider(indent: 15, endIndent: 50)),
+                      ],
+                    ),
+                    SizedBox(height: heightQuery * 0.03),
+                    CustomElevatedButton(
+                      text: 'Login With Google',
+                      onPressed: () {
+                        googleSignInCubit.googleSignIn();
+                      },
+                      icon: Image.asset(AuthAssets.icongoogle),
+                    ),
+                    SizedBox(height: heightQuery * 0.03),
+                    LanguageToggle(),
+                  ],
+                ),
               ),
             ),
           ),
