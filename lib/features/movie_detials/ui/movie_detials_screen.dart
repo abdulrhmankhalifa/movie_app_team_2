@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movies_app/core/di/di.dart';
+import 'package:movies_app/features/movie_detials/data/function/get_movie_url.dart';
 
 import 'package:movies_app/features/movie_detials/ui/cubit/cubit/movie_details_cubit.dart';
 import 'package:movies_app/features/movie_detials/ui/widgets/movie_poster.dart';
@@ -78,7 +79,9 @@ class MovieDetailsScreen extends StatelessWidget {
                       onpressed: () => Navigator.pop(context),
                     ),
                     CustomElevatedButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        openMovieUrl(state.movieDetailsEntity.url);
+                      },
                       bottomColor: AppColors.red,
                       text: 'Watch',
                       textColor: AppColors.white,
