@@ -35,6 +35,22 @@ import '../../features/authentication/ui/register/cubit/register_cubit.dart'
     as _i860;
 import '../../features/authentication/ui/update_profile/cubit/update_profile_cubit.dart'
     as _i236;
+import '../../features/movie_detials/data/mapper/movie_details_mapper.dart'
+    as _i88;
+import '../../features/movie_detials/data/mapper/suggestions_mapper.dart'
+    as _i77;
+import '../../features/movie_detials/data/repository/data_source/remote_data_source/movie_details_remote_data_source.dart'
+    as _i559;
+import '../../features/movie_detials/data/repository/data_source/remote_data_source/movie_details_remote_data_source_imp.dart'
+    as _i371;
+import '../../features/movie_detials/data/repository/movie_details_repository_imp.dart'
+    as _i56;
+import '../../features/movie_detials/domain/repository/movie_details_repository.dart'
+    as _i6;
+import '../../features/movie_detials/domain/usecases/get_movie_details_usecase.dart'
+    as _i108;
+import '../../features/movie_detials/ui/cubit/cubit/movie_details_cubit.dart'
+    as _i136;
 import '../../features/movies/data/mapper/movie_mapper.dart' as _i133;
 import '../../features/movies/data/repository/home_repository/data_sources/remote_data_source/home_remote_data_source.dart'
     as _i650;
@@ -63,6 +79,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i995.LoginUsecase>(() => _i995.LoginUsecase());
     gh.factory<_i257.RegisterUsecase>(() => _i257.RegisterUsecase());
     gh.factory<_i899.UpdateProfileUsecase>(() => _i899.UpdateProfileUsecase());
+    gh.factory<_i88.MovieDetailsMapper>(() => _i88.MovieDetailsMapper());
+    gh.factory<_i77.SuggestionsMapper>(() => _i77.SuggestionsMapper());
     gh.factory<_i133.MovieMapper>(() => _i133.MovieMapper());
     gh.factory<_i229.LoginCubit>(
       () => _i229.LoginCubit(gh<_i995.LoginUsecase>()),
@@ -70,6 +88,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i392.ApiServices>(() => _i392.ApiServices(gh<_i361.Dio>()));
     gh.factory<_i860.RegisterCubit>(
       () => _i860.RegisterCubit(gh<_i257.RegisterUsecase>()),
+    );
+    gh.factory<_i559.MovieDetailsRemoteDataSource>(
+      () => _i371.MovieDetailsRemoteDataSourceImp(gh<_i392.ApiServices>()),
     );
     gh.factory<_i650.HomeRemoteDataSource>(
       () => _i244.HomeRemoteDataSourceImpl(gh<_i392.ApiServices>()),
@@ -92,8 +113,20 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i133.MovieMapper>(),
       ),
     );
+    gh.factory<_i6.MovieDetailsRepository>(
+      () => _i56.MovieDetailsRepositoryImp(
+        gh<_i88.MovieDetailsMapper>(),
+        gh<_i559.MovieDetailsRemoteDataSource>(),
+      ),
+    );
     gh.factory<_i1050.GetMoviesUseCase>(
       () => _i1050.GetMoviesUseCase(gh<_i163.HomeRepository>()),
+    );
+    gh.factory<_i108.GetMovieDetailsUsecase>(
+      () => _i108.GetMovieDetailsUsecase(gh<_i6.MovieDetailsRepository>()),
+    );
+    gh.factory<_i136.MovieDetailsCubit>(
+      () => _i136.MovieDetailsCubit(gh<_i108.GetMovieDetailsUsecase>()),
     );
     gh.factory<_i12.HomeCubit>(
       () => _i12.HomeCubit(gh<_i1050.GetMoviesUseCase>()),

@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:movies_app/core/assets/home_assets.dart';
+import 'package:movies_app/features/movie_detials/domain/entity/movie_details.dart';
 
-import '../../../../core/assets/onboarding_assets.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/colors.dart';
 
 class MoviePoster extends StatelessWidget {
-  const MoviePoster({super.key});
+  final MovieDetailsEntity movieDetailsEntity;
+  final Function() onpressed;
+  const MoviePoster({
+    super.key,
+    required this.movieDetailsEntity,
+    required this.onpressed,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +23,8 @@ class MoviePoster extends StatelessWidget {
       width: double.infinity,
       decoration: BoxDecoration(
         image: DecorationImage(
-          image: AssetImage(OnboardingAssets.onboardingImage1),
+          image: NetworkImage(movieDetailsEntity.image),
+          // image: AssetImage(OnboardingAssets.onboardingImage1),
           fit: BoxFit.cover,
         ),
       ),
@@ -43,10 +50,13 @@ class MoviePoster extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Icon(
-                      Icons.arrow_back_ios,
-                      color: AppColors.white,
-                      size: 40,
+                    IconButton(
+                      onPressed: onpressed,
+                      icon: Icon(
+                        Icons.arrow_back_ios,
+                        color: AppColors.white,
+                        size: 40,
+                      ),
                     ),
                     Icon(Icons.bookmark, color: AppColors.white, size: 30),
                   ],
@@ -55,11 +65,14 @@ class MoviePoster extends StatelessWidget {
                 Image.asset(HomeAssets.posterPlay),
                 SizedBox(height: heightQuery * 0.2),
                 Text(
-                  'name of movie',
+                  '${movieDetailsEntity.title}',
                   style: AppTheme.appTheme.textTheme.titleLarge,
                 ),
                 SizedBox(height: heightQuery * 0.025),
-                Text('year', style: AppTheme.appTheme.textTheme.displaySmall),
+                Text(
+                  '${movieDetailsEntity.year}',
+                  style: AppTheme.appTheme.textTheme.displaySmall,
+                ),
               ],
             ),
           ),
