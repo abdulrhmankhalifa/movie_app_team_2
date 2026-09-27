@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:movies_app/features/movie_detials/data/repository/data_source/remote_data_source/movie_details_remote_data_source.dart';
@@ -16,10 +18,14 @@ class MovieDetailsRemoteDataSourceImp extends MovieDetailsRemoteDataSource {
   }) async {
     try {
       var response = await _apiServices.getMovieDetails(movieDetailsId);
+      log(response.data?.movie?.toString() ?? "movie is null");
       return SuccessApiResult(data: response);
     } on DioException catch (e) {
+      log("DioException: ${e.message}");
       return handleDioError(e);
-    } catch (e) {
+    } catch (e, stackTrace) {
+      log("Parsing Error: $e");
+      log("StackTrace: $stackTrace");
       return FailureApiResult(ServerError());
     }
   }

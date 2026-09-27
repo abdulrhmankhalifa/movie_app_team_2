@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:injectable/injectable.dart';
 import 'package:movies_app/features/movie_detials/data/mapper/movie_details_mapper.dart';
 import 'package:movies_app/features/movie_detials/data/repository/data_source/remote_data_source/movie_details_remote_data_source.dart';
@@ -22,10 +24,11 @@ class MovieDetailsRepositoryImp extends MovieDetailsRepository {
     var response = await _remoteMovieDetailsSource.getMovieDetails(
       movieDetailsId: idDetailsMovie,
     );
+    log(response.getData().toString());
     if (response is SuccessApiResult<MovieDetailsResponse>) {
-      return SuccessApiResult(
-        data: _detailsMapper.toEntity(response.data?.data?.movie),
-      );
+      var detailMovie = _detailsMapper.toEntity(response.data?.data?.movie);
+      log(detailMovie.toString());
+      return SuccessApiResult(data: detailMovie);
     } else {
       return FailureApiResult((response as FailureApiResult).error);
     }

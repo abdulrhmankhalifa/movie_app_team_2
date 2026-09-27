@@ -131,6 +131,7 @@ class MovieDetailsScreen extends StatelessWidget {
                       state.movieDetailsEntity.genres.length,
                       state.movieDetailsEntity.genres,
                     ),
+
                     SizedBox(height: heightQuery * 0.062),
                   ],
                 ),
