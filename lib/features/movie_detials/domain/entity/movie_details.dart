@@ -1,4 +1,4 @@
-class MovieDetails {
+class MovieDetailsEntity {
   String title;
   String image;
   String url;
@@ -8,7 +8,7 @@ class MovieDetails {
   int likeCount;
   num rating;
 
-  MovieDetails({
+  MovieDetailsEntity({
     required this.title,
     required this.image,
     required this.url,

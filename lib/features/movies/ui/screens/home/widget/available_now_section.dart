@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movies_app/core/assets/home_assets.dart';
+import 'package:movies_app/core/routes/app_router.dart';
 import 'package:movies_app/core/theme/colors.dart';
 import 'package:movies_app/features/movies/domain/entity/movie.dart';
 
@@ -124,114 +125,125 @@ class _AvailableNowSectionState extends State<AvailableNowSection> {
                         }
                         return Transform.scale(scale: scale, child: child);
                       },
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 8,
-                        ),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(20),
-                          boxShadow: [
-                            BoxShadow(
-                              color: const Color(0x99000000),
-                              blurRadius: 12,
-                              offset: const Offset(0, 6),
+                      child: InkWell(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            AppRouter.movieDetails(
+                              movieDetailsId: widget.movies[index].id,
                             ),
-                          ],
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(20),
-                          child: Stack(
-                            fit: StackFit.expand,
-                            children: [
-                              Image.network(
-                                movie.largeCoverImage,
-                                fit: BoxFit.cover,
-                                loadingBuilder:
-                                    (context, child, loadingProgress) {
-                                      if (loadingProgress == null) return child;
-                                      return Container(
-                                        color: AppColors.gray,
-                                        child: const Center(
-                                          child: CircularProgressIndicator(
-                                            color: AppColors.onPrimary,
-                                            strokeWidth: 2,
-                                          ),
-                                        ),
-                                      );
-                                    },
-                                errorBuilder: (context, error, stackTrace) =>
-                                    Container(
-                                      color: AppColors.gray,
-                                      child: const Center(
-                                        child: Icon(
-                                          Icons.movie_outlined,
-                                          color: AppColors.white60Opacity,
-                                          size: 48,
-                                        ),
-                                      ),
-                                    ),
-                              ),
-
-                              // Subtle bottom gradient
-                              Positioned.fill(
-                                child: DecoratedBox(
-                                  decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      begin: Alignment.topCenter,
-                                      end: Alignment.bottomCenter,
-                                      colors: const [
-                                        Colors.transparent,
-                                        Colors.transparent,
-                                        Color(0x80000000),
-                                      ],
-                                      stops: const [0.0, 0.6, 1.0],
-                                    ),
-                                  ),
-                                ),
-                              ),
-
-                              // Rating Badge at Top-Left
-                              Positioned(
-                                top: 12,
-                                left: 12,
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 8,
-                                    vertical: 4,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xD9121312),
-                                    borderRadius: BorderRadius.circular(8),
-                                    border: Border.all(
-                                      color: Colors.white12,
-                                      width: 0.8,
-                                    ),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Text(
-                                        movie.rating > 0
-                                            ? movie.rating.toStringAsFixed(1)
-                                            : 'N/A',
-                                        style: const TextStyle(
-                                          color: AppColors.white,
-                                          fontSize: 13,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 4),
-                                      const Icon(
-                                        Icons.star,
-                                        color: AppColors.onPrimary,
-                                        size: 14,
-                                      ),
-                                    ],
-                                  ),
-                                ),
+                          );
+                        },
+                        child: Container(
+                          margin: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 8,
+                          ),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(20),
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(0x99000000),
+                                blurRadius: 12,
+                                offset: const Offset(0, 6),
                               ),
                             ],
+                          ),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(20),
+                            child: Stack(
+                              fit: StackFit.expand,
+                              children: [
+                                Image.network(
+                                  movie.largeCoverImage,
+                                  fit: BoxFit.cover,
+                                  loadingBuilder:
+                                      (context, child, loadingProgress) {
+                                        if (loadingProgress == null)
+                                          return child;
+                                        return Container(
+                                          color: AppColors.gray,
+                                          child: const Center(
+                                            child: CircularProgressIndicator(
+                                              color: AppColors.onPrimary,
+                                              strokeWidth: 2,
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                  errorBuilder: (context, error, stackTrace) =>
+                                      Container(
+                                        color: AppColors.gray,
+                                        child: const Center(
+                                          child: Icon(
+                                            Icons.movie_outlined,
+                                            color: AppColors.white60Opacity,
+                                            size: 48,
+                                          ),
+                                        ),
+                                      ),
+                                ),
+
+                                // Subtle bottom gradient
+                                Positioned.fill(
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                        begin: Alignment.topCenter,
+                                        end: Alignment.bottomCenter,
+                                        colors: const [
+                                          Colors.transparent,
+                                          Colors.transparent,
+                                          Color(0x80000000),
+                                        ],
+                                        stops: const [0.0, 0.6, 1.0],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+
+                                // Rating Badge at Top-Left
+                                Positioned(
+                                  top: 12,
+                                  left: 12,
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 4,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xD9121312),
+                                      borderRadius: BorderRadius.circular(8),
+                                      border: Border.all(
+                                        color: Colors.white12,
+                                        width: 0.8,
+                                      ),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Text(
+                                          movie.rating > 0
+                                              ? movie.rating.toStringAsFixed(1)
+                                              : 'N/A',
+                                          style: const TextStyle(
+                                            color: AppColors.white,
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                        const SizedBox(width: 4),
+                                        const Icon(
+                                          Icons.star,
+                                          color: AppColors.onPrimary,
+                                          size: 14,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),

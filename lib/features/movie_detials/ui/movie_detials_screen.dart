@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:movies_app/core/di/di.dart';
+import 'package:movies_app/features/movie_detials/data/function/get_movie_url.dart';
+
+import 'package:movies_app/features/movie_detials/ui/cubit/cubit/movie_details_cubit.dart';
 import 'package:movies_app/features/movie_detials/ui/widgets/movie_poster.dart';
 
 import '../../../core/assets/home_assets.dart';
@@ -7,61 +12,132 @@ import '../../../core/theme/colors.dart';
 import '../../common/widgets/custom_elevated_button.dart';
 
 class MovieDetailsScreen extends StatelessWidget {
-  const MovieDetailsScreen({super.key});
-
+  const MovieDetailsScreen({super.key, required this.movieDetailsId});
+  final int movieDetailsId;
   @override
   Widget build(BuildContext context) {
     final heightQuery = MediaQuery.of(context).size.height;
     final widthQuery = MediaQuery.of(context).size.width;
-    return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            MoviePoster(),
-            CustomElevatedButton(
-              onPressed: () {},
-              bottomColor: AppColors.red,
-              text: 'Watch',
-              textColor: AppColors.white,
-              textStyle: AppTheme.appTheme.textTheme.displaySmall!.copyWith(
-                color: AppColors.white,
-              ),
-            ),
-            SizedBox(height: heightQuery * 0.017),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: widthQuery * 0.037),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  buildDataContainer(
-                    HomeAssets.likeIcon,
-                    'Likes',
-                    widthQuery,
-                    heightQuery,
+    return BlocProvider(
+      create: (context) =>
+          getIt<MovieDetailsCubit>()
+            ..getMovieDetails(movieDetailsId: movieDetailsId),
+      child: Scaffold(
+        body: BlocBuilder<MovieDetailsCubit, MovieDetailsState>(
+          builder: (context, state) {
+            if (state is MovieDetailsLoading) {
+              return const Center(
+                child: CircularProgressIndicator(color: AppColors.onPrimary),
+              );
+            } else if (state is MovieDetailsFailure) {
+              return Center(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(
+                        Icons.error_outline,
+                        color: AppColors.red,
+                        size: 48,
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        state.messageError,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: AppColors.white,
+                          fontSize: 16,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.onPrimary,
+                        ),
+                        onPressed: () => context
+                            .read<MovieDetailsCubit>()
+                            .getMovieDetails(movieDetailsId: movieDetailsId),
+                        child: const Text(
+                          'Retry',
+                          style: TextStyle(
+                            color: AppColors.primary,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                  SizedBox(width: widthQuery * 0.017),
-                  buildDataContainer(
-                    HomeAssets.watchIcon,
-                    'Time',
-                    widthQuery,
-                    heightQuery,
-                  ),
-                  SizedBox(width: widthQuery * 0.017),
-                  buildDataContainer(
-                    HomeAssets.starIcon,
-                    'Rate',
-                    widthQuery,
-                    heightQuery,
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(height: heightQuery * 0.017),
-            buildSummaryWidget(widthQuery),
-            SizedBox(height: heightQuery * 0.017),
-            buildGenresWidget(widthQuery, heightQuery),
-            SizedBox(height: heightQuery * 0.062),
-          ],
+                ),
+              );
+            } else if (state is MovieDetailsSuccess) {
+              return SingleChildScrollView(
+                child: Column(
+                  children: [
+                    MoviePoster(
+                      movieDetailsEntity: state.movieDetailsEntity,
+                      onpressed: () => Navigator.pop(context),
+                    ),
+                    CustomElevatedButton(
+                      onPressed: () {
+                        openMovieUrl(state.movieDetailsEntity.url);
+                      },
+                      bottomColor: AppColors.red,
+                      text: 'Watch',
+                      textColor: AppColors.white,
+                      textStyle: AppTheme.appTheme.textTheme.displaySmall!
+                          .copyWith(color: AppColors.white),
+                    ),
+                    SizedBox(height: heightQuery * 0.017),
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: widthQuery * 0.037,
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          buildDataContainer(
+                            HomeAssets.likeIcon,
+                            '${state.movieDetailsEntity.likeCount}',
+                            widthQuery,
+                            heightQuery,
+                          ),
+                          SizedBox(width: widthQuery * 0.017),
+                          buildDataContainer(
+                            HomeAssets.watchIcon,
+                            'Time',
+                            widthQuery,
+                            heightQuery,
+                          ),
+                          SizedBox(width: widthQuery * 0.017),
+                          buildDataContainer(
+                            HomeAssets.starIcon,
+                            '${state.movieDetailsEntity.rating}',
+                            widthQuery,
+                            heightQuery,
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(height: heightQuery * 0.017),
+                    buildSummaryWidget(
+                      widthQuery,
+                      state.movieDetailsEntity.summary,
+                    ),
+                    SizedBox(height: heightQuery * 0.017),
+                    buildGenresWidget(
+                      widthQuery,
+                      heightQuery,
+                      state.movieDetailsEntity.genres.length,
+                      state.movieDetailsEntity.genres,
+                    ),
+                    SizedBox(height: heightQuery * 0.062),
+                  ],
+                ),
+              );
+            }
+            return const SizedBox.shrink();
+          },
         ),
       ),
     );
@@ -98,7 +174,7 @@ class MovieDetailsScreen extends StatelessWidget {
     );
   }
 
-  Widget buildSummaryWidget(double widthQuery) {
+  Widget buildSummaryWidget(double widthQuery, String summary) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: widthQuery * 0.037),
       child: Column(
@@ -113,7 +189,7 @@ class MovieDetailsScreen extends StatelessWidget {
           Align(
             alignment: Alignment.topLeft,
             child: Text(
-              'Describe the movie here',
+              '$summary',
               style: AppTheme.appTheme.textTheme.labelLarge,
             ),
           ),
@@ -122,7 +198,12 @@ class MovieDetailsScreen extends StatelessWidget {
     );
   }
 
-  Widget buildGenresWidget(double widthQuery, double heightQuery) {
+  Widget buildGenresWidget(
+    double widthQuery,
+    double heightQuery,
+    int lenght,
+    List<String> items,
+  ) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: widthQuery * 0.037),
       child: Column(
@@ -145,9 +226,9 @@ class MovieDetailsScreen extends StatelessWidget {
               mainAxisSpacing: heightQuery * 0.012,
               childAspectRatio: 2.5,
             ),
-            itemCount: 5,
+            itemCount: lenght,
             itemBuilder: (context, index) {
-              return buildGenreContainer(widthQuery, heightQuery);
+              return buildGenreContainer(widthQuery, heightQuery, items[index]);
             },
           ),
         ],
@@ -155,14 +236,18 @@ class MovieDetailsScreen extends StatelessWidget {
     );
   }
 
-  Widget buildGenreContainer(double widthQuery, double heightQuery) {
+  Widget buildGenreContainer(
+    double widthQuery,
+    double heightQuery,
+    String item,
+  ) {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.gray,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Center(
-        child: Text('Comedy', style: AppTheme.appTheme.textTheme.labelLarge),
+        child: Text('$item', style: AppTheme.appTheme.textTheme.labelLarge),
       ),
     );
   }

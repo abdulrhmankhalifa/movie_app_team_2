@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
+import 'package:movies_app/features/network/model/response/movie_details/movie_details_response.dart';
 import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
 
@@ -17,7 +18,7 @@ abstract class ApiServices {
   Future<MovieResponse> getMovies();
 
   @GET('movie_details.json')
-  Future<MovieResponse> getMovieDetails(@Query('movie_id') int movieId);
+  Future<MovieDetailsResponse> getMovieDetails(@Query('movie_id') int movieId);
 
   @GET('movie_suggestions.json')
   Future<MovieResponse> getMovieSuggestions(@Query('movie_id') int movieId);

@@ -4,8 +4,8 @@ import 'package:movies_app/features/network/model/response/movie_details/movie_d
 
 @injectable
 class MovieDetailsMapper {
-  MovieDetails toEntity(MovieDM? movieDm) {
-    return MovieDetails(
+  MovieDetailsEntity toEntity(MovieDM? movieDm) {
+    return MovieDetailsEntity(
       title: movieDm?.title ?? "",
       image: movieDm?.largeCoverImage ?? "",
       url: movieDm?.url ?? "",

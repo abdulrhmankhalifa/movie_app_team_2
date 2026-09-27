@@ -41,6 +41,9 @@ abstract class AppRouter {
   static MaterialPageRoute get main =>
       MaterialPageRoute(builder: (context) => MainScreen());
 
-  static MaterialPageRoute get movieDetails =>
-      MaterialPageRoute(builder: (context) => MovieDetailsScreen());
+  static MaterialPageRoute movieDetails({required int movieDetailsId}) =>
+      MaterialPageRoute(
+        builder: (context) =>
+            MovieDetailsScreen(movieDetailsId: movieDetailsId),
+      );
 }
