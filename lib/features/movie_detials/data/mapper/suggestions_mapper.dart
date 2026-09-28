@@ -5,15 +5,15 @@ import '../../domain/entity/suggestions.dart';
 
 @injectable
 class SuggestionsMapper {
-  Suggestions toEntity(SuggestionsDm? suggestionsDm) {
-    return Suggestions(
+  SuggestionsEntity toEntity(SuggestionsDm? suggestionsDm) {
+    return SuggestionsEntity(
       suggestionId: suggestionsDm?.id ?? 0,
       image: suggestionsDm?.mediumCoverImage ?? '',
       rating: suggestionsDm?.rating ?? 0,
     );
   }
 
-  List<Suggestions> toEntityList(List<SuggestionsDm>? suggestionsDm) {
+  List<SuggestionsEntity> toEntityList(List<SuggestionsDm>? suggestionsDm) {
     return suggestionsDm?.map((e) => toEntity(e)).toList() ?? [];
   }
 }
