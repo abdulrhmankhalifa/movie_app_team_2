@@ -52,6 +52,10 @@ import '../../features/movie_detials/domain/usecases/get_movie_details_usecase.d
 import '../../features/movie_detials/ui/cubit/cubit/movie_details_cubit.dart'
     as _i136;
 import '../../features/movies/data/mapper/movie_mapper.dart' as _i133;
+import '../../features/movies/data/repository/home_repository/data_sources/offline_data_source/history_offline_data_source.dart'
+    as _i879;
+import '../../features/movies/data/repository/home_repository/data_sources/offline_data_source/history_offline_data_source_impl.dart'
+    as _i1039;
 import '../../features/movies/data/repository/home_repository/data_sources/remote_data_source/home_remote_data_source.dart'
     as _i650;
 import '../../features/movies/data/repository/home_repository/data_sources/remote_data_source/home_remote_data_source_impl.dart'
@@ -86,6 +90,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i229.LoginCubit(gh<_i995.LoginUsecase>()),
     );
     gh.factory<_i392.ApiServices>(() => _i392.ApiServices(gh<_i361.Dio>()));
+    gh.factory<_i879.HistoryOfflineDataSource>(
+      () => _i1039.HistoryOfflineDataSourceImpl(),
+    );
     gh.factory<_i860.RegisterCubit>(
       () => _i860.RegisterCubit(gh<_i257.RegisterUsecase>()),
     );
