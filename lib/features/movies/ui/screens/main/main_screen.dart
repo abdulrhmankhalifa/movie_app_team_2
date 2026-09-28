@@ -5,7 +5,7 @@ import 'package:movies_app/features/movies/ui/screens/home/home_screen.dart';
 import 'package:movies_app/features/movies/ui/screens/search/search_screen.dart';
 
 import '../../../../../core/theme/colors.dart';
-import '../../../../authentication/ui/update_profile/update_profile_screen.dart';
+import '../profile/profile_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -21,7 +21,7 @@ class _MainScreenState extends State<MainScreen> {
     const HomeScreen(),
     const SearchScreen(),
     const BrowseScreen(),
-    const UpdateProfileScreen(),
+    const ProfileScreen(),
   ];
 
   @override

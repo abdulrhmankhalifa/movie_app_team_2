@@ -3,9 +3,11 @@
 import 'dart:developer';
 
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 import '../../../core/app_constants.dart';
+import '../../../core/routes/app_router.dart';
 import '../../../core/sheared_prefrences/sheared_prefrences_srevice.dart';
 import '../domain/entity/user_model.dart';
 import 'firebase_firestore_auth_service.dart';
@@ -214,7 +216,7 @@ abstract class FirebaseAuthService {
     }
   }
 
-  static Future<void> logout() async {
+  static Future<void> logout(BuildContext context) async {
     try {
       // Clear all saved SharedPreferences data and userId key
       await SharedPrefService.remove(AppConstants.userIdKey);
@@ -222,6 +224,8 @@ abstract class FirebaseAuthService {
 
       // Sign out from Firebase
       await FirebaseAuth.instance.signOut();
+      if (!context.mounted) return;
+      Navigator.pushReplacement(context, AppRouter.loginScreen);
     } catch (e) {
       rethrow;
     }
