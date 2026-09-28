@@ -7,6 +7,8 @@ import '../../../../../core/assets/auth_assets.dart';
 import '../../../../../core/routes/app_router.dart';
 import '../../../../../core/theme/colors.dart';
 import '../../../../authentication/domain/entity/user_model.dart';
+import '../../../../network/model/response/movie_details/movie_details_dm.dart';
+import '../../../data/repository/home_repository/data_sources/offline_data_source/history_offline_data_source_impl.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
