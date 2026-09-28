@@ -19,8 +19,7 @@ class ForgetPasswordScreen extends StatefulWidget {
 
 class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  final TextEditingController _emailEditingController =
-      TextEditingController();
+  final TextEditingController _emailEditingController = TextEditingController();
   final ForgetPasswordCubit _forgetPasswordCubit = getIt();
 
   @override
@@ -45,7 +44,9 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
         } else if (state.forgetPasswordResource.isSuccess) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('Password reset email sent! Please check your inbox.'),
+              content: Text(
+                'Password reset email sent! Please check your inbox.',
+              ),
               backgroundColor: Colors.green,
             ),
           );
@@ -82,15 +83,14 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                   bloc: _forgetPasswordCubit,
                   builder: (context, state) {
                     if (state.forgetPasswordResource.isLoading) {
-                      return const Center(
-                        child: CircularProgressIndicator(),
-                      );
+                      return const Center(child: CircularProgressIndicator());
                     }
                     return CustomElevatedButton(
                       text: 'Verify Email',
                       onPressed: () {
                         if (_formKey.currentState!.validate()) {
                           _forgetPasswordCubit.resetPassword(
+                            context,
                             email: _emailEditingController.text.trim(),
                           );
                         }

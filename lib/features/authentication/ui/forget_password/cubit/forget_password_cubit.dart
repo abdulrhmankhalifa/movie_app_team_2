@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:injectable/injectable.dart';
@@ -15,10 +16,13 @@ class ForgetPasswordCubit extends Cubit<ForgetPasswordState> {
   ForgetPasswordCubit(this._forgetPasswordUsecase)
     : super(ForgetPasswordState(forgetPasswordResource: Resource.initial()));
 
-  Future<void> resetPassword({required String email}) async {
+  Future<void> resetPassword(
+    BuildContext context, {
+    required String email,
+  }) async {
     emit(ForgetPasswordState(forgetPasswordResource: Resource.loading()));
     try {
-      await _forgetPasswordUsecase.call(email: email);
+      await _forgetPasswordUsecase.call(context, email: email);
       emit(ForgetPasswordState(forgetPasswordResource: Resource.success()));
       Fluttertoast.showToast(
         msg: AppConstants.resetPasswordSent,

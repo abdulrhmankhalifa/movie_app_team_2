@@ -6,4 +6,5 @@ abstract final class HomeAssets {
   static const String likeIcon = 'assets/images/like_icon.png';
   static const String watchIcon = 'assets/images/watch_icon.png';
   static const String starIcon = 'assets/images/star_icon.png';
+  static const String popCorn = 'assets/images/pop_corn.png';
 }
