@@ -16,3 +16,17 @@ final class MovieDetailsFailure extends MovieDetailsState {
   final String messageError;
   MovieDetailsFailure({required this.messageError});
 }
+
+final class MovieSuggetionsInitial extends MovieDetailsState {}
+
+final class MovieSuggetionsSucess extends MovieDetailsState {
+  final List<SuggestionsEntity> suggestionsEntity;
+  MovieSuggetionsSucess({required this.suggestionsEntity});
+}
+
+final class MovieSuggetionFailure extends MovieDetailsState {
+  final String messageError;
+  MovieSuggetionFailure({required this.messageError});
+}
+
+final class MovieSuggetionsLoading extends MovieDetailsState {}

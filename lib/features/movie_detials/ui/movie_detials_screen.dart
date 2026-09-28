@@ -2,28 +2,55 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movies_app/core/di/di.dart';
 import 'package:movies_app/features/movie_detials/data/function/get_movie_url.dart';
-
+import 'package:movies_app/features/movie_detials/domain/entity/suggestions.dart';
 import 'package:movies_app/features/movie_detials/ui/cubit/cubit/movie_details_cubit.dart';
 import 'package:movies_app/features/movie_detials/ui/widgets/movie_poster.dart';
+import 'package:movies_app/features/movie_detials/ui/widgets/similar_movie_grid.dart';
 
 import '../../../core/assets/home_assets.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/colors.dart';
 import '../../common/widgets/custom_elevated_button.dart';
 
-class MovieDetailsScreen extends StatelessWidget {
+class MovieDetailsScreen extends StatefulWidget {
   const MovieDetailsScreen({super.key, required this.movieDetailsId});
   final int movieDetailsId;
+
+  @override
+  State<MovieDetailsScreen> createState() => _MovieDetailsScreenState();
+}
+
+class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
+  List<SuggestionsEntity> _suggestions = [];
+  bool _isSuggestionsLoading = false;
+
   @override
   Widget build(BuildContext context) {
     final heightQuery = MediaQuery.of(context).size.height;
     final widthQuery = MediaQuery.of(context).size.width;
+
     return BlocProvider(
-      create: (context) =>
-          getIt<MovieDetailsCubit>()
-            ..getMovieDetails(movieDetailsId: movieDetailsId),
+      create: (context) => getIt<MovieDetailsCubit>()
+        ..getMovieDetails(movieDetailsId: widget.movieDetailsId)
+        ..getSuggetionMovies(movieID: widget.movieDetailsId),
       child: Scaffold(
-        body: BlocBuilder<MovieDetailsCubit, MovieDetailsState>(
+        body: BlocConsumer<MovieDetailsCubit, MovieDetailsState>(
+          listener: (context, state) {
+            if (state is MovieSuggetionsLoading) {
+              setState(() => _isSuggestionsLoading = true);
+            } else if (state is MovieSuggetionsSucess) {
+              setState(() {
+                _suggestions = state.suggestionsEntity;
+                _isSuggestionsLoading = false;
+              });
+            } else if (state is MovieSuggetionFailure) {
+              setState(() => _isSuggestionsLoading = false);
+            }
+          },
+          buildWhen: (previous, current) =>
+              current is MovieDetailsLoading ||
+              current is MovieDetailsFailure ||
+              current is MovieDetailsSuccess,
           builder: (context, state) {
             if (state is MovieDetailsLoading) {
               return const Center(
@@ -55,9 +82,10 @@ class MovieDetailsScreen extends StatelessWidget {
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.onPrimary,
                         ),
-                        onPressed: () => context
-                            .read<MovieDetailsCubit>()
-                            .getMovieDetails(movieDetailsId: movieDetailsId),
+                        onPressed: () =>
+                            context.read<MovieDetailsCubit>().getMovieDetails(
+                              movieDetailsId: widget.movieDetailsId,
+                            ),
                         child: const Text(
                           'Retry',
                           style: TextStyle(
@@ -119,6 +147,18 @@ class MovieDetailsScreen extends StatelessWidget {
                         ],
                       ),
                     ),
+                    SizedBox(height: heightQuery * 0.017),
+
+                    if (_isSuggestionsLoading)
+                      const Center(child: CircularProgressIndicator())
+                    else if (_suggestions.isNotEmpty)
+                      SimilarMovieGridView(
+                        title: "Similar",
+                        childAspectRatio: 0.8,
+                        crossAxisCount: 2,
+                        moviesSimilar: _suggestions,
+                      ),
+
                     SizedBox(height: heightQuery * 0.017),
                     buildSummaryWidget(
                       widthQuery,
@@ -188,10 +228,7 @@ class MovieDetailsScreen extends StatelessWidget {
           ),
           Align(
             alignment: Alignment.topLeft,
-            child: Text(
-              '$summary',
-              style: AppTheme.appTheme.textTheme.labelLarge,
-            ),
+            child: Text(summary, style: AppTheme.appTheme.textTheme.labelLarge),
           ),
         ],
       ),
@@ -247,7 +284,7 @@ class MovieDetailsScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
       ),
       child: Center(
-        child: Text('$item', style: AppTheme.appTheme.textTheme.labelLarge),
+        child: Text(item, style: AppTheme.appTheme.textTheme.labelLarge),
       ),
     );
   }

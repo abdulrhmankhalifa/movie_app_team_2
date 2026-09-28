@@ -77,12 +77,12 @@ class _ApiServices implements ApiServices {
   }
 
   @override
-  Future<MovieResponse> getMovieSuggestions(int movieId) async {
+  Future<SuggestionsResponse> getMovieSuggestions(int movieId) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'movie_id': movieId};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<MovieResponse>(
+    final _options = _setStreamType<SuggestionsResponse>(
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -93,9 +93,9 @@ class _ApiServices implements ApiServices {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late MovieResponse _value;
+    late SuggestionsResponse _value;
     try {
-      _value = MovieResponse.fromJson(_result.data!);
+      _value = SuggestionsResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
       rethrow;

@@ -39,16 +39,26 @@ import '../../features/movie_detials/data/mapper/movie_details_mapper.dart'
     as _i88;
 import '../../features/movie_detials/data/mapper/suggestions_mapper.dart'
     as _i77;
-import '../../features/movie_detials/data/repository/data_source/remote_data_source/movie_details_remote_data_source.dart'
-    as _i559;
-import '../../features/movie_detials/data/repository/data_source/remote_data_source/movie_details_remote_data_source_imp.dart'
-    as _i371;
+import '../../features/movie_detials/data/repository/data_source/remote_data_source_details_movie/movie_details_remote_data_source.dart'
+    as _i1040;
+import '../../features/movie_detials/data/repository/data_source/remote_data_source_details_movie/movie_details_remote_data_source_imp.dart'
+    as _i803;
+import '../../features/movie_detials/data/repository/data_source/remote_data_source_simailr_movies/samilar_movie_remote_data_soure.dart'
+    as _i357;
+import '../../features/movie_detials/data/repository/data_source/remote_data_source_simailr_movies/samilar_movie_remote_data_soure_imp.dart'
+    as _i866;
 import '../../features/movie_detials/data/repository/movie_details_repository_imp.dart'
     as _i56;
+import '../../features/movie_detials/data/repository/similar_movie_repository_imp.dart'
+    as _i698;
 import '../../features/movie_detials/domain/repository/movie_details_repository.dart'
     as _i6;
+import '../../features/movie_detials/domain/repository/simailr_movie_repository.dart'
+    as _i1061;
 import '../../features/movie_detials/domain/usecases/get_movie_details_usecase.dart'
     as _i108;
+import '../../features/movie_detials/domain/usecases/get_suggetions_movie_usecase.dart'
+    as _i19;
 import '../../features/movie_detials/ui/cubit/cubit/movie_details_cubit.dart'
     as _i136;
 import '../../features/movies/data/mapper/movie_mapper.dart' as _i133;
@@ -96,11 +106,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i860.RegisterCubit>(
       () => _i860.RegisterCubit(gh<_i257.RegisterUsecase>()),
     );
-    gh.factory<_i559.MovieDetailsRemoteDataSource>(
-      () => _i371.MovieDetailsRemoteDataSourceImp(gh<_i392.ApiServices>()),
-    );
     gh.factory<_i650.HomeRemoteDataSource>(
       () => _i244.HomeRemoteDataSourceImpl(gh<_i392.ApiServices>()),
+    );
+    gh.factory<_i357.SamilarMovieRemoteDataSoure>(
+      () => _i866.SamilarMovieRemoteDataSoureImp(gh<_i392.ApiServices>()),
+    );
+    gh.factory<_i1040.MovieDetailsRemoteDataSource>(
+      () => _i803.MovieDetailsRemoteDataSourceImp(gh<_i392.ApiServices>()),
     );
     gh.factory<_i416.ForgetPasswordCubit>(
       () => _i416.ForgetPasswordCubit(gh<_i25.ResetPasswordUsecase>()),
@@ -120,20 +133,32 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i133.MovieMapper>(),
       ),
     );
+    gh.factory<_i1050.GetMoviesUseCase>(
+      () => _i1050.GetMoviesUseCase(gh<_i163.HomeRepository>()),
+    );
     gh.factory<_i6.MovieDetailsRepository>(
       () => _i56.MovieDetailsRepositoryImp(
         gh<_i88.MovieDetailsMapper>(),
-        gh<_i559.MovieDetailsRemoteDataSource>(),
+        gh<_i1040.MovieDetailsRemoteDataSource>(),
       ),
-    );
-    gh.factory<_i1050.GetMoviesUseCase>(
-      () => _i1050.GetMoviesUseCase(gh<_i163.HomeRepository>()),
     );
     gh.factory<_i108.GetMovieDetailsUsecase>(
       () => _i108.GetMovieDetailsUsecase(gh<_i6.MovieDetailsRepository>()),
     );
+    gh.factory<_i1061.SimailrMovieRepository>(
+      () => _i698.SimilarMovieRepositoryImp(
+        gh<_i357.SamilarMovieRemoteDataSoure>(),
+        gh<_i77.SuggestionsMapper>(),
+      ),
+    );
+    gh.factory<_i19.GetSuggetionsMovieUsecase>(
+      () => _i19.GetSuggetionsMovieUsecase(gh<_i1061.SimailrMovieRepository>()),
+    );
     gh.factory<_i136.MovieDetailsCubit>(
-      () => _i136.MovieDetailsCubit(gh<_i108.GetMovieDetailsUsecase>()),
+      () => _i136.MovieDetailsCubit(
+        gh<_i108.GetMovieDetailsUsecase>(),
+        gh<_i19.GetSuggetionsMovieUsecase>(),
+      ),
     );
     gh.factory<_i12.HomeCubit>(
       () => _i12.HomeCubit(gh<_i1050.GetMoviesUseCase>()),
