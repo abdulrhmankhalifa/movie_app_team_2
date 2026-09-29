@@ -62,19 +62,29 @@ import '../../features/movie_detials/domain/usecases/get_suggetions_movie_usecas
 import '../../features/movie_detials/ui/cubit/cubit/movie_details_cubit.dart'
     as _i136;
 import '../../features/movies/data/mapper/movie_mapper.dart' as _i133;
-import '../../features/movies/data/repository/home_repository/data_sources/offline_data_source/history_offline_data_source.dart'
-    as _i879;
-import '../../features/movies/data/repository/home_repository/data_sources/offline_data_source/history_offline_data_source_impl.dart'
-    as _i1039;
 import '../../features/movies/data/repository/home_repository/data_sources/remote_data_source/home_remote_data_source.dart'
     as _i650;
 import '../../features/movies/data/repository/home_repository/data_sources/remote_data_source/home_remote_data_source_impl.dart'
     as _i244;
 import '../../features/movies/data/repository/home_repository/home_repository_impl.dart'
     as _i518;
+import '../../features/movies/data/repository/profile_repository/offline_data_source/history_offline_data_source.dart'
+    as _i632;
+import '../../features/movies/data/repository/profile_repository/offline_data_source/history_offline_data_source_impl.dart'
+    as _i1024;
+import '../../features/movies/data/repository/profile_repository/profile_repository_impl.dart'
+    as _i423;
 import '../../features/movies/domain/repository/home_repository.dart' as _i163;
+import '../../features/movies/domain/repository/profile_repository.dart'
+    as _i446;
+import '../../features/movies/domain/usecase/get_movie_history_usecase.dart'
+    as _i64;
 import '../../features/movies/domain/usecase/get_movies_usecase.dart' as _i1050;
+import '../../features/movies/domain/usecase/save_movie_history_usecase.dart'
+    as _i621;
 import '../../features/movies/ui/screens/home/cubit/home_cubit.dart' as _i12;
+import '../../features/movies/ui/screens/profile/cubit/profile_cubit.dart'
+    as _i719;
 import '../../features/network/api/api_services.dart' as _i392;
 import 'network_module.dart' as _i567;
 
@@ -100,8 +110,8 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i229.LoginCubit(gh<_i995.LoginUsecase>()),
     );
     gh.factory<_i392.ApiServices>(() => _i392.ApiServices(gh<_i361.Dio>()));
-    gh.factory<_i879.HistoryOfflineDataSource>(
-      () => _i1039.HistoryOfflineDataSourceImpl(),
+    gh.factory<_i632.HistoryOfflineDataSource>(
+      () => _i1024.HistoryOfflineDataSourceImpl(),
     );
     gh.factory<_i860.RegisterCubit>(
       () => _i860.RegisterCubit(gh<_i257.RegisterUsecase>()),
@@ -127,11 +137,20 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i849.GoogleSignInCubit>(
       () => _i849.GoogleSignInCubit(gh<_i438.GoogleSignInUsecase>()),
     );
+    gh.factory<_i446.ProfileRepository>(
+      () => _i423.ProfileRepositoryImpl(gh<_i632.HistoryOfflineDataSource>()),
+    );
     gh.factory<_i163.HomeRepository>(
       () => _i518.HomeRepositoryImpl(
         gh<_i650.HomeRemoteDataSource>(),
         gh<_i133.MovieMapper>(),
       ),
+    );
+    gh.factory<_i64.GetMovieHistoryUsecase>(
+      () => _i64.GetMovieHistoryUsecase(gh<_i446.ProfileRepository>()),
+    );
+    gh.factory<_i621.SaveMovieHistoryUsecase>(
+      () => _i621.SaveMovieHistoryUsecase(gh<_i446.ProfileRepository>()),
     );
     gh.factory<_i1050.GetMoviesUseCase>(
       () => _i1050.GetMoviesUseCase(gh<_i163.HomeRepository>()),
@@ -141,6 +160,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i88.MovieDetailsMapper>(),
         gh<_i1040.MovieDetailsRemoteDataSource>(),
       ),
+    );
+    gh.factory<_i719.ProfileCubit>(
+      () => _i719.ProfileCubit(gh<_i64.GetMovieHistoryUsecase>()),
     );
     gh.factory<_i108.GetMovieDetailsUsecase>(
       () => _i108.GetMovieDetailsUsecase(gh<_i6.MovieDetailsRepository>()),

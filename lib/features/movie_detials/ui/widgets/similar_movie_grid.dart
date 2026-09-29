@@ -3,7 +3,9 @@ import 'package:movies_app/core/theme/app_theme.dart';
 import 'package:movies_app/features/movie_detials/domain/entity/suggestions.dart';
 import 'package:movies_app/features/movie_detials/ui/widgets/card_movie_similar.dart';
 
-class SimilarMovieGridView extends StatelessWidget {
+import '../../../../core/routes/app_router.dart';
+
+class SimilarMovieGridView extends StatefulWidget {
   final String title;
   final List<SuggestionsEntity> moviesSimilar;
   final int crossAxisCount;
@@ -18,6 +20,11 @@ class SimilarMovieGridView extends StatelessWidget {
   });
 
   @override
+  State<SimilarMovieGridView> createState() => _SimilarMovieGridViewState();
+}
+
+class _SimilarMovieGridViewState extends State<SimilarMovieGridView> {
+  @override
   Widget build(BuildContext context) {
     final widthQuery = MediaQuery.of(context).size.width;
     final heightQuery = MediaQuery.of(context).size.height;
@@ -28,7 +35,10 @@ class SimilarMovieGridView extends StatelessWidget {
         children: [
           Align(
             alignment: Alignment.topLeft,
-            child: Text(title, style: AppTheme.appTheme.textTheme.titleLarge),
+            child: Text(
+              widget.title,
+              style: AppTheme.appTheme.textTheme.titleLarge,
+            ),
           ),
           SizedBox(height: heightQuery * 0.017),
           GridView.builder(
@@ -36,14 +46,24 @@ class SimilarMovieGridView extends StatelessWidget {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: crossAxisCount,
+              crossAxisCount: widget.crossAxisCount,
               crossAxisSpacing: widthQuery * 0.037,
               mainAxisSpacing: heightQuery * 0.012,
-              childAspectRatio: childAspectRatio,
+              childAspectRatio: widget.childAspectRatio,
             ),
-            itemCount: moviesSimilar.length,
+            itemCount: widget.moviesSimilar.length,
             itemBuilder: (context, index) {
-              return MoviesimilarCard(movie: moviesSimilar[index]);
+              return MoviesimilarCard(
+                movie: widget.moviesSimilar[index],
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    AppRouter.movieDetails(
+                      movieDetailsId: widget.moviesSimilar[index].suggestionId,
+                    ),
+                  );
+                },
+              );
             },
           ),
         ],

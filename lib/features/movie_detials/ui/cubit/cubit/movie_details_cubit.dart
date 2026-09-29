@@ -1,3 +1,5 @@
+// ignore_for_file: depend_on_referenced_packages
+
 import 'package:bloc/bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:meta/meta.dart';
@@ -15,7 +17,7 @@ class MovieDetailsCubit extends Cubit<MovieDetailsState> {
   MovieDetailsCubit(this._detailsUsecase, this._getSuggetionsMovieUsecase)
     : super(MovieDetailsInitial());
 
-  getMovieDetails({required int movieDetailsId}) async {
+  Future<void> getMovieDetails({required int movieDetailsId}) async {
     emit(MovieDetailsLoading());
     var result = await _detailsUsecase.call(movieDetailsId: movieDetailsId);
     if (result.isSuccess) {
@@ -25,7 +27,7 @@ class MovieDetailsCubit extends Cubit<MovieDetailsState> {
     }
   }
 
-  getSuggetionMovies({required int movieID}) async {
+  Future<void> getSuggetionMovies({required int movieID}) async {
     emit(MovieSuggetionsLoading());
     var response = await _getSuggetionsMovieUsecase.call(movieID: movieID);
     if (response.isSuccess) {

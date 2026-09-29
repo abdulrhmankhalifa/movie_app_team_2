@@ -1,14 +1,14 @@
 import 'package:injectable/injectable.dart';
+import 'package:movies_app/features/movies/domain/repository/profile_repository.dart';
 
-import '../../../network/model/response/movie_details/movie_details_dm.dart';
-import '../../data/repository/home_repository/data_sources/offline_data_source/history_offline_data_source.dart';
+import '../entity/movie.dart';
 
 @injectable
 class GetMovieHistoryUsecase {
-  final HistoryOfflineDataSource _historyOfflineDataSource;
+  final ProfileRepository _profileRepository;
 
-  GetMovieHistoryUsecase(this._historyOfflineDataSource);
+  GetMovieHistoryUsecase(this._profileRepository);
 
-  Future<List<MovieDM>> call(String userId) =>
-      _historyOfflineDataSource.loadOfflineMovies(userId);
+  Future<List<MovieEntity>> call(String userId) =>
+      _profileRepository.loadOfflineMovies(userId);
 }

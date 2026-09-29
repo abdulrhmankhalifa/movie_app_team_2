@@ -116,7 +116,7 @@ class _HomeState extends State<HomeScreen> {
                   children: [
                     AvailableNowSection(movies: availableNowMovies),
                     const SizedBox(height: 24),
-                    const WatchNowSection(),
+                    WatchNowSection(),
                     const SizedBox(height: 16),
                     ...categories.map(
                       (category) => Padding(
