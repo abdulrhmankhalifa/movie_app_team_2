@@ -4,7 +4,7 @@ import 'package:movies_app/core/theme/colors.dart';
 import 'package:movies_app/features/movies/domain/entity/movie.dart';
 import 'package:movies_app/features/movies/ui/screens/home/widget/movie_card.dart';
 
-class MovieCategorySection extends StatelessWidget {
+class MovieCategorySection extends StatefulWidget {
   final String categoryName;
   final List<MovieEntity> movies;
   final VoidCallback? onSeeMore;
@@ -17,8 +17,13 @@ class MovieCategorySection extends StatelessWidget {
   });
 
   @override
+  State<MovieCategorySection> createState() => _MovieCategorySectionState();
+}
+
+class _MovieCategorySectionState extends State<MovieCategorySection> {
+  @override
   Widget build(BuildContext context) {
-    if (movies.isEmpty) return const SizedBox.shrink();
+    if (widget.movies.isEmpty) return const SizedBox.shrink();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -29,7 +34,7 @@ class MovieCategorySection extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                categoryName,
+                widget.categoryName,
                 style: const TextStyle(
                   color: AppColors.white,
                   fontSize: 20,
@@ -37,7 +42,7 @@ class MovieCategorySection extends StatelessWidget {
                 ),
               ),
               InkWell(
-                onTap: onSeeMore ?? () {},
+                onTap: widget.onSeeMore ?? () {},
                 borderRadius: BorderRadius.circular(4),
                 child: const Padding(
                   padding: EdgeInsets.symmetric(vertical: 4.0, horizontal: 2.0),
@@ -72,15 +77,19 @@ class MovieCategorySection extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             physics: const BouncingScrollPhysics(),
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            itemCount: movies.length,
+            itemCount: widget.movies.length,
             separatorBuilder: (context, index) => const SizedBox(width: 12),
             itemBuilder: (context, index) {
               return MovieCard(
-                movie: movies[index],
-                onTap: () => Navigator.push(
-                  context,
-                  AppRouter.movieDetails(movieDetailsId: movies[index].id),
-                ),
+                movie: widget.movies[index],
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    AppRouter.movieDetails(
+                      movieDetailsId: widget.movies[index].id,
+                    ),
+                  );
+                },
               );
             },
           ),

@@ -10,7 +10,10 @@ import 'package:movies_app/features/movie_detials/ui/widgets/similar_movie_grid.
 import '../../../core/assets/home_assets.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/colors.dart';
+import '../../authentication/domain/entity/user_model.dart';
 import '../../common/widgets/custom_elevated_button.dart';
+import '../../movies/domain/entity/movie.dart';
+import '../../movies/domain/usecase/save_movie_history_usecase.dart';
 
 class MovieDetailsScreen extends StatefulWidget {
   const MovieDetailsScreen({super.key, required this.movieDetailsId});
@@ -99,6 +102,21 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
                 ),
               );
             } else if (state is MovieDetailsSuccess) {
+              final SaveMovieHistoryUsecase saveMovieHistoryUsecase = getIt();
+
+              saveMovieHistoryUsecase(
+                MovieEntity(
+                  id: widget.movieDetailsId,
+                  title: state.movieDetailsEntity.title,
+                  rating: state.movieDetailsEntity.rating.toDouble(),
+                  year: state.movieDetailsEntity.year,
+                  genres: state.movieDetailsEntity.genres,
+                  backgroundImage: state.movieDetailsEntity.image,
+                  largeCoverImage: state.movieDetailsEntity.image,
+                ),
+                UserModel.user.id,
+              );
+
               return SingleChildScrollView(
                 child: Column(
                   children: [

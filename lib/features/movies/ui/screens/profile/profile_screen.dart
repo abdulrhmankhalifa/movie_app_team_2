@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movies_app/core/assets/home_assets.dart';
+import 'package:movies_app/core/di/di.dart';
 import 'package:movies_app/core/theme/app_theme.dart';
 import 'package:movies_app/features/authentication/data/firebase_auth_service.dart';
+import 'package:movies_app/features/movies/ui/screens/home/widget/movie_card.dart';
+import 'package:movies_app/features/movies/ui/screens/profile/cubit/profile_cubit.dart';
 
 import '../../../../../core/assets/auth_assets.dart';
 import '../../../../../core/routes/app_router.dart';
 import '../../../../../core/theme/colors.dart';
 import '../../../../authentication/domain/entity/user_model.dart';
-import '../../../../network/model/response/movie_details/movie_details_dm.dart';
-import '../../../data/repository/home_repository/data_sources/offline_data_source/history_offline_data_source_impl.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -27,21 +29,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final heightQuery = MediaQuery.of(context).size.height;
     final widthQuery = MediaQuery.of(context).size.width;
 
-    return DefaultTabController(
-      length: 2,
-      child: SafeArea(
-        child: Scaffold(
-          body: Column(
-            children: [
-              SizedBox(height: heightQuery * 0.03),
-              _buildProfileSection(widthQuery, heightQuery),
-              SizedBox(height: heightQuery * 0.012),
-              _buildEditProfileSection(widthQuery, heightQuery),
-              SizedBox(height: heightQuery * 0.02),
-              _buildTabBarSection(),
-            ],
-          ),
-        ),
+    return BlocProvider<ProfileCubit>(
+      create: (context) => getIt<ProfileCubit>()..getMovieHistory(UserModel.user.id),
+      child: Builder(
+        builder: (context) {
+          return DefaultTabController(
+            length: 2,
+            child: SafeArea(
+              child: Scaffold(
+                body: Column(
+                  children: [
+                    SizedBox(height: heightQuery * 0.03),
+                    _buildProfileSection(widthQuery, heightQuery),
+                    SizedBox(height: heightQuery * 0.012),
+                    _buildEditProfileSection(widthQuery, heightQuery),
+                    SizedBox(height: heightQuery * 0.02),
+                    _buildTabBarSection(),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }
@@ -76,13 +85,67 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: TabBarView(
               children: [
                 Center(child: Image.asset(HomeAssets.popCorn)),
-                Center(
-                  child: Text(
-                    'History',
-                    style: AppTheme.appTheme.textTheme.titleMedium!.copyWith(
-                      color: Colors.grey,
-                    ),
-                  ),
+                BlocBuilder<ProfileCubit, ProfileState>(
+                  builder: (context, state) {
+                    if (state is ProfileHistoryLoading) {
+                      return const Center(
+                        child: CircularProgressIndicator(
+                          color: AppColors.onPrimary,
+                        ),
+                      );
+                    } else if (state is ProfileHistoryError) {
+                      return Center(
+                        child: Text(
+                          state.message,
+                          style: const TextStyle(color: Colors.red),
+                        ),
+                      );
+                    } else if (state is ProfileHistorySuccess) {
+                      if (state.movies.isEmpty) {
+                        return Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Image.asset(HomeAssets.popCorn),
+                              const SizedBox(height: 12),
+                              Text(
+                                'No History Yet',
+                                style: AppTheme.appTheme.textTheme.titleMedium!.copyWith(
+                                  color: Colors.grey,
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                      }
+                      return GridView.builder(
+                        padding: const EdgeInsets.all(16),
+                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 3,
+                          childAspectRatio: 0.65,
+                          crossAxisSpacing: 12,
+                          mainAxisSpacing: 12,
+                        ),
+                        itemCount: state.movies.length,
+                        itemBuilder: (context, index) {
+                          final movie = state.movies[index];
+                          return MovieCard(
+                            movie: movie,
+                            onTap: () async {
+                              await Navigator.push(
+                                context,
+                                AppRouter.movieDetails(movieDetailsId: movie.id),
+                              );
+                              if (context.mounted) {
+                                context.read<ProfileCubit>().getMovieHistory(UserModel.user.id);
+                              }
+                            },
+                          );
+                        },
+                      );
+                    }
+                    return const SizedBox.shrink();
+                  },
                 ),
               ],
             ),
@@ -138,7 +201,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
           SizedBox(width: widthQuery * 0.08),
           Column(
             children: [
-              Text('10', style: AppTheme.appTheme.textTheme.titleLarge),
+              BlocBuilder<ProfileCubit, ProfileState>(
+                builder: (context, state) {
+                  final historyCount = state is ProfileHistorySuccess
+                      ? state.movies.length
+                      : 0;
+                  return Text(
+                    '$historyCount',
+                    style: AppTheme.appTheme.textTheme.titleLarge,
+                  );
+                },
+              ),
               SizedBox(height: heightQuery * 0.021),
               Text('History', style: AppTheme.appTheme.textTheme.titleLarge),
             ],

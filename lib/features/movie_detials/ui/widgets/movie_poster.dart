@@ -17,7 +17,6 @@ class MoviePoster extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final heightQuery = MediaQuery.of(context).size.height;
-    final widthQuery = MediaQuery.of(context).size.width;
     return Container(
       // height: heightQuery * 0.75,
       width: double.infinity,
@@ -65,7 +64,7 @@ class MoviePoster extends StatelessWidget {
                 Image.asset(HomeAssets.posterPlay),
                 SizedBox(height: heightQuery * 0.2),
                 Text(
-                  '${movieDetailsEntity.title}',
+                  movieDetailsEntity.title,
                   style: AppTheme.appTheme.textTheme.titleLarge,
                 ),
                 SizedBox(height: heightQuery * 0.025),
