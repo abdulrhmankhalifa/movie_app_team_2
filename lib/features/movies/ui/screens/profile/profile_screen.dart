@@ -30,7 +30,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final widthQuery = MediaQuery.of(context).size.width;
 
     return BlocProvider<ProfileCubit>(
-      create: (context) => getIt<ProfileCubit>()..getMovieHistory(UserModel.user.id),
+      create: (context) =>
+          getIt<ProfileCubit>()..getMovieHistory(UserModel.user.id),
       child: Builder(
         builder: (context) {
           return DefaultTabController(
@@ -110,9 +111,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               const SizedBox(height: 12),
                               Text(
                                 'No History Yet',
-                                style: AppTheme.appTheme.textTheme.titleMedium!.copyWith(
-                                  color: Colors.grey,
-                                ),
+                                style: AppTheme.appTheme.textTheme.titleMedium!
+                                    .copyWith(color: Colors.grey),
                               ),
                             ],
                           ),
@@ -120,12 +120,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       }
                       return GridView.builder(
                         padding: const EdgeInsets.all(16),
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 3,
-                          childAspectRatio: 0.65,
-                          crossAxisSpacing: 12,
-                          mainAxisSpacing: 12,
-                        ),
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 3,
+                              childAspectRatio: 0.65,
+                              crossAxisSpacing: 12,
+                              mainAxisSpacing: 12,
+                            ),
                         itemCount: state.movies.length,
                         itemBuilder: (context, index) {
                           final movie = state.movies[index];
@@ -134,10 +135,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             onTap: () async {
                               await Navigator.push(
                                 context,
-                                AppRouter.movieDetails(movieDetailsId: movie.id),
+                                AppRouter.movieDetails(
+                                  movieDetailsId: movie.id,
+                                ),
                               );
                               if (context.mounted) {
-                                context.read<ProfileCubit>().getMovieHistory(UserModel.user.id);
+                                context.read<ProfileCubit>().getMovieHistory(
+                                  UserModel.user.id,
+                                );
                               }
                             },
                           );
@@ -182,7 +187,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 child: Text(
                   userName,
                   style: AppTheme.appTheme.textTheme.titleLarge!.copyWith(
-                    fontSize: 16,
+                    fontSize: 12,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -193,9 +198,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
           SizedBox(width: widthQuery * 0.08),
           Column(
             children: [
-              Text('12', style: AppTheme.appTheme.textTheme.titleLarge),
+              Text(
+                '12',
+                style: AppTheme.appTheme.textTheme.titleLarge!.copyWith(
+                  fontSize: 18,
+                ),
+              ),
               SizedBox(height: heightQuery * 0.021),
-              Text('Wish List', style: AppTheme.appTheme.textTheme.titleLarge),
+              Text(
+                'Wish List',
+                style: AppTheme.appTheme.textTheme.titleLarge!.copyWith(
+                  fontSize: 18,
+                ),
+              ),
             ],
           ),
           SizedBox(width: widthQuery * 0.08),
@@ -208,12 +223,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       : 0;
                   return Text(
                     '$historyCount',
-                    style: AppTheme.appTheme.textTheme.titleLarge,
+                    style: AppTheme.appTheme.textTheme.titleLarge!.copyWith(
+                      fontSize: 18,
+                    ),
                   );
                 },
               ),
               SizedBox(height: heightQuery * 0.021),
-              Text('History', style: AppTheme.appTheme.textTheme.titleLarge),
+              Text(
+                'History',
+                style: AppTheme.appTheme.textTheme.titleLarge!.copyWith(
+                  fontSize: 18,
+                ),
+              ),
             ],
           ),
         ],
