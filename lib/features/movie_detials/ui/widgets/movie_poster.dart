@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:movies_app/core/assets/home_assets.dart';
 import 'package:movies_app/features/movie_detials/domain/entity/movie_details.dart';
 
 import '../../../../core/theme/app_theme.dart';
@@ -18,12 +17,10 @@ class MoviePoster extends StatelessWidget {
   Widget build(BuildContext context) {
     final heightQuery = MediaQuery.of(context).size.height;
     return Container(
-      // height: heightQuery * 0.75,
       width: double.infinity,
       decoration: BoxDecoration(
         image: DecorationImage(
           image: NetworkImage(movieDetailsEntity.image),
-          // image: AssetImage(OnboardingAssets.onboardingImage1),
           fit: BoxFit.cover,
         ),
       ),
@@ -61,7 +58,12 @@ class MoviePoster extends StatelessWidget {
                   ],
                 ),
                 SizedBox(height: heightQuery * 0.2),
-                Image.asset(HomeAssets.posterPlay),
+                // InkWell(
+                //   onTap: () {
+                //     openMovieUrl(movieDetailsEntity.url);
+                //   },
+                //   child: Image.asset(HomeAssets.posterPlay),
+                // ),
                 SizedBox(height: heightQuery * 0.2),
                 Text(
                   movieDetailsEntity.title,

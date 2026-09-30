@@ -168,7 +168,11 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
                     SizedBox(height: heightQuery * 0.017),
 
                     if (_isSuggestionsLoading)
-                      const Center(child: CircularProgressIndicator())
+                      const Center(
+                        child: CircularProgressIndicator(
+                          color: AppColors.onPrimary,
+                        ),
+                      )
                     else if (_suggestions.isNotEmpty)
                       SimilarMovieGridView(
                         title: "Similar",
@@ -237,13 +241,15 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
       padding: EdgeInsets.symmetric(horizontal: widthQuery * 0.037),
       child: Column(
         children: [
-          Align(
-            alignment: Alignment.topLeft,
-            child: Text(
-              'Summary',
-              style: AppTheme.appTheme.textTheme.titleLarge,
-            ),
-          ),
+          summary.isNotEmpty
+              ? Align(
+                  alignment: Alignment.topLeft,
+                  child: Text(
+                    'Summary',
+                    style: AppTheme.appTheme.textTheme.titleLarge,
+                  ),
+                )
+              : const SizedBox.shrink(),
           Align(
             alignment: Alignment.topLeft,
             child: Text(summary, style: AppTheme.appTheme.textTheme.labelLarge),
@@ -263,13 +269,15 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
       padding: EdgeInsets.symmetric(horizontal: widthQuery * 0.037),
       child: Column(
         children: [
-          Align(
-            alignment: Alignment.topLeft,
-            child: Text(
-              'Genres',
-              style: AppTheme.appTheme.textTheme.titleLarge,
-            ),
-          ),
+          items.isNotEmpty
+              ? Align(
+                  alignment: Alignment.topLeft,
+                  child: Text(
+                    'Genres',
+                    style: AppTheme.appTheme.textTheme.titleLarge,
+                  ),
+                )
+              : const SizedBox.shrink(),
           SizedBox(height: heightQuery * 0.017),
           GridView.builder(
             padding: EdgeInsets.zero,
