@@ -31,10 +31,7 @@ abstract final class AppTheme {
         ),
         labelColor: AppColors.primary,
         unselectedLabelColor: AppColors.onPrimary,
-        labelStyle: const TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w700,
-        ),
+        labelStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
         unselectedLabelStyle: const TextStyle(
           fontSize: 14,
           fontWeight: FontWeight.w600,
@@ -67,7 +64,10 @@ abstract final class AppTheme {
         ),
       ),
 
-      dividerTheme: const DividerThemeData(thickness: 1, color: AppColors.onPrimary),
+      dividerTheme: const DividerThemeData(
+        thickness: 1,
+        color: AppColors.onPrimary,
+      ),
       textTheme: const TextTheme(
         ///title on onboarding screen in first page
         bodyLarge: TextStyle(

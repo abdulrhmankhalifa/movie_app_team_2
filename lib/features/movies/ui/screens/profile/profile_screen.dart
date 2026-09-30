@@ -60,27 +60,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Expanded(
       child: Column(
         children: [
-          TabBar(
-            indicatorColor: AppColors.onPrimary,
-            indicatorWeight: 2.0,
-            indicatorSize: TabBarIndicatorSize.tab,
-            labelStyle: AppTheme.appTheme.textTheme.titleMedium!.copyWith(
-              color: AppColors.white,
-            ),
-            unselectedLabelColor: AppColors.white,
-            tabs: const [
-              Tab(
-                icon: Icon(
-                  Icons.format_list_bulleted_rounded,
-                  color: AppColors.onPrimary,
+          TabBarTheme(
+            child: TabBar(
+              indicatorColor: AppColors.onPrimary,
+              indicatorWeight: 2.0,
+              indicatorSize: TabBarIndicatorSize.tab,
+              labelStyle: AppTheme.appTheme.textTheme.titleMedium!.copyWith(
+                color: AppColors.white,
+              ),
+              //labelColor: AppColors.primary,
+              unselectedLabelColor: AppColors.white,
+              tabs: const [
+                Tab(
+                  icon: Icon(
+                    Icons.format_list_bulleted_rounded,
+                    color: AppColors.onPrimary,
+                  ),
+                  text: 'Watch List',
                 ),
-                text: 'Watch List',
-              ),
-              Tab(
-                icon: Icon(Icons.folder, color: AppColors.onPrimary),
-                text: 'History',
-              ),
-            ],
+                Tab(
+                  icon: Icon(Icons.folder, color: AppColors.onPrimary),
+                  text: 'History',
+                ),
+              ],
+            ),
           ),
           Expanded(
             child: TabBarView(
@@ -103,20 +106,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       );
                     } else if (state is ProfileHistorySuccess) {
                       if (state.movies.isEmpty) {
-                        return Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Image.asset(HomeAssets.popCorn),
-                              const SizedBox(height: 12),
-                              Text(
-                                'No History Yet',
-                                style: AppTheme.appTheme.textTheme.titleMedium!
-                                    .copyWith(color: Colors.grey),
-                              ),
-                            ],
-                          ),
-                        );
+                        return Center(child: Image.asset(HomeAssets.popCorn));
                       }
                       return GridView.builder(
                         padding: const EdgeInsets.all(16),
@@ -195,7 +185,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ],
           ),
-          SizedBox(width: widthQuery * 0.08),
+          SizedBox(width: widthQuery * 0.1),
           Column(
             children: [
               Text(
@@ -213,7 +203,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ],
           ),
-          SizedBox(width: widthQuery * 0.08),
+          SizedBox(width: widthQuery * 0.088),
           Column(
             children: [
               BlocBuilder<ProfileCubit, ProfileState>(

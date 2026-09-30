@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movies_app/core/di/di.dart';
+import 'package:movies_app/core/routes/app_router.dart';
 import 'package:movies_app/core/theme/colors.dart';
 import 'package:movies_app/features/movies/domain/entity/movie.dart';
 import 'package:movies_app/features/movies/domain/usecase/get_movies_usecase.dart';
@@ -79,7 +80,9 @@ class _BrowseView extends StatelessWidget {
                           tabAlignment: TabAlignment.start,
                           dividerColor: AppColors.transparent,
                           indicatorSize: TabBarIndicatorSize.tab,
-                          labelPadding: const EdgeInsets.symmetric(horizontal: 4),
+                          labelPadding: const EdgeInsets.symmetric(
+                            horizontal: 4,
+                          ),
                           indicator: BoxDecoration(
                             color: colorScheme.onPrimary,
                             borderRadius: BorderRadius.circular(16),
@@ -117,9 +120,7 @@ class _BrowseView extends StatelessWidget {
                                         width: 1.5,
                                       ),
                                     ),
-                                    child: Center(
-                                      child: Text(genre),
-                                    ),
+                                    child: Center(child: Text(genre)),
                                   ),
                                 ),
                               )
@@ -182,7 +183,17 @@ class _GenreMoviesGrid extends StatelessWidget {
       ),
       itemBuilder: (context, index) {
         final MovieEntity movie = movies[index];
-        return MovieCard(movie: movie, width: 170, height: 220);
+        return MovieCard(
+          onTap: () async {
+            await Navigator.push(
+              context,
+              AppRouter.movieDetails(movieDetailsId: movie.id),
+            );
+          },
+          movie: movie,
+          width: MediaQuery.of(context).size.width * 0.4,
+          height: MediaQuery.of(context).size.height * 0.23,
+        );
       },
     );
   }

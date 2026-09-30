@@ -4,15 +4,15 @@ import 'package:movies_app/features/movies/domain/entity/movie.dart';
 
 class MovieCard extends StatelessWidget {
   final MovieEntity movie;
-  final double width;
-  final double height;
+  final double? width;
+  final double? height;
   final VoidCallback? onTap;
 
   const MovieCard({
     super.key,
     required this.movie,
-    this.width = 145,
-    this.height = 215,
+    this.width,
+    this.height,
     this.onTap,
   });
 
@@ -21,8 +21,8 @@ class MovieCard extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        width: width,
-        height: height,
+        width: width ?? MediaQuery.of(context).size.width * 0.33,
+        height: height ?? MediaQuery.of(context).size.height * 0.23,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
