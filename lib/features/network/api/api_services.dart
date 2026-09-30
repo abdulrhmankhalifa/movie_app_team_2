@@ -25,4 +25,7 @@ abstract class ApiServices {
   Future<SuggestionsResponse> getMovieSuggestions(
     @Query('movie_id') int movieId,
   );
+
+  @GET('list_movies.json')
+  Future<MovieResponse> searchMovies(@Query('query_term') String query);
 }

@@ -74,17 +74,29 @@ import '../../features/movies/data/repository/profile_repository/offline_data_so
     as _i1024;
 import '../../features/movies/data/repository/profile_repository/profile_repository_impl.dart'
     as _i423;
+import '../../features/movies/data/repository/search_repository/data_sources/remote_data_source/search_remote_data_source.dart'
+    as _i951;
+import '../../features/movies/data/repository/search_repository/data_sources/remote_data_source/search_remote_data_source_impl.dart'
+    as _i918;
+import '../../features/movies/data/repository/search_repository/search_repository_impl.dart'
+    as _i35;
 import '../../features/movies/domain/repository/home_repository.dart' as _i163;
 import '../../features/movies/domain/repository/profile_repository.dart'
     as _i446;
+import '../../features/movies/domain/repository/search_repository.dart'
+    as _i569;
 import '../../features/movies/domain/usecase/get_movie_history_usecase.dart'
     as _i64;
 import '../../features/movies/domain/usecase/get_movies_usecase.dart' as _i1050;
 import '../../features/movies/domain/usecase/save_movie_history_usecase.dart'
     as _i621;
+import '../../features/movies/domain/usecase/search_movies_usecase.dart'
+    as _i1035;
 import '../../features/movies/ui/screens/home/cubit/home_cubit.dart' as _i12;
 import '../../features/movies/ui/screens/profile/cubit/profile_cubit.dart'
     as _i719;
+import '../../features/movies/ui/screens/search/cubit/search_cubit.dart'
+    as _i994;
 import '../../features/network/api/api_services.dart' as _i392;
 import 'network_module.dart' as _i567;
 
@@ -134,6 +146,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i758.DeleteAccountUsecase>(),
       ),
     );
+    gh.factory<_i951.SearchRemoteDataSource>(
+      () => _i918.SearchRemoteDataSourceImpl(gh<_i392.ApiServices>()),
+    );
     gh.factory<_i849.GoogleSignInCubit>(
       () => _i849.GoogleSignInCubit(gh<_i438.GoogleSignInUsecase>()),
     );
@@ -164,6 +179,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i719.ProfileCubit>(
       () => _i719.ProfileCubit(gh<_i64.GetMovieHistoryUsecase>()),
     );
+    gh.factory<_i569.SearchRepository>(
+      () => _i35.SearchRepositoryImpl(
+        gh<_i951.SearchRemoteDataSource>(),
+        gh<_i133.MovieMapper>(),
+      ),
+    );
     gh.factory<_i108.GetMovieDetailsUsecase>(
       () => _i108.GetMovieDetailsUsecase(gh<_i6.MovieDetailsRepository>()),
     );
@@ -172,6 +193,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i357.SamilarMovieRemoteDataSoure>(),
         gh<_i77.SuggestionsMapper>(),
       ),
+    );
+    gh.factory<_i1035.SearchMoviesUseCase>(
+      () => _i1035.SearchMoviesUseCase(gh<_i569.SearchRepository>()),
+    );
+    gh.factory<_i994.SearchCubit>(
+      () => _i994.SearchCubit(gh<_i1035.SearchMoviesUseCase>()),
     );
     gh.factory<_i19.GetSuggetionsMovieUsecase>(
       () => _i19.GetSuggetionsMovieUsecase(gh<_i1061.SimailrMovieRepository>()),
