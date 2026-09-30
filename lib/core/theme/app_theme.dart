@@ -3,11 +3,14 @@ import 'package:flutter/material.dart';
 import 'colors.dart';
 
 abstract final class AppTheme {
-  static ThemeData get appTheme {
+  static ThemeData get appTheme => darkTheme;
+
+  static ThemeData get darkTheme {
     return ThemeData(
+      brightness: Brightness.dark,
       primaryColor: AppColors.primary,
       scaffoldBackgroundColor: AppColors.darkOpacity,
-      colorScheme: ColorScheme(
+      colorScheme: const ColorScheme(
         brightness: Brightness.dark,
         primary: AppColors.primary,
         onPrimary: AppColors.onPrimary,
@@ -18,7 +21,27 @@ abstract final class AppTheme {
         surface: AppColors.onPrimary,
         onSurface: AppColors.primary,
       ),
-      appBarTheme: AppBarTheme(
+      tabBarTheme: TabBarThemeData(
+        dividerColor: AppColors.transparent,
+        indicatorSize: TabBarIndicatorSize.tab,
+        indicator: BoxDecoration(
+          color: AppColors.onPrimary,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.onPrimary, width: 1.5),
+        ),
+        labelColor: AppColors.primary,
+        unselectedLabelColor: AppColors.onPrimary,
+        labelStyle: const TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w700,
+        ),
+        unselectedLabelStyle: const TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
+        ),
+        overlayColor: const WidgetStatePropertyAll(AppColors.transparent),
+      ),
+      appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.transparent,
         elevation: 0,
         centerTitle: true,
@@ -34,9 +57,9 @@ abstract final class AppTheme {
         style: OutlinedButton.styleFrom(
           backgroundColor: AppColors.onPrimary,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadiusGeometry.circular(16),
+            borderRadius: BorderRadius.circular(16),
           ),
-          textStyle: TextStyle(
+          textStyle: const TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w600,
             color: AppColors.primary,
@@ -44,7 +67,7 @@ abstract final class AppTheme {
         ),
       ),
 
-      dividerTheme: DividerThemeData(thickness: 1, color: AppColors.onPrimary),
+      dividerTheme: const DividerThemeData(thickness: 1, color: AppColors.onPrimary),
       textTheme: const TextTheme(
         ///title on onboarding screen in first page
         bodyLarge: TextStyle(
@@ -106,11 +129,11 @@ abstract final class AppTheme {
           color: AppColors.lightGray,
         ),
       ),
-      bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
         showSelectedLabels: false,
         showUnselectedLabels: false,
-        selectedIconTheme: const IconThemeData(size: 28),
-        unselectedIconTheme: const IconThemeData(size: 28),
+        selectedIconTheme: IconThemeData(size: 28),
+        unselectedIconTheme: IconThemeData(size: 28),
         type: BottomNavigationBarType.fixed,
         backgroundColor: AppColors.darkGray,
         unselectedItemColor: AppColors.white,
