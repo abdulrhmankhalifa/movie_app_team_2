@@ -7,6 +7,7 @@ import 'package:movies_app/core/di/di.dart';
 import 'package:movies_app/core/theme/app_theme.dart';
 import 'package:movies_app/features/authentication/data/firebase_auth_service.dart';
 import 'package:movies_app/features/movies/ui/screens/profile/cubit/profile_cubit.dart';
+import 'package:movies_app/features/movies/ui/screens/profile/widgets/watch_list_card.dart';
 
 import '../../../../../core/assets/auth_assets.dart';
 import '../../../../../core/routes/app_router.dart';
@@ -89,7 +90,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
           Expanded(
             child: TabBarView(
               children: [
-                Center(child: Image.asset(HomeAssets.popCorn)),
+                /// watch list
+                _buildWatchList(),
+
                 BlocBuilder<ProfileCubit, ProfileState>(
                   builder: (context, state) {
                     if (state is ProfileHistoryLoading) {
@@ -130,6 +133,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   movieDetailsId: movie.id,
                                 ),
                               );
+                              setState(() {});
                               if (context.mounted) {
                                 context.read<ProfileCubit>().getMovieHistory(
                                   UserModel.user.id,
@@ -190,7 +194,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           Column(
             children: [
               Text(
-                '12',
+                '${UserModel.user.favorites.length}',
                 style: AppTheme.appTheme.textTheme.titleLarge!.copyWith(
                   fontSize: 18,
                 ),
@@ -250,8 +254,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   borderRadius: BorderRadius.circular(16),
                 ),
               ),
-              onPressed: () {
-                Navigator.push(context, AppRouter.updateProfile);
+              onPressed: () async {
+                await Navigator.push(context, AppRouter.updateProfile);
+                if (mounted) setState(() {});
               },
               child: Text(
                 MoviesConstants.editProfile,
@@ -293,6 +298,42 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildWatchList() {
+    final favorites = UserModel.user.favorites;
+
+    if (favorites.isEmpty) {
+      return Center(child: Image.asset(HomeAssets.popCorn));
+    }
+
+    return GridView.builder(
+      padding: const EdgeInsets.all(16),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 3,
+        childAspectRatio: 0.65,
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
+      ),
+      itemCount: favorites.length,
+      itemBuilder: (context, index) {
+        final movie = favorites[index];
+        return WatchListCard(
+          movie: movie,
+          onTap: () async {
+            await Navigator.push(
+              context,
+              AppRouter.movieDetails(movieDetailsId: movie.id),
+            );
+            if (!mounted) return;
+            setState(() {});
+            if (context.mounted) {
+              context.read<ProfileCubit>().getMovieHistory(UserModel.user.id);
+            }
+          },
+        );
+      },
     );
   }
 }

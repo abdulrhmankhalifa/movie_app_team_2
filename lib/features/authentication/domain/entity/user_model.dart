@@ -1,4 +1,5 @@
 import '../../../../core/constants/authentication_constants.dart';
+import '../../../../core/constants/movies_constants.dart';
 
 class UserModel {
   static late UserModel user;
@@ -7,7 +8,7 @@ class UserModel {
   late String name;
   late String phoneNumber;
   late String avatar;
-  late List<String> favorites;
+  late List<WatchListMovie> favorites;
 
   UserModel({
     required this.id,
@@ -24,8 +25,8 @@ class UserModel {
     name = json[UserHardCoded.name];
     phoneNumber = json[UserHardCoded.phoneNumber];
     avatar = json[UserHardCoded.avatar];
-    favorites = (json[UserHardCoded.favorites] as List<dynamic>)
-        .map((id) => id as String)
+    favorites = ((json[UserHardCoded.favorites] ?? []) as List<dynamic>)
+        .map((e) => WatchListMovie.fromJson(e as Map<String, dynamic>))
         .toList();
   }
   Map<String, dynamic> toJson() {
@@ -38,7 +39,28 @@ class UserModel {
       UserHardCoded.favorites: favorites,
     };
   }
-  // bool isFavorite(String movieId) {
-  //   return favorites.contains(movieId);
-  // }
+
+  bool isFavorite(int movieId) {
+    return favorites.any((m) => m.id == movieId);
+  }
+}
+
+class WatchListMovie {
+  late int id;
+  late String image;
+  late num rating;
+
+  WatchListMovie({required this.id, required this.image, required this.rating});
+
+  WatchListMovie.fromJson(Map<String, dynamic> json) {
+    id = json[ModelMoviesConstants.id];
+    image = json[ModelMoviesConstants.largeCoverImage];
+    rating = json[ModelMoviesConstants.rating];
+  }
+
+  Map<String, dynamic> toJson() => {
+    ModelMoviesConstants.id: id,
+    ModelMoviesConstants.largeCoverImage: image,
+    ModelMoviesConstants.rating: rating,
+  };
 }

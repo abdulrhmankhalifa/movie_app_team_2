@@ -3,16 +3,25 @@ import 'package:movies_app/features/movie_detials/domain/entity/movie_details.da
 
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/colors.dart';
+import '../../../authentication/data/firebase_firestore_auth_service.dart';
+import '../../../authentication/domain/entity/user_model.dart';
 
-class MoviePoster extends StatelessWidget {
+class MoviePoster extends StatefulWidget {
+  final int movieId;
   final MovieDetailsEntity movieDetailsEntity;
   final Function() onpressed;
   const MoviePoster({
     super.key,
+    required this.movieId,
     required this.movieDetailsEntity,
     required this.onpressed,
   });
 
+  @override
+  State<MoviePoster> createState() => _MoviePosterState();
+}
+
+class _MoviePosterState extends State<MoviePoster> {
   @override
   Widget build(BuildContext context) {
     final heightQuery = MediaQuery.of(context).size.height;
@@ -20,7 +29,7 @@ class MoviePoster extends StatelessWidget {
       width: double.infinity,
       decoration: BoxDecoration(
         image: DecorationImage(
-          image: NetworkImage(movieDetailsEntity.image),
+          image: NetworkImage(widget.movieDetailsEntity.image),
           fit: BoxFit.cover,
         ),
       ),
@@ -47,31 +56,50 @@ class MoviePoster extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     IconButton(
-                      onPressed: onpressed,
+                      onPressed: widget.onpressed,
                       icon: Icon(
                         Icons.arrow_back_ios,
                         color: AppColors.white,
                         size: 40,
                       ),
                     ),
-                    Icon(Icons.bookmark, color: AppColors.white, size: 30),
+                    IconButton(
+                      onPressed: () async {
+                        try {
+                          if (UserModel.user.isFavorite(widget.movieId)) {
+                            await FirebaseFirestoreAuthService.removeMovieFromFavorite(
+                              widget.movieId,
+                            );
+                          } else {
+                            await FirebaseFirestoreAuthService.addMovieToFavorite(
+                              id: widget.movieId,
+                              image: widget.movieDetailsEntity.image,
+                              rating: widget.movieDetailsEntity.rating,
+                            );
+                          }
+                          setState(() {});
+                        } catch (e) {
+                          print('favorite toggle failed: $e');
+                        }
+                      },
+                      icon: Icon(
+                        UserModel.user.isFavorite(widget.movieId)
+                            ? Icons.bookmark
+                            : Icons.bookmark_border_outlined,
+                        color: AppColors.white,
+                        size: 30,
+                      ),
+                    ),
                   ],
                 ),
-                SizedBox(height: heightQuery * 0.2),
-                // InkWell(
-                //   onTap: () {
-                //     openMovieUrl(movieDetailsEntity.url);
-                //   },
-                //   child: Image.asset(HomeAssets.posterPlay),
-                // ),
-                SizedBox(height: heightQuery * 0.2),
+                SizedBox(height: heightQuery * 0.4),
                 Text(
-                  movieDetailsEntity.title,
+                  widget.movieDetailsEntity.title,
                   style: AppTheme.appTheme.textTheme.titleLarge,
                 ),
                 SizedBox(height: heightQuery * 0.025),
                 Text(
-                  '${movieDetailsEntity.year}',
+                  '${widget.movieDetailsEntity.year}',
                   style: AppTheme.appTheme.textTheme.displaySmall,
                 ),
               ],

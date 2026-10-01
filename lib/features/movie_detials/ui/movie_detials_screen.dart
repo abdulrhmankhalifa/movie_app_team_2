@@ -122,8 +122,11 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
                 child: Column(
                   children: [
                     MoviePoster(
+                      movieId: widget.movieDetailsId,
                       movieDetailsEntity: state.movieDetailsEntity,
-                      onpressed: () => Navigator.pop(context),
+                      onpressed: () {
+                        Navigator.pop(context);
+                      },
                     ),
                     CustomElevatedButton(
                       onPressed: () {
