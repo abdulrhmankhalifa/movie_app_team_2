@@ -44,12 +44,15 @@ class _MovieCategorySectionState extends State<MovieCategorySection> {
               InkWell(
                 onTap: widget.onSeeMore ?? () {},
                 borderRadius: BorderRadius.circular(4),
-                child: const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 4.0, horizontal: 2.0),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 4.0,
+                    horizontal: 2.0,
+                  ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
+                      const Text(
                         'See More',
                         style: TextStyle(
                           color: AppColors.onPrimary,
@@ -57,8 +60,8 @@ class _MovieCategorySectionState extends State<MovieCategorySection> {
                           fontWeight: FontWeight.w500,
                         ),
                       ),
-                      SizedBox(width: 4),
-                      Icon(
+                      const SizedBox(width: 4),
+                      const Icon(
                         Icons.arrow_forward_ios,
                         color: AppColors.onPrimary,
                         size: 12,

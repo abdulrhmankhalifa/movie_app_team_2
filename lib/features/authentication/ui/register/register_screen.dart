@@ -48,7 +48,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             SnackBar(content: Text(state.registerResource.errorMessage)),
           );
         } else if (state.registerResource.isSuccess) {
-          Navigator.pushReplacement(context, AppRouter.main);
+          Navigator.pushReplacement(context, AppRouter.main());
         }
       },
       child: Scaffold(

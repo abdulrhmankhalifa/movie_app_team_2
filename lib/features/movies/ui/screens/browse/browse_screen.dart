@@ -11,19 +11,21 @@ import 'package:movies_app/features/movies/ui/screens/home/widget/movie_card.dar
 import 'cubit/browse_cubit.dart';
 
 class BrowseScreen extends StatelessWidget {
-  const BrowseScreen({super.key});
+  final String? genreSelected;
+  const BrowseScreen({super.key, this.genreSelected});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => BrowseCubit(getIt<GetMoviesUseCase>())..getMovies(),
-      child: const _BrowseView(),
+      child: _BrowseView(genreSelected: genreSelected),
     );
   }
 }
 
 class _BrowseView extends StatelessWidget {
-  const _BrowseView();
+  final String? genreSelected;
+  const _BrowseView({this.genreSelected});
 
   @override
   Widget build(BuildContext context) {
@@ -67,6 +69,7 @@ class _BrowseView extends StatelessWidget {
               }
 
               return DefaultTabController(
+                initialIndex: genres.indexOf(genreSelected ?? genres.first),
                 length: genres.length,
                 child: Column(
                   children: [
