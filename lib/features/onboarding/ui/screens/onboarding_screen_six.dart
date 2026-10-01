@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:movies_app/core/assets/onboarding_assets.dart';
+import 'package:movies_app/core/constants/onboarding_constants.dart';
 import 'package:movies_app/core/routes/app_router.dart';
 import 'package:movies_app/core/theme/app_theme.dart';
 import 'package:movies_app/core/theme/colors.dart';
 import 'package:movies_app/features/onboarding/ui/widgets/custom_bottom_card_widget.dart';
 import 'package:movies_app/features/onboarding/ui/widgets/custom_widget_onboarding.dart';
 
-import '../../../common/widgets/custom_elevated_button.dart';
+import '../../../../core/common/widgets/custom_elevated_button.dart';
 
 class OnBoardingScreenSix extends StatelessWidget {
   const new({super.key});
@@ -24,12 +25,12 @@ class OnBoardingScreenSix extends StatelessWidget {
             childBody: Column(
               children: [
                 Text(
-                  "Start Watching Now",
+                  OnboardingConstants.startWatchingNow,
                   style: AppTheme.appTheme.textTheme.titleLarge,
                 ),
                 SizedBox(height: 16),
                 CustomElevatedButton(
-                  text: "Finish",
+                  text: OnboardingConstants.finish,
                   onPressed: () {
                     Navigator.push(context, AppRouter.loginScreen);
                   },
@@ -37,7 +38,7 @@ class OnBoardingScreenSix extends StatelessWidget {
                 ),
                 SizedBox(height: 16),
                 CustomElevatedButton(
-                  text: "Back",
+                  text: OnboardingConstants.back,
                   borderSide: AppColors.onPrimary,
                   bottomColor: AppColors.primary,
                   onPressed: () {

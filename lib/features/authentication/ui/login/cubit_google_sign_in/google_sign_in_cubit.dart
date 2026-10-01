@@ -1,28 +1,28 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:injectable/injectable.dart';
+import 'package:movies_app/core/common/utils/resource.dart';
 import 'package:movies_app/features/authentication/domain/usecases/google_sign_In_usecase.dart';
 import 'package:movies_app/features/authentication/ui/login/cubit_google_sign_in/google_sign_in_state.dart';
-import 'package:movies_app/features/common/utils/resource.dart';
 
-import '../../../../../core/app_constants.dart';
+import '../../../../../core/constants/app_constants.dart';
 import '../../../../../core/theme/colors.dart';
 
 @injectable
 class GoogleSignInCubit extends Cubit<GoogleSignInState> {
   final GoogleSignInUsecase _googleSignInUsecase;
   GoogleSignInCubit(this._googleSignInUsecase)
-    : super(GoogleSignInState(googleSignInResource: Resource.initial()));
+    : super(GoogleSignInState(googleSignInResource: BaseState.initial()));
   Future<void> googleSignIn() async {
-    emit(GoogleSignInState(googleSignInResource: Resource.loading()));
+    emit(GoogleSignInState(googleSignInResource: BaseState.loading()));
     try {
       final user = await _googleSignInUsecase.call();
       if (user == null) {
-        emit(GoogleSignInState(googleSignInResource: Resource.initial()));
+        emit(GoogleSignInState(googleSignInResource: BaseState.initial()));
         return;
       }
       emit(
-        GoogleSignInState(googleSignInResource: Resource.success(data: user)),
+        GoogleSignInState(googleSignInResource: BaseState.success(data: user)),
       );
       Fluttertoast.showToast(
         msg: AppConstants.loginSuccess,
@@ -35,7 +35,7 @@ class GoogleSignInCubit extends Cubit<GoogleSignInState> {
     } catch (e) {
       emit(
         GoogleSignInState(
-          googleSignInResource: Resource.error(errorMessage: e.toString()),
+          googleSignInResource: BaseState.error(errorMessage: e.toString()),
         ),
       );
       Fluttertoast.showToast(

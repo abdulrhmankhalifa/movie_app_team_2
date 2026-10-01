@@ -4,6 +4,8 @@ import 'package:movies_app/core/routes/app_router.dart';
 import 'package:movies_app/core/theme/colors.dart';
 import 'package:movies_app/features/movies/domain/entity/movie.dart';
 
+import '../../../../../../core/constants/movies_constants.dart';
+
 class AvailableNowSection extends StatefulWidget {
   final List<MovieEntity> movies;
 
@@ -226,7 +228,7 @@ class _AvailableNowSectionState extends State<AvailableNowSection> {
                                         Text(
                                           movie.rating > 0
                                               ? movie.rating.toStringAsFixed(1)
-                                              : 'N/A',
+                                              : MoviesConstants.na,
                                           style: const TextStyle(
                                             color: AppColors.white,
                                             fontSize: 13,

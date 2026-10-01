@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:movies_app/core/assets/onboarding_assets.dart';
+import 'package:movies_app/core/constants/onboarding_constants.dart';
 import 'package:movies_app/core/routes/app_router.dart';
 import 'package:movies_app/core/theme/app_theme.dart';
 import 'package:movies_app/core/theme/colors.dart';
 import 'package:movies_app/features/onboarding/ui/widgets/custom_bottom_card_widget.dart';
 import 'package:movies_app/features/onboarding/ui/widgets/custom_widget_onboarding.dart';
 
-import '../../../common/widgets/custom_elevated_button.dart';
+import '../../../../core/common/widgets/custom_elevated_button.dart';
 
 class OnBoardingScreenTwo extends StatelessWidget {
   const OnBoardingScreenTwo({super.key});
@@ -24,12 +25,12 @@ class OnBoardingScreenTwo extends StatelessWidget {
             childBody: Column(
               children: [
                 Text(
-                  "Discover Movies",
+                  OnboardingConstants.discoverMovies,
                   style: AppTheme.appTheme.textTheme.titleLarge,
                 ),
                 SizedBox(height: 20),
                 Text(
-                  "Explore a vast collection of movies in all qualities and genres. Find your next favorite film with ease.",
+                  OnboardingConstants.exploreVastCollection,
                   style: AppTheme.appTheme.textTheme.titleMedium,
                   textAlign: TextAlign.center,
                 ),
@@ -37,7 +38,7 @@ class OnBoardingScreenTwo extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10),
                   child: CustomElevatedButton(
-                    text: "Next",
+                    text: OnboardingConstants.next,
                     onPressed: () {
                       Navigator.push(context, AppRouter.onboardingScreenThree);
                     },

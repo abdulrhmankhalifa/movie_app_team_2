@@ -1,13 +1,13 @@
 import 'package:dio/dio.dart';
 
-import '../api_resulte.dart';
+import '../../../features/network/api_result/api_resulte.dart';
 
 FailureApiResult<T> handleDioError<T>(DioException e) {
   switch (e.type) {
     case DioExceptionType.connectionTimeout ||
-    DioExceptionType.sendTimeout ||
-    DioExceptionType.receiveTimeout ||
-    DioExceptionType.connectionError:
+        DioExceptionType.sendTimeout ||
+        DioExceptionType.receiveTimeout ||
+        DioExceptionType.connectionError:
       return FailureApiResult(NetworkError());
 
     case DioExceptionType.badResponse:

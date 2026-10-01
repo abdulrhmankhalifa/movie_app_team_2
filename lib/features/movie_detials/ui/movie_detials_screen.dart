@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movies_app/core/di/di.dart';
-import 'package:movies_app/features/movie_detials/data/function/get_movie_url.dart';
 import 'package:movies_app/features/movie_detials/domain/entity/suggestions.dart';
 import 'package:movies_app/features/movie_detials/ui/cubit/cubit/movie_details_cubit.dart';
+import 'package:movies_app/features/movie_detials/ui/widgets/get_movie_url.dart';
 import 'package:movies_app/features/movie_detials/ui/widgets/movie_poster.dart';
 import 'package:movies_app/features/movie_detials/ui/widgets/similar_movie_grid.dart';
 
 import '../../../core/assets/home_assets.dart';
+import '../../../core/common/widgets/custom_elevated_button.dart';
+import '../../../core/constants/movie_details_constants.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/colors.dart';
 import '../../authentication/domain/entity/user_model.dart';
-import '../../common/widgets/custom_elevated_button.dart';
 import '../../movies/domain/entity/movie.dart';
 import '../../movies/domain/usecase/save_movie_history_usecase.dart';
 
@@ -90,7 +91,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
                               movieDetailsId: widget.movieDetailsId,
                             ),
                         child: const Text(
-                          'Retry',
+                          MovieDetailsConstants.retry,
                           style: TextStyle(
                             color: AppColors.primary,
                             fontWeight: FontWeight.bold,
@@ -129,7 +130,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
                         openMovieUrl(state.movieDetailsEntity.url);
                       },
                       bottomColor: AppColors.red,
-                      text: 'Watch',
+                      text: MovieDetailsConstants.watch,
                       textColor: AppColors.white,
                       textStyle: AppTheme.appTheme.textTheme.displaySmall!
                           .copyWith(color: AppColors.white),
@@ -151,7 +152,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
                           SizedBox(width: widthQuery * 0.017),
                           buildDataContainer(
                             HomeAssets.watchIcon,
-                            'Time',
+                            '${state.movieDetailsEntity.year}',
                             widthQuery,
                             heightQuery,
                           ),
@@ -175,7 +176,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
                       )
                     else if (_suggestions.isNotEmpty)
                       SimilarMovieGridView(
-                        title: "Similar",
+                        title: MovieDetailsConstants.similar,
                         childAspectRatio: 0.8,
                         crossAxisCount: 2,
                         moviesSimilar: _suggestions,
@@ -245,7 +246,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
               ? Align(
                   alignment: Alignment.topLeft,
                   child: Text(
-                    'Summary',
+                    MovieDetailsConstants.summary,
                     style: AppTheme.appTheme.textTheme.titleLarge,
                   ),
                 )
@@ -273,7 +274,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
               ? Align(
                   alignment: Alignment.topLeft,
                   child: Text(
-                    'Genres',
+                    MovieDetailsConstants.genres,
                     style: AppTheme.appTheme.textTheme.titleLarge,
                   ),
                 )

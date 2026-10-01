@@ -1,3 +1,5 @@
+import 'package:movies_app/core/constants/model_constants.dart';
+
 import '../common/torrents.dart';
 
 class Data {
@@ -7,10 +9,10 @@ class Data {
   Data({this.movieCount, this.movies});
 
   Data.fromJson(Map<String, dynamic> json) {
-    movieCount = json['movie_count'];
-    if (json['movies'] != null) {
+    movieCount = json[ModelConstants.movieCount];
+    if (json[ModelConstants.movies] != null) {
       movies = <SuggestionsDm>[];
-      json['movies'].forEach((v) {
+      json[ModelConstants.movies].forEach((v) {
         movies!.add(SuggestionsDm.fromJson(v));
       });
     }
@@ -18,9 +20,9 @@ class Data {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['movie_count'] = movieCount;
+    data[ModelConstants.movieCount] = movieCount;
     if (movies != null) {
-      data['movies'] = movies!.map((v) => v.toJson()).toList();
+      data[ModelConstants.movies] = movies!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -82,67 +84,67 @@ class SuggestionsDm {
   });
 
   SuggestionsDm.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    url = json['url'];
-    imdbCode = json['imdb_code'];
-    title = json['title'];
-    titleEnglish = json['title_english'];
-    titleLong = json['title_long'];
-    slug = json['slug'];
-    year = json['year'];
-    rating = (json['rating'] as num?)?.toDouble();
-    runtime = json['runtime'];
-    genres = json['genres'].cast<String>();
-    summary = json['summary'];
-    descriptionFull = json['description_full'];
-    synopsis = json['synopsis'];
-    ytTrailerCode = json['yt_trailer_code'];
-    language = json['language'];
-    mpaRating = json['mpa_rating'];
-    backgroundImage = json['background_image'];
-    backgroundImageOriginal = json['background_image_original'];
-    smallCoverImage = json['small_cover_image'];
-    mediumCoverImage = json['medium_cover_image'];
-    state = json['state'];
-    if (json['torrents'] != null) {
+    id = json[ModelConstants.id];
+    url = json[ModelConstants.url];
+    imdbCode = json[ModelConstants.imdbCode];
+    title = json[ModelConstants.title];
+    titleEnglish = json[ModelConstants.titleEnglish];
+    titleLong = json[ModelConstants.titleLong];
+    slug = json[ModelConstants.slug];
+    year = json[ModelConstants.year];
+    rating = (json[ModelConstants.rating] as num?)?.toDouble();
+    runtime = json[ModelConstants.runtime];
+    genres = json[ModelConstants.genres].cast<String>();
+    summary = json[ModelConstants.summary];
+    descriptionFull = json[ModelConstants.descriptionFull];
+    synopsis = json[ModelConstants.synopsis];
+    ytTrailerCode = json[ModelConstants.ytTrailerCode];
+    language = json[ModelConstants.language];
+    mpaRating = json[ModelConstants.mpaRating];
+    backgroundImage = json[ModelConstants.backgroundImage];
+    backgroundImageOriginal = json[ModelConstants.backgroundImageOriginal];
+    smallCoverImage = json[ModelConstants.smallCoverImage];
+    mediumCoverImage = json[ModelConstants.mediumCoverImage];
+    state = json[ModelConstants.state];
+    if (json[ModelConstants.torrents] != null) {
       torrents = <Torrents>[];
-      json['torrents'].forEach((v) {
+      json[ModelConstants.torrents].forEach((v) {
         torrents!.add(Torrents.fromJson(v));
       });
     }
-    dateUploaded = json['date_uploaded'];
-    dateUploadedUnix = json['date_uploaded_unix'];
+    dateUploaded = json[ModelConstants.dateUploaded];
+    dateUploadedUnix = json[ModelConstants.dateUploadedUnix];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
-    data['url'] = url;
-    data['imdb_code'] = imdbCode;
-    data['title'] = title;
-    data['title_english'] = titleEnglish;
-    data['title_long'] = titleLong;
-    data['slug'] = slug;
-    data['year'] = year;
-    data['rating'] = rating;
-    data['runtime'] = runtime;
-    data['genres'] = genres;
-    data['summary'] = summary;
-    data['description_full'] = descriptionFull;
-    data['synopsis'] = synopsis;
-    data['yt_trailer_code'] = ytTrailerCode;
-    data['language'] = language;
-    data['mpa_rating'] = mpaRating;
-    data['background_image'] = backgroundImage;
-    data['background_image_original'] = backgroundImageOriginal;
-    data['small_cover_image'] = smallCoverImage;
-    data['medium_cover_image'] = mediumCoverImage;
-    data['state'] = state;
+    data[ModelConstants.id] = id;
+    data[ModelConstants.url] = url;
+    data[ModelConstants.imdbCode] = imdbCode;
+    data[ModelConstants.title] = title;
+    data[ModelConstants.titleEnglish] = titleEnglish;
+    data[ModelConstants.titleLong] = titleLong;
+    data[ModelConstants.slug] = slug;
+    data[ModelConstants.year] = year;
+    data[ModelConstants.rating] = rating;
+    data[ModelConstants.runtime] = runtime;
+    data[ModelConstants.genres] = genres;
+    data[ModelConstants.summary] = summary;
+    data[ModelConstants.descriptionFull] = descriptionFull;
+    data[ModelConstants.synopsis] = synopsis;
+    data[ModelConstants.ytTrailerCode] = ytTrailerCode;
+    data[ModelConstants.language] = language;
+    data[ModelConstants.mpaRating] = mpaRating;
+    data[ModelConstants.backgroundImage] = backgroundImage;
+    data[ModelConstants.backgroundImageOriginal] = backgroundImageOriginal;
+    data[ModelConstants.smallCoverImage] = smallCoverImage;
+    data[ModelConstants.mediumCoverImage] = mediumCoverImage;
+    data[ModelConstants.state] = state;
     if (torrents != null) {
-      data['torrents'] = torrents!.map((v) => v.toJson()).toList();
+      data[ModelConstants.torrents] = torrents!.map((v) => v.toJson()).toList();
     }
-    data['date_uploaded'] = dateUploaded;
-    data['date_uploaded_unix'] = dateUploadedUnix;
+    data[ModelConstants.dateUploaded] = dateUploaded;
+    data[ModelConstants.dateUploadedUnix] = dateUploadedUnix;
     return data;
   }
 }

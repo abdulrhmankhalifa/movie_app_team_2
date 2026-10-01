@@ -1,8 +1,8 @@
-import '../../../../common/utils/resource.dart';
+import '../../../../../core/common/utils/resource.dart';
 
 class UpdateProfileState {
-  late Resource<void> updateProfileResource;
-  late Resource<void> deleteAccountResource;
+  late BaseState<void> updateProfileResource;
+  late BaseState<void> deleteAccountResource;
 
   UpdateProfileState({
     required this.updateProfileResource,
@@ -10,13 +10,13 @@ class UpdateProfileState {
   });
 
   UpdateProfileState.initial() {
-    updateProfileResource = Resource.initial();
-    deleteAccountResource = Resource.initial();
+    updateProfileResource = BaseState.initial();
+    deleteAccountResource = BaseState.initial();
   }
 
   UpdateProfileState copyWith({
-    Resource<void>? updateProfileResource,
-    Resource<void>? deleteAccountResource,
+    BaseState<void>? updateProfileResource,
+    BaseState<void>? deleteAccountResource,
   }) {
     return UpdateProfileState(
       updateProfileResource:

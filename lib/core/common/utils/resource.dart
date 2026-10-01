@@ -1,4 +1,4 @@
-class Resource<T> {
+class BaseState<T> {
   String errorMessage = '';
 
   T? data;
@@ -10,17 +10,17 @@ class Resource<T> {
 
   bool get isSuccess => status == Status.success;
 
-  Resource.initial();
+  BaseState.initial();
 
-  Resource.loading({this.errorMessage = '', this.data}) {
+  BaseState.loading({this.errorMessage = '', this.data}) {
     status = Status.loading;
   }
 
-  Resource.success({this.errorMessage = '', this.data}) {
+  BaseState.success({this.errorMessage = '', this.data}) {
     status = Status.success;
   }
 
-  Resource.error({this.errorMessage = '', this.data}) {
+  BaseState.error({this.errorMessage = '', this.data}) {
     status = Status.error;
   }
 }

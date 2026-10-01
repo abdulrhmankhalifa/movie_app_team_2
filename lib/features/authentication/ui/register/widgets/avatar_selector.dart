@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:movies_app/core/assets/auth_assets.dart';
 import 'package:movies_app/core/theme/app_theme.dart';
+
+import '../../../../../core/assets/auth_assets.dart';
+import '../../../../../core/constants/authentication_constants.dart';
 
 class AvatarSelector extends StatefulWidget {
   final int selectedAvatar;
@@ -39,7 +41,10 @@ class _AvatarSelectorState extends State<AvatarSelector> {
 
         const SizedBox(height: 10),
 
-        Text('Avatar', style: AppTheme.appTheme.textTheme.labelMedium),
+        Text(
+          AuthHardCoded.avatar,
+          style: AppTheme.appTheme.textTheme.labelMedium,
+        ),
       ],
     );
   }

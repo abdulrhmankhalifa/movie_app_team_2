@@ -11,8 +11,9 @@ import 'package:movies_app/features/authentication/ui/login/cubit_google_sign_in
 import 'package:movies_app/features/authentication/ui/widgets/app_validator.dart';
 
 import '../../../../core/assets/auth_assets.dart';
+import '../../../../core/common/widgets/custom_elevated_button.dart';
+import '../../../../core/constants/authentication_constants.dart';
 import '../../../../core/di/di.dart';
-import '../../../common/widgets/custom_elevated_button.dart';
 import '../widgets/custom_text_form_field.dart';
 import '../widgets/language_toggle.dart';
 import '../widgets/texts_navigator.dart';
@@ -82,14 +83,14 @@ class _LoginScreenState extends State<LoginScreen> {
                     CustomTextFormField(
                       controller: _emailEditingController,
                       validator: AppValidator.emailValidator,
-                      hintText: 'Email',
+                      hintText: AuthHardCoded.email,
                       icon: Icon(Icons.email_outlined, size: 30),
                     ),
                     SizedBox(height: heightQuery * 0.023),
                     CustomTextFormField(
                       controller: _passwordEditingController,
                       validator: AppValidator.passwordValidator,
-                      hintText: 'Password',
+                      hintText: AuthHardCoded.password,
                       icon: Icon(Icons.lock_rounded, size: 30),
                       passwordIcon: Icon(
                         Icons.visibility_off_rounded,
@@ -111,7 +112,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       bloc: loginCubit,
                       builder: (context, state) {
                         return CustomElevatedButton(
-                          text: 'Login',
+                          text: AuthHardCoded.login,
                           onPressed: state.loginResource.isLoading
                               ? null
                               : () {
@@ -135,7 +136,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       children: [
                         Expanded(child: Divider(indent: 50, endIndent: 15)),
                         Text(
-                          'OR',
+                          AuthHardCoded.or,
                           style: AppTheme.appTheme.textTheme.labelSmall!
                               .copyWith(color: AppColors.onPrimary),
                         ),
@@ -144,7 +145,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     SizedBox(height: heightQuery * 0.03),
                     CustomElevatedButton(
-                      text: 'Login With Google',
+                      text: AuthHardCoded.loginWithGoogle,
                       onPressed: () {
                         googleSignInCubit.googleSignIn();
                       },

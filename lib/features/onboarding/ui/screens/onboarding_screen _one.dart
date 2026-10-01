@@ -2,12 +2,13 @@
 
 import 'package:flutter/material.dart';
 import 'package:movies_app/core/assets/onboarding_assets.dart';
+import 'package:movies_app/core/constants/onboarding_constants.dart';
 import 'package:movies_app/core/routes/app_router.dart';
 import 'package:movies_app/core/theme/app_theme.dart';
 import 'package:movies_app/core/theme/colors.dart';
 import 'package:movies_app/features/onboarding/ui/widgets/custom_widget_onboarding.dart';
 
-import '../../../common/widgets/custom_elevated_button.dart';
+import '../../../../core/common/widgets/custom_elevated_button.dart';
 
 class OnboardingScreenOne extends StatelessWidget {
   const OnboardingScreenOne({super.key});
@@ -53,21 +54,21 @@ class CustomBottomCardOnboarding extends StatelessWidget {
         child: Column(
           children: [
             Text(
-              "Find Your Next",
+              OnboardingConstants.findYourNext,
               style: AppTheme.appTheme.textTheme.bodyLarge,
             ),
             Text(
-              "Favourite Movie Here",
+              OnboardingConstants.favouriteMovieHere,
               style: AppTheme.appTheme.textTheme.bodyLarge,
             ),
             SizedBox(height: 10),
             Text(
-              "Get access to a huge library of movies\n to suit all tastes. You will surely like it.",
+              OnboardingConstants.getAccessToLibrary,
               style: AppTheme.appTheme.textTheme.bodyMedium,
             ),
             SizedBox(height: 20),
             CustomElevatedButton(
-              text: "Explore Now",
+              text: OnboardingConstants.exploreNow,
               onPressed: () {
                 Navigator.push(context, AppRouter.onboardingScreenTwo);
               },

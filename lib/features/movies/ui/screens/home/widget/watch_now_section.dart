@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:movies_app/core/routes/app_router.dart';
 import 'package:movies_app/features/movies/domain/entity/movie.dart';
 
-import 'movie_card.dart';
+import '../../../../../../core/common/widgets/movie_card.dart';
 
 class WatchNowSection extends StatefulWidget {
   final List<MovieEntity>? movies;

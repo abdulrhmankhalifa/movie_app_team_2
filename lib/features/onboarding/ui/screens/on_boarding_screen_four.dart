@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:movies_app/core/assets/onboarding_assets.dart';
+import 'package:movies_app/core/constants/onboarding_constants.dart';
 import 'package:movies_app/core/routes/app_router.dart';
 import 'package:movies_app/core/theme/app_theme.dart';
 import 'package:movies_app/core/theme/colors.dart';
 import 'package:movies_app/features/onboarding/ui/widgets/custom_bottom_card_widget.dart';
 import 'package:movies_app/features/onboarding/ui/widgets/custom_widget_onboarding.dart';
 
-import '../../../common/widgets/custom_elevated_button.dart';
+import '../../../../core/common/widgets/custom_elevated_button.dart';
 
 class OnBoardingScreenFour extends StatelessWidget {
   const new({super.key});
@@ -24,18 +25,18 @@ class OnBoardingScreenFour extends StatelessWidget {
             childBody: Column(
               children: [
                 Text(
-                  "Create Watchlists",
+                  OnboardingConstants.createWatchlists,
                   style: AppTheme.appTheme.textTheme.titleLarge,
                 ),
                 SizedBox(height: 10),
                 Text(
-                  "Save movies to your watchlist to keep track of what you want to watch next. Enjoy films in various qualities and genres.",
+                  OnboardingConstants.saveMoviesWatchlist,
                   style: AppTheme.appTheme.textTheme.titleMedium,
                   textAlign: TextAlign.center,
                 ),
                 SizedBox(height: 16),
                 CustomElevatedButton(
-                  text: "Next",
+                  text: OnboardingConstants.next,
                   onPressed: () {
                     Navigator.push(context, AppRouter.onboardingScreenFive);
                   },
@@ -43,7 +44,7 @@ class OnBoardingScreenFour extends StatelessWidget {
                 ),
                 SizedBox(height: 16),
                 CustomElevatedButton(
-                  text: "Back",
+                  text: OnboardingConstants.back,
                   borderSide: AppColors.onPrimary,
                   bottomColor: AppColors.primary,
                   onPressed: () {

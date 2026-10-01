@@ -6,7 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
-import '../../../core/app_constants.dart';
+import '../../../core/constants/app_constants.dart';
 import '../../../core/routes/app_router.dart';
 import '../../../core/sheared_prefrences/sheared_prefrences_srevice.dart';
 import '../domain/entity/user_model.dart';
@@ -36,6 +36,7 @@ abstract class FirebaseAuthService {
 
       return credential.user;
     } on FirebaseAuthException catch (e) {
+      ///The Hard Coded From Firebase Documentation
       if (e.code == 'user-not-found') {
         log('No user found for that email.');
       } else if (e.code == 'wrong-password') {

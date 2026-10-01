@@ -3,9 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movies_app/features/authentication/ui/forget_password/cubit/forget_password_cubit.dart';
 
 import '../../../../core/assets/auth_assets.dart';
+import '../../../../core/common/widgets/custom_elevated_button.dart';
+import '../../../../core/constants/authentication_constants.dart';
 import '../../../../core/di/di.dart';
 import '../../../../core/routes/app_router.dart';
-import '../../../common/widgets/custom_elevated_button.dart';
 import '../widgets/app_validator.dart';
 import '../widgets/custom_text_form_field.dart';
 import 'cubit/forget_password_state.dart';
@@ -44,9 +45,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
         } else if (state.forgetPasswordResource.isSuccess) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text(
-                'Password reset email sent! Please check your inbox.',
-              ),
+              content: Text(AuthHardCoded.forgetPasswordReset),
               backgroundColor: Colors.green,
             ),
           );
@@ -55,7 +54,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Forget Password'),
+          title: const Text(AuthHardCoded.forgetPassword),
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: () {
@@ -75,7 +74,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                 CustomTextFormField(
                   controller: _emailEditingController,
                   validator: AppValidator.emailValidator,
-                  hintText: 'Email',
+                  hintText: AuthHardCoded.email,
                   icon: const Icon(Icons.email, size: 30),
                 ),
                 const SizedBox(height: 24),
@@ -86,7 +85,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                       return const Center(child: CircularProgressIndicator());
                     }
                     return CustomElevatedButton(
-                      text: 'Verify Email',
+                      text: AuthHardCoded.verifyEmail,
                       onPressed: () {
                         if (_formKey.currentState!.validate()) {
                           _forgetPasswordCubit.resetPassword(

@@ -18,6 +18,7 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
+  static const String supervised = 'Supervised by Mohamed Nabil';
   late AnimationController _controller;
   late Animation<double> _animation;
 
@@ -68,7 +69,7 @@ class _SplashScreenState extends State<SplashScreen>
             buildSplashLogo(SplashAssets.splashLogo),
             const Spacer(),
             buildSplashLogo(SplashAssets.routeLogo),
-            buildSplashText('Supervised by Mohamed Nabil'),
+            buildSplashText(supervised),
             const SizedBox(height: 22),
           ],
         ),

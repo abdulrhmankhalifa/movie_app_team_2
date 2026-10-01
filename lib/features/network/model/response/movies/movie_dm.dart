@@ -1,4 +1,6 @@
-class  MovieDM {
+import 'package:movies_app/core/constants/model_constants.dart';
+
+class MovieDM {
   final int id;
   final String title;
   final String titleEnglish;
@@ -39,46 +41,46 @@ class  MovieDM {
 
   factory MovieDM.fromJson(Map<String, dynamic> json) {
     return MovieDM(
-      id: json['id'] ?? 0,
-      title: json['title'] ?? '',
-      titleEnglish: json['title_english'] ?? '',
-      titleLong: json['title_long'] ?? '',
-      year: json['year'] ?? 0,
-      rating: (json['rating'] ?? 0).toDouble(),
-      runtime: json['runtime'] ?? 0,
-      genres: List<String>.from(json['genres'] ?? []),
-      summary: json['summary'] ?? '',
-      descriptionFull: json['description_full'] ?? '',
-      language: json['language'] ?? '',
-      mpaRating: json['mpa_rating'] ?? '',
-      backgroundImage: json['background_image'] ?? '',
+      id: json[ModelConstants.id] ?? 0,
+      title: json[ModelConstants.title] ?? '',
+      titleEnglish: json[ModelConstants.titleEnglish] ?? '',
+      titleLong: json[ModelConstants.titleLong] ?? '',
+      year: json[ModelConstants.year] ?? 0,
+      rating: (json[ModelConstants.rating] ?? 0).toDouble(),
+      runtime: json[ModelConstants.runtime] ?? 0,
+      genres: List<String>.from(json[ModelConstants.genres] ?? []),
+      summary: json[ModelConstants.summary] ?? '',
+      descriptionFull: json[ModelConstants.descriptionFull] ?? '',
+      language: json[ModelConstants.language] ?? '',
+      mpaRating: json[ModelConstants.mpaRating] ?? '',
+      backgroundImage: json[ModelConstants.backgroundImage] ?? '',
       backgroundImageOriginal:
-      json['background_image_original'] ?? '',
-      smallCoverImage: json['small_cover_image'] ?? '',
-      mediumCoverImage: json['medium_cover_image'] ?? '',
-      largeCoverImage: json['large_cover_image'] ?? '',
+          json[ModelConstants.backgroundImageOriginal] ?? '',
+      smallCoverImage: json[ModelConstants.smallCoverImage] ?? '',
+      mediumCoverImage: json[ModelConstants.mediumCoverImage] ?? '',
+      largeCoverImage: json[ModelConstants.largeCoverImage] ?? '',
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
-      'id': id,
-      'title': title,
-      'title_english': titleEnglish,
-      'title_long': titleLong,
-      'year': year,
-      'rating': rating,
-      'runtime': runtime,
-      'genres': genres,
-      'summary': summary,
-      'description_full': descriptionFull,
-      'language': language,
-      'mpa_rating': mpaRating,
-      'background_image': backgroundImage,
-      'background_image_original': backgroundImageOriginal,
-      'small_cover_image': smallCoverImage,
-      'medium_cover_image': mediumCoverImage,
-      'large_cover_image': largeCoverImage,
+      ModelConstants.id: id,
+      ModelConstants.title: title,
+      ModelConstants.titleEnglish: titleEnglish,
+      ModelConstants.titleLong: titleLong,
+      ModelConstants.year: year,
+      ModelConstants.rating: rating,
+      ModelConstants.runtime: runtime,
+      ModelConstants.genres: genres,
+      ModelConstants.summary: summary,
+      ModelConstants.descriptionFull: descriptionFull,
+      ModelConstants.language: language,
+      ModelConstants.mpaRating: mpaRating,
+      ModelConstants.backgroundImage: backgroundImage,
+      ModelConstants.backgroundImageOriginal: backgroundImageOriginal,
+      ModelConstants.smallCoverImage: smallCoverImage,
+      ModelConstants.mediumCoverImage: mediumCoverImage,
+      ModelConstants.largeCoverImage: largeCoverImage,
     };
   }
 }

@@ -5,7 +5,7 @@ import 'package:movies_app/features/movie_detials/data/mapper/movie_details_mapp
 import 'package:movies_app/features/movie_detials/data/repository/data_source/remote_data_source_details_movie/movie_details_remote_data_source.dart';
 import 'package:movies_app/features/movie_detials/domain/entity/movie_details.dart';
 import 'package:movies_app/features/movie_detials/domain/repository/movie_details_repository.dart';
-import 'package:movies_app/features/network/api_resulte.dart';
+import 'package:movies_app/features/network/api_result/api_resulte.dart';
 import 'package:movies_app/features/network/model/response/movie_details/movie_details_response.dart';
 
 @Injectable(as: MovieDetailsRepository)

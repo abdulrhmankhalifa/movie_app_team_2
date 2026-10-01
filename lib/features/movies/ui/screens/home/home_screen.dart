@@ -10,6 +10,8 @@ import 'package:movies_app/features/movies/ui/screens/home/widget/available_now_
 import 'package:movies_app/features/movies/ui/screens/home/widget/movie_category_section.dart';
 import 'package:movies_app/features/movies/ui/screens/home/widget/watch_now_section.dart';
 
+import '../../../../../core/constants/movies_constants.dart';
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -74,7 +76,7 @@ class _HomeState extends State<HomeScreen> {
               if (movies.isEmpty) {
                 return const Center(
                   child: Text(
-                    "No movies available",
+                    MoviesConstants.noMoviesAvailable,
                     style: TextStyle(color: AppColors.white, fontSize: 16),
                   ),
                 );
@@ -96,9 +98,11 @@ class _HomeState extends State<HomeScreen> {
 
               // Order categories: ensure 'Action' is first if available (matching the design reference)
               final categories = categoryMap.keys.toList();
-              if (categories.any((c) => c.toLowerCase() == 'action')) {
+              if (categories.any(
+                (c) => c.toLowerCase() == MoviesConstants.action,
+              )) {
                 final actionKey = categories.firstWhere(
-                  (c) => c.toLowerCase() == 'action',
+                  (c) => c.toLowerCase() == MoviesConstants.action,
                 );
                 categories.remove(actionKey);
                 categories.insert(0, actionKey);
@@ -106,8 +110,8 @@ class _HomeState extends State<HomeScreen> {
 
               // Fallback if no genres were populated
               if (categories.isEmpty) {
-                categories.add('All Movies');
-                categoryMap['All Movies'] = movies;
+                categories.add(MoviesConstants.allMovies);
+                categoryMap[MoviesConstants.allMovies] = movies;
               }
 
               return SingleChildScrollView(

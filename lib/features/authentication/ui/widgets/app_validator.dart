@@ -1,3 +1,5 @@
+import '../../../../core/constants/authentication_constants.dart';
+
 abstract class AppValidator {
   static String? nameValidator(
     String? name, {
@@ -5,10 +7,10 @@ abstract class AppValidator {
     String? tooShortMsg,
   }) {
     if (name == null || name.isEmpty) {
-      return requiredMsg ?? 'Please enter your name';
+      return requiredMsg ?? ValidatorHardCoded.nameRequiredMsg;
     }
     if (name.length < 3) {
-      return tooShortMsg ?? 'Name must be at least 3 characters';
+      return tooShortMsg ?? ValidatorHardCoded.nameTooShortMsg;
     }
     return null;
   }
@@ -19,15 +21,15 @@ abstract class AppValidator {
     String? invalidMsg,
   }) {
     if (email == null || email.isEmpty) {
-      return requiredMsg ?? 'Please enter your email';
+      return requiredMsg ?? ValidatorHardCoded.emailRequiredMsg;
     }
     // Must be a valid email ending with @gmail.com
     final gmailRegex = RegExp(
-      r'^[a-zA-Z0-9._%+\-]+@gmail\.com$',
+      ValidatorHardCoded.emailRegExp,
       caseSensitive: false,
     );
     if (!gmailRegex.hasMatch(email.trim())) {
-      return invalidMsg ?? 'Please enter a valid Gmail address (example@gmail.com)';
+      return invalidMsg ?? ValidatorHardCoded.emailInvalidMsg;
     }
     return null;
   }
@@ -41,19 +43,19 @@ abstract class AppValidator {
     String? noDigitMsg,
   }) {
     if (password == null || password.isEmpty) {
-      return requiredMsg ?? 'Please enter your password';
+      return requiredMsg ?? ValidatorHardCoded.passwordRequiredMsg;
     }
     if (password.length < 8) {
-      return tooShortMsg ?? 'Password must be at least 8 characters';
+      return tooShortMsg ?? ValidatorHardCoded.passwordTooShortMsg;
     }
     if (!password.contains(RegExp(r'[A-Z]'))) {
-      return noUpperMsg ?? 'Password must contain at least one uppercase letter';
+      return noUpperMsg ?? ValidatorHardCoded.passwordNoUpperMsg;
     }
     if (!password.contains(RegExp(r'[a-z]'))) {
-      return noLowerMsg ?? 'Password must contain at least one lowercase letter';
+      return noLowerMsg ?? ValidatorHardCoded.passwordNoLowerMsg;
     }
     if (!password.contains(RegExp(r'[0-9]'))) {
-      return noDigitMsg ?? 'Password must contain at least one number';
+      return noDigitMsg ?? ValidatorHardCoded.passwordNoDigitMsg;
     }
     return null;
   }
@@ -65,10 +67,10 @@ abstract class AppValidator {
     String? matchMsg,
   }) {
     if (confirmPassword == null || confirmPassword.isEmpty) {
-      return requiredMsg ?? 'Please confirm your password';
+      return requiredMsg ?? ValidatorHardCoded.confirmPasswordRequiredMsg;
     }
     if (confirmPassword != password) {
-      return matchMsg ?? 'Passwords do not match';
+      return matchMsg ?? ValidatorHardCoded.confirmPasswordMatchMsg;
     }
     return null;
   }
@@ -80,12 +82,11 @@ abstract class AppValidator {
     String? invalidMsg,
   }) {
     if (phone == null || phone.trim().isEmpty) {
-      return requiredMsg ?? 'Please enter your phone number';
+      return requiredMsg ?? ValidatorHardCoded.phoneNumberRequiredMsg;
     }
     final clean = phone.trim();
-    if (!RegExp(r'^01[0-9]{9}$').hasMatch(clean)) {
-      return invalidMsg ??
-          'Phone must be 11 digits and start with 01 (e.g. 01012345678)';
+    if (!RegExp(ValidatorHardCoded.phoneNumberRegExp).hasMatch(clean)) {
+      return invalidMsg ?? ValidatorHardCoded.phoneNumberInvalidMsg;
     }
     return null;
   }

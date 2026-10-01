@@ -1,3 +1,5 @@
+import 'package:movies_app/core/constants/model_constants.dart';
+
 class Torrents {
   String? url;
   String? hash;
@@ -32,39 +34,39 @@ class Torrents {
   });
 
   Torrents.fromJson(Map<String, dynamic> json) {
-    url = json['url'];
-    hash = json['hash'];
-    quality = json['quality'];
-    type = json['type'];
-    isRepack = json['is_repack'];
-    videoCodec = json['video_codec'];
-    bitDepth = json['bit_depth'];
-    audioChannels = json['audio_channels'];
-    seeds = json['seeds'];
-    peers = json['peers'];
-    size = json['size'];
-    sizeBytes = json['size_bytes'];
-    dateUploaded = json['date_uploaded'];
-    dateUploadedUnix = json['date_uploaded_unix'];
+    url = json[ModelConstants.url];
+    hash = json[ModelConstants.hash];
+    quality = json[ModelConstants.quality];
+    type = json[ModelConstants.type];
+    isRepack = json[ModelConstants.isRepack];
+    videoCodec = json[ModelConstants.videoCodec];
+    bitDepth = json[ModelConstants.bitDepth];
+    audioChannels = json[ModelConstants.audioChannels];
+    seeds = json[ModelConstants.seeds];
+    peers = json[ModelConstants.peers];
+    size = json[ModelConstants.size];
+    sizeBytes = json[ModelConstants.sizeBytes];
+    dateUploaded = json[ModelConstants.dateUploaded];
+    dateUploadedUnix = json[ModelConstants.dateUploadedUnix];
   }
 
   Map<String, dynamic> toJson() {
     // ignore: unnecessary_new
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['url'] = url;
-    data['hash'] = hash;
-    data['quality'] = quality;
-    data['type'] = type;
-    data['is_repack'] = isRepack;
-    data['video_codec'] = videoCodec;
-    data['bit_depth'] = bitDepth;
-    data['audio_channels'] = audioChannels;
-    data['seeds'] = seeds;
-    data['peers'] = peers;
-    data['size'] = size;
-    data['size_bytes'] = sizeBytes;
-    data['date_uploaded'] = dateUploaded;
-    data['date_uploaded_unix'] = dateUploadedUnix;
+    data[ModelConstants.url] = url;
+    data[ModelConstants.hash] = hash;
+    data[ModelConstants.quality] = quality;
+    data[ModelConstants.type] = type;
+    data[ModelConstants.isRepack] = isRepack;
+    data[ModelConstants.videoCodec] = videoCodec;
+    data[ModelConstants.bitDepth] = bitDepth;
+    data[ModelConstants.audioChannels] = audioChannels;
+    data[ModelConstants.seeds] = seeds;
+    data[ModelConstants.peers] = peers;
+    data[ModelConstants.size] = size;
+    data[ModelConstants.sizeBytes] = sizeBytes;
+    data[ModelConstants.dateUploaded] = dateUploaded;
+    data[ModelConstants.dateUploadedUnix] = dateUploadedUnix;
     return data;
   }
 }

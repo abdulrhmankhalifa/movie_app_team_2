@@ -1,3 +1,4 @@
+import 'package:movies_app/core/constants/model_constants.dart';
 import 'package:movies_app/features/network/model/response/movies/movie_dm.dart';
 
 class MovieResponse {
@@ -13,9 +14,9 @@ class MovieResponse {
 
   factory MovieResponse.fromJson(Map<String, dynamic> json) {
     return MovieResponse(
-      status: json['status'] ?? '',
-      statusMessage: json['status_message'] ?? '',
-      data: MovieData.fromJson(json['data'] ?? {}),
+      status: json[ModelConstants.status] ?? '',
+      statusMessage: json[ModelConstants.statusMessage] ?? '',
+      data: MovieData.fromJson(json[ModelConstants.data] ?? {}),
     );
   }
 }
@@ -35,11 +36,10 @@ class MovieData {
 
   factory MovieData.fromJson(Map<String, dynamic> json) {
     return MovieData(
-      movieCount: json['movie_count'] ?? 0,
-      limit: json['limit'] ?? 0,
-      pageNumber: json['page_number'] ?? 1,
-
-      movies: (json['movies'] as List<dynamic>? ?? [])
+      movieCount: json[ModelConstants.movieCount] ?? 0,
+      limit: json[ModelConstants.limit] ?? 0,
+      pageNumber: json[ModelConstants.pageNumber] ?? 1,
+      movies: (json[ModelConstants.movies] as List<dynamic>? ?? [])
           .map((movie) => MovieDM.fromJson(movie as Map<String, dynamic>))
           .toList(),
     );
