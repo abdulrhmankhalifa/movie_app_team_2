@@ -8,19 +8,21 @@ import '../../../../../core/theme/colors.dart';
 import '../profile/profile_screen.dart';
 
 class MainScreen extends StatefulWidget {
-  const MainScreen({super.key});
+  final String? genreSelected;
+  final int? index;
+  const MainScreen({super.key, this.genreSelected, this.index});
 
   @override
   State<MainScreen> createState() => _MainScreenState();
 }
 
 class _MainScreenState extends State<MainScreen> {
-  int currentIndex = 0;
+  late int currentIndex = widget.index ?? 0;
 
-  final List<Widget> tabs = [
+  late final List<Widget> tabs = [
     const HomeScreen(),
     const SearchScreen(),
-    const BrowseScreen(),
+    BrowseScreen(genreSelected: widget.genreSelected),
     const ProfileScreen(),
   ];
 

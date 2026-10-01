@@ -48,7 +48,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 SnackBar(content: Text(state.loginResource.errorMessage)),
               );
             } else if (state.loginResource.isSuccess) {
-              Navigator.pushReplacement(context, AppRouter.main);
+              Navigator.pushReplacement(context, AppRouter.main());
             }
           },
         ),
@@ -57,7 +57,7 @@ class _LoginScreenState extends State<LoginScreen> {
           listener: (context, state) {
             if (state.googleSignInResource.hasError) {
             } else if (state.googleSignInResource.isSuccess) {
-              Navigator.pushReplacement(context, AppRouter.main);
+              Navigator.pushReplacement(context, AppRouter.main());
             }
           },
         ),

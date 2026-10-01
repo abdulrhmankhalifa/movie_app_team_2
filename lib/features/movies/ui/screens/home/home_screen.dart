@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movies_app/core/di/di.dart';
+import 'package:movies_app/core/routes/app_router.dart';
 import 'package:movies_app/core/theme/colors.dart';
 import 'package:movies_app/features/movies/domain/entity/movie.dart';
 import 'package:movies_app/features/movies/ui/screens/home/cubit/home_cubit.dart';
@@ -122,6 +123,12 @@ class _HomeState extends State<HomeScreen> {
                       (category) => Padding(
                         padding: const EdgeInsets.only(bottom: 24.0),
                         child: MovieCategorySection(
+                          onSeeMore: () {
+                            Navigator.pushReplacement(
+                              context,
+                              AppRouter.main(genreSelected: category, index: 2),
+                            );
+                          },
                           categoryName: category,
                           movies: categoryMap[category]!,
                         ),
