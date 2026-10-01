@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:movies_app/core/common/widgets/movie_card.dart';
 import 'package:movies_app/core/di/di.dart';
 import 'package:movies_app/core/routes/app_router.dart';
 import 'package:movies_app/core/theme/colors.dart';
 import 'package:movies_app/features/movies/domain/entity/movie.dart';
 import 'package:movies_app/features/movies/domain/usecase/get_movies_usecase.dart';
 import 'package:movies_app/features/movies/ui/screens/browse/cubit/browse_state.dart';
-import 'package:movies_app/features/movies/ui/screens/home/widget/movie_card.dart';
 
+import '../../../../../core/constants/movies_constants.dart';
 import 'cubit/browse_cubit.dart';
 
 class BrowseScreen extends StatelessWidget {
@@ -62,7 +63,7 @@ class _BrowseView extends StatelessWidget {
               if (genres.isEmpty) {
                 return Center(
                   child: Text(
-                    'No genres available',
+                    MoviesConstants.noGenreAvailable,
                     style: theme.textTheme.labelLarge,
                   ),
                 );
@@ -168,7 +169,7 @@ class _GenreMoviesGrid extends StatelessWidget {
     if (movies.isEmpty) {
       return Center(
         child: Text(
-          'No movies in this genre',
+          MoviesConstants.noMovieAvailableInGenre,
           style: Theme.of(context).textTheme.labelLarge,
         ),
       );

@@ -30,7 +30,6 @@ class AppConstants {
   static const String googleAuthSuccess = 'Successfully signed in with Google.';
   static const String googleAuthFailed =
       'Google sign-in was cancelled or failed. Please try again.';
-
   // 6. Account Deletion
   static const String accountDeleted =
       'Your account has been permanently deleted.';

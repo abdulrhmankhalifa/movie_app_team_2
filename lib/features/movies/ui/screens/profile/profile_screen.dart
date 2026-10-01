@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movies_app/core/assets/home_assets.dart';
+import 'package:movies_app/core/common/widgets/movie_card.dart';
+import 'package:movies_app/core/constants/movies_constants.dart';
 import 'package:movies_app/core/di/di.dart';
 import 'package:movies_app/core/theme/app_theme.dart';
 import 'package:movies_app/features/authentication/data/firebase_auth_service.dart';
-import 'package:movies_app/features/movies/ui/screens/home/widget/movie_card.dart';
 import 'package:movies_app/features/movies/ui/screens/profile/cubit/profile_cubit.dart';
 
 import '../../../../../core/assets/auth_assets.dart';
@@ -76,11 +77,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Icons.format_list_bulleted_rounded,
                     color: AppColors.onPrimary,
                   ),
-                  text: 'Watch List',
+                  text: MoviesConstants.watchList,
                 ),
                 Tab(
                   icon: Icon(Icons.folder, color: AppColors.onPrimary),
-                  text: 'History',
+                  text: MoviesConstants.history,
                 ),
               ],
             ),
@@ -196,7 +197,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
               SizedBox(height: heightQuery * 0.021),
               Text(
-                'Wish List',
+                MoviesConstants.watchList,
                 style: AppTheme.appTheme.textTheme.titleLarge!.copyWith(
                   fontSize: 18,
                 ),
@@ -221,7 +222,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
               SizedBox(height: heightQuery * 0.021),
               Text(
-                'History',
+                MoviesConstants.history,
                 style: AppTheme.appTheme.textTheme.titleLarge!.copyWith(
                   fontSize: 18,
                 ),
@@ -253,7 +254,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 Navigator.push(context, AppRouter.updateProfile);
               },
               child: Text(
-                'Edit Profile',
+                MoviesConstants.editProfile,
                 style: AppTheme.appTheme.textTheme.titleMedium!.copyWith(
                   color: AppColors.primary,
                 ),
@@ -279,7 +280,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    'Exit',
+                    MoviesConstants.exit,
                     style: AppTheme.appTheme.textTheme.titleMedium!.copyWith(
                       color: AppColors.white,
                     ),

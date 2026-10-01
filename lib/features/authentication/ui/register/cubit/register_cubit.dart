@@ -1,11 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:injectable/injectable.dart';
+import 'package:movies_app/core/common/utils/resource.dart';
 import 'package:movies_app/features/authentication/domain/usecases/register_usecase.dart';
 import 'package:movies_app/features/authentication/ui/register/cubit/register_state.dart';
-import 'package:movies_app/features/common/utils/resource.dart';
 
-import '../../../../../core/app_constants.dart';
+import '../../../../../core/constants/app_constants.dart';
 import '../../../../../core/theme/colors.dart';
 
 @injectable
@@ -13,7 +13,7 @@ class RegisterCubit extends Cubit<RegisterState> {
   final RegisterUsecase _registerUsecase;
 
   RegisterCubit(this._registerUsecase)
-    : super(RegisterState(registerResource: Resource.initial()));
+    : super(RegisterState(registerResource: BaseState.initial()));
 
   Future<void> signUp({
     required String email,
@@ -22,7 +22,7 @@ class RegisterCubit extends Cubit<RegisterState> {
     required String phoneNumber,
     required String avatar,
   }) async {
-    emit(RegisterState(registerResource: Resource.loading()));
+    emit(RegisterState(registerResource: BaseState.loading()));
     try {
       final user = await _registerUsecase.call(
         email: email,
@@ -32,7 +32,7 @@ class RegisterCubit extends Cubit<RegisterState> {
         avatar: avatar,
       );
       if (user != null) {
-        emit(RegisterState(registerResource: Resource.success(data: user)));
+        emit(RegisterState(registerResource: BaseState.success(data: user)));
         Fluttertoast.showToast(
           msg: AppConstants.registerSuccess,
           toastLength: Toast.LENGTH_SHORT,
@@ -44,8 +44,8 @@ class RegisterCubit extends Cubit<RegisterState> {
       } else {
         emit(
           RegisterState(
-            registerResource: Resource.error(
-              errorMessage: 'Register failed. Please check your credentials.',
+            registerResource: BaseState.error(
+              errorMessage: AppConstants.registerFailed,
             ),
           ),
         );
@@ -61,7 +61,7 @@ class RegisterCubit extends Cubit<RegisterState> {
     } catch (e) {
       emit(
         RegisterState(
-          registerResource: Resource.error(errorMessage: e.toString()),
+          registerResource: BaseState.error(errorMessage: e.toString()),
         ),
       );
       Fluttertoast.showToast(

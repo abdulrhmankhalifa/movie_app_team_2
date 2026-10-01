@@ -2,7 +2,7 @@ import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-import '../../../core/app_constants.dart';
+import '../../../core/constants/app_constants.dart';
 import '../domain/entity/user_model.dart';
 
 abstract class FirebaseFirestoreAuthService {
@@ -14,7 +14,7 @@ abstract class FirebaseFirestoreAuthService {
           .collection(AppConstants.usersCollection)
           .doc(user.id)
           .set(user.toJson());
-      log('data saved successufly');
+      log('data saved successfully');
     } catch (e) {
       log('some error happen $e');
       rethrow;

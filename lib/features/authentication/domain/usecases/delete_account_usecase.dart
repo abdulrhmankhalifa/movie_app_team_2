@@ -1,7 +1,7 @@
 import 'dart:developer';
 
 import 'package:injectable/injectable.dart';
-import 'package:movies_app/core/app_constants.dart';
+import 'package:movies_app/core/constants/app_constants.dart';
 import 'package:movies_app/core/sheared_prefrences/sheared_prefrences_srevice.dart';
 import 'package:movies_app/features/authentication/data/firebase_auth_service.dart';
 import 'package:movies_app/features/authentication/data/firebase_firestore_auth_service.dart';

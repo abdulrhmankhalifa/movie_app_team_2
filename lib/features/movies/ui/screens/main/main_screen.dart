@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:movies_app/features/common/widgets/navigation_bar.dart';
 import 'package:movies_app/features/movies/ui/screens/browse/browse_screen.dart';
 import 'package:movies_app/features/movies/ui/screens/home/home_screen.dart';
+import 'package:movies_app/features/movies/ui/screens/main/widget/navigation_bar.dart';
 import 'package:movies_app/features/movies/ui/screens/search/search_screen.dart';
 
 import '../../../../../core/theme/colors.dart';

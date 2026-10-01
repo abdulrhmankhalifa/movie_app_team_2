@@ -24,6 +24,23 @@ abstract class AppRouter {
       MaterialPageRoute(builder: (context) => const ForgetPasswordScreen());
   static MaterialPageRoute get updateProfile =>
       MaterialPageRoute(builder: (context) => const UpdateProfileScreen());
+  static MaterialPageRoute get homeScreen =>
+      MaterialPageRoute(builder: (context) => HomeScreen());
+  static MaterialPageRoute main({String? genreSelected, int? index}) =>
+      MaterialPageRoute(
+        builder: (context) =>
+            MainScreen(genreSelected: genreSelected, index: index),
+      );
+  static MaterialPageRoute browse({required String genreSelected}) =>
+      MaterialPageRoute(
+        builder: (context) => BrowseScreen(genreSelected: genreSelected),
+      );
+  static MaterialPageRoute movieDetails({required int movieDetailsId}) =>
+      MaterialPageRoute(
+        builder: (context) =>
+            MovieDetailsScreen(movieDetailsId: movieDetailsId),
+      );
+
   static MaterialPageRoute get onboarding =>
       MaterialPageRoute(builder: (context) => const OnboardingScreenOne());
   static MaterialPageRoute get onboardingScreenTwo =>
@@ -36,22 +53,4 @@ abstract class AppRouter {
       MaterialPageRoute(builder: (context) => const OnBoardingScreenFive());
   static MaterialPageRoute get onboardingScreenSix =>
       MaterialPageRoute(builder: (context) => const OnBoardingScreenSix());
-
-  static MaterialPageRoute get homeScreen =>
-      MaterialPageRoute(builder: (context) => HomeScreen());
-  static MaterialPageRoute main({String? genreSelected, int? index}) =>
-      MaterialPageRoute(
-        builder: (context) =>
-            MainScreen(genreSelected: genreSelected, index: index),
-      );
-  static MaterialPageRoute browse({required String genreSelected}) =>
-      MaterialPageRoute(
-        builder: (context) => BrowseScreen(genreSelected: genreSelected),
-      );
-
-  static MaterialPageRoute movieDetails({required int movieDetailsId}) =>
-      MaterialPageRoute(
-        builder: (context) =>
-            MovieDetailsScreen(movieDetailsId: movieDetailsId),
-      );
 }

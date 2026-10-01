@@ -1,3 +1,5 @@
+import '../../../../core/constants/authentication_constants.dart';
+
 class UserModel {
   static late UserModel user;
   late String id;
@@ -17,23 +19,23 @@ class UserModel {
   });
 
   UserModel.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    email = json['email'];
-    name = json['name'];
-    phoneNumber = json['phoneNumber'];
-    avatar = json['avatar'];
-    favorites = (json['favorites'] as List<dynamic>)
+    id = json[UserHardCoded.id];
+    email = json[UserHardCoded.email];
+    name = json[UserHardCoded.name];
+    phoneNumber = json[UserHardCoded.phoneNumber];
+    avatar = json[UserHardCoded.avatar];
+    favorites = (json[UserHardCoded.favorites] as List<dynamic>)
         .map((id) => id as String)
         .toList();
   }
   Map<String, dynamic> toJson() {
     return {
-      'id': id,
-      'name': name,
-      'email': email,
-      'phoneNumber': phoneNumber,
-      'avatar': avatar,
-      'favorites': favorites,
+      UserHardCoded.id: id,
+      UserHardCoded.name: name,
+      UserHardCoded.email: email,
+      UserHardCoded.phoneNumber: phoneNumber,
+      UserHardCoded.avatar: avatar,
+      UserHardCoded.favorites: favorites,
     };
   }
   // bool isFavorite(String movieId) {

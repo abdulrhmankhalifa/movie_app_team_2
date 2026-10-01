@@ -6,9 +6,10 @@ import 'package:movies_app/features/authentication/ui/update_profile/cubit/updat
 import 'package:movies_app/features/authentication/ui/update_profile/widgets/avatar_option.dart';
 
 import '../../../../core/assets/auth_assets.dart';
+import '../../../../core/common/widgets/custom_elevated_button.dart';
+import '../../../../core/constants/authentication_constants.dart';
 import '../../../../core/di/di.dart';
 import '../../../../core/routes/app_router.dart';
-import '../../../common/widgets/custom_elevated_button.dart';
 import '../../domain/entity/user_model.dart';
 import '../widgets/custom_text_form_field.dart';
 
@@ -105,7 +106,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
       child: Scaffold(
         resizeToAvoidBottomInset: true,
         appBar: AppBar(
-          title: const Text('Pick Avatar'),
+          title: const Text(AuthHardCoded.pickAvatar),
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: () {
@@ -175,7 +176,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                                         id: UserModel.user.id,
                                       );
                                     },
-                                    text: 'Delete Account',
+                                    text: AuthHardCoded.deleteAccount,
                                     bottomColor: AppColors.red,
                                     textColor: AppColors.white,
                                   ),
@@ -199,7 +200,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                                             );
                                           }
                                         : null,
-                                    text: 'Update Data',
+                                    text: AuthHardCoded.updateData,
                                   ),
                                 ],
                               );
@@ -246,7 +247,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                   ),
 
                   const Text(
-                    'Pick Avatar',
+                    AuthHardCoded.pickAvatar,
                     style: TextStyle(
                       color: AppColors.onPrimary,
                       fontSize: 16,

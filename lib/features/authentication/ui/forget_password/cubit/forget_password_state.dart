@@ -1,7 +1,7 @@
-import '../../../../common/utils/resource.dart';
+import '../../../../../core/common/utils/resource.dart';
 
 class ForgetPasswordState {
-  Resource<void> forgetPasswordResource;
+  BaseState<void> forgetPasswordResource;
 
   ForgetPasswordState({required this.forgetPasswordResource});
 }

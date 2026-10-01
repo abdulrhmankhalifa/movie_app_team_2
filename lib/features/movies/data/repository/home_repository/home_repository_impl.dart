@@ -3,9 +3,8 @@ import 'package:movies_app/features/movies/data/mapper/movie_mapper.dart';
 import 'package:movies_app/features/movies/data/repository/home_repository/data_sources/remote_data_source/home_remote_data_source.dart';
 import 'package:movies_app/features/movies/domain/entity/movie.dart';
 import 'package:movies_app/features/movies/domain/repository/home_repository.dart';
-import 'package:movies_app/features/network/api_resulte.dart';
+import 'package:movies_app/features/network/api_result/api_resulte.dart';
 import 'package:movies_app/features/network/model/response/movies/movie_response.dart';
-
 
 @Injectable(as: HomeRepository)
 class HomeRepositoryImpl extends HomeRepository {

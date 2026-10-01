@@ -2,7 +2,9 @@
 import 'package:movies_app/core/routes/app_router.dart';
 import 'package:movies_app/core/theme/colors.dart';
 import 'package:movies_app/features/movies/domain/entity/movie.dart';
-import 'package:movies_app/features/movies/ui/screens/home/widget/movie_card.dart';
+import 'package:movies_app/core/common/widgets/movie_card.dart';
+
+import '../../../../../../core/constants/movies_constants.dart';
 
 class MovieCategorySection extends StatefulWidget {
   final String categoryName;
@@ -53,7 +55,7 @@ class _MovieCategorySectionState extends State<MovieCategorySection> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const Text(
-                        'See More',
+                        MoviesConstants.seeMore,
                         style: TextStyle(
                           color: AppColors.onPrimary,
                           fontSize: 14,

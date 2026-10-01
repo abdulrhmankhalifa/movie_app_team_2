@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:movies_app/core/common/widgets/movie_card.dart';
 import 'package:movies_app/core/di/di.dart';
 import 'package:movies_app/core/routes/app_router.dart';
 import 'package:movies_app/core/theme/colors.dart';
-import 'package:movies_app/features/movies/ui/screens/home/widget/movie_card.dart';
 import 'package:movies_app/features/movies/ui/screens/search/cubit/search_cubit.dart';
 import 'package:movies_app/features/movies/ui/screens/search/cubit/search_state.dart';
 
 import '../../../../../core/assets/home_assets.dart';
+import '../../../../../core/constants/movies_constants.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -55,7 +56,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       decoration: InputDecoration(
                         filled: true,
                         fillColor: AppColors.gray,
-                        hintText: 'Search',
+                        hintText: MoviesConstants.search,
                         hintStyle: const TextStyle(
                           color: AppColors.white60Opacity,
                           fontSize: 16,
@@ -113,7 +114,9 @@ class _SearchScreenState extends State<SearchScreen> {
                         } else if (state is SearchError) {
                           return Center(
                             child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 24.0,
+                              ),
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
@@ -137,12 +140,12 @@ class _SearchScreenState extends State<SearchScreen> {
                                       backgroundColor: AppColors.onPrimary,
                                     ),
                                     onPressed: () {
-                                      context
-                                          .read<SearchCubit>()
-                                          .search(_searchController.text);
+                                      context.read<SearchCubit>().search(
+                                        _searchController.text,
+                                      );
                                     },
                                     child: const Text(
-                                      'Retry',
+                                      MoviesConstants.retry,
                                       style: TextStyle(
                                         color: AppColors.primary,
                                         fontWeight: FontWeight.bold,
@@ -166,11 +169,11 @@ class _SearchScreenState extends State<SearchScreen> {
                                 ScrollViewKeyboardDismissBehavior.onDrag,
                             gridDelegate:
                                 const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 2,
-                              crossAxisSpacing: 12,
-                              mainAxisSpacing: 12,
-                              childAspectRatio: 0.68,
-                            ),
+                                  crossAxisCount: 2,
+                                  crossAxisSpacing: 12,
+                                  mainAxisSpacing: 12,
+                                  childAspectRatio: 0.68,
+                                ),
                             itemCount: state.movies.length,
                             itemBuilder: (context, index) {
                               final movie = state.movies[index];
@@ -227,7 +230,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   ),
                   SizedBox(height: 12),
                   Text(
-                    'Search for movies',
+                    MoviesConstants.searchForMovies,
                     style: TextStyle(
                       color: AppColors.white60Opacity,
                       fontSize: 16,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:movies_app/core/assets/navigation_bar_assets.dart';
+import 'package:movies_app/core/constants/movies_constants.dart';
 import 'package:movies_app/core/theme/colors.dart';
 
 class CustomNavigationBar extends StatelessWidget {
@@ -43,7 +44,7 @@ class CustomNavigationBar extends StatelessWidget {
                     ),
                   ),
                   label: '',
-                  tooltip: 'Home',
+                  tooltip: MoviesConstants.home,
                 ),
 
                 BottomNavigationBarItem(
@@ -55,7 +56,7 @@ class CustomNavigationBar extends StatelessWidget {
                     ),
                   ),
                   label: '',
-                  tooltip: 'Search',
+                  tooltip: MoviesConstants.search,
                 ),
 
                 BottomNavigationBarItem(
@@ -67,7 +68,7 @@ class CustomNavigationBar extends StatelessWidget {
                     ),
                   ),
                   label: '',
-                  tooltip: 'Browse',
+                  tooltip: MoviesConstants.browse,
                 ),
 
                 BottomNavigationBarItem(
@@ -79,7 +80,7 @@ class CustomNavigationBar extends StatelessWidget {
                     ),
                   ),
                   label: '',
-                  tooltip: 'Profile',
+                  tooltip: MoviesConstants.profile,
                 ),
               ],
             ),

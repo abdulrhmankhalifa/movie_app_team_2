@@ -7,9 +7,9 @@ import 'package:movies_app/features/authentication/domain/usecases/delete_accoun
 import 'package:movies_app/features/authentication/domain/usecases/update_profile_usecase.dart';
 import 'package:movies_app/features/authentication/ui/update_profile/cubit/update_profile_state.dart';
 
-import '../../../../../core/app_constants.dart';
+import '../../../../../core/common/utils/resource.dart';
+import '../../../../../core/constants/app_constants.dart';
 import '../../../../../core/theme/colors.dart';
-import '../../../../common/utils/resource.dart';
 
 @injectable
 class UpdateProfileCubit extends Cubit<UpdateProfileState> {
@@ -24,7 +24,7 @@ class UpdateProfileCubit extends Cubit<UpdateProfileState> {
     required String phoneNumber,
     required String avatar,
   }) async {
-    emit(state.copyWith(updateProfileResource: Resource.loading()));
+    emit(state.copyWith(updateProfileResource: BaseState.loading()));
     try {
       final user = await _updateProfileUsecase.call(
         name: name,
@@ -33,7 +33,7 @@ class UpdateProfileCubit extends Cubit<UpdateProfileState> {
       );
       if (user) {
         emit(
-          state.copyWith(updateProfileResource: Resource.success(data: user)),
+          state.copyWith(updateProfileResource: BaseState.success(data: user)),
         );
         Fluttertoast.showToast(
           msg: AppConstants.profileUpdated,
@@ -46,9 +46,8 @@ class UpdateProfileCubit extends Cubit<UpdateProfileState> {
       } else {
         emit(
           state.copyWith(
-            updateProfileResource: Resource.error(
-              errorMessage:
-                  'Update Profile failed. Please check your credentials.',
+            updateProfileResource: BaseState.error(
+              errorMessage: AppConstants.profileUpdateFailed,
             ),
           ),
         );
@@ -64,7 +63,7 @@ class UpdateProfileCubit extends Cubit<UpdateProfileState> {
     } catch (e) {
       emit(
         state.copyWith(
-          updateProfileResource: Resource.error(errorMessage: e.toString()),
+          updateProfileResource: BaseState.error(errorMessage: e.toString()),
         ),
       );
       Fluttertoast.showToast(
@@ -79,19 +78,18 @@ class UpdateProfileCubit extends Cubit<UpdateProfileState> {
   }
 
   Future<void> deleteAccount({required String id}) async {
-    emit(state.copyWith(deleteAccountResource: Resource.loading()));
+    emit(state.copyWith(deleteAccountResource: BaseState.loading()));
     try {
       final user = await _deleteAccountUsecase.call(id: id);
       if (user) {
         emit(
-          state.copyWith(deleteAccountResource: Resource.success(data: user)),
+          state.copyWith(deleteAccountResource: BaseState.success(data: user)),
         );
       } else {
         emit(
           state.copyWith(
-            deleteAccountResource: Resource.error(
-              errorMessage:
-                  'Delete Profile failed. Please check your credentials.',
+            deleteAccountResource: BaseState.error(
+              errorMessage: AppConstants.accountDeleteFailed,
             ),
           ),
         );
@@ -99,7 +97,7 @@ class UpdateProfileCubit extends Cubit<UpdateProfileState> {
     } catch (e) {
       emit(
         state.copyWith(
-          deleteAccountResource: Resource.error(errorMessage: e.toString()),
+          deleteAccountResource: BaseState.error(errorMessage: e.toString()),
         ),
       );
     }

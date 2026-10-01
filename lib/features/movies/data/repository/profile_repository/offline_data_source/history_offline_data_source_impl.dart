@@ -3,34 +3,41 @@ import 'dart:developer';
 import 'package:hive_flutter/adapters.dart';
 import 'package:injectable/injectable.dart';
 
+import '../../../../../../core/constants/movies_constants.dart';
 import '../../../../domain/entity/movie.dart';
 import 'history_offline_data_source.dart';
 
 @Injectable(as: HistoryOfflineDataSource)
 class HistoryOfflineDataSourceImpl extends HistoryOfflineDataSource {
-  static const String _boxName = 'movies';
+  static const String _boxName = ModelMoviesConstants.movies;
 
   Map<String, dynamic> _movieToMap(MovieEntity movie) {
     return {
-      'id': movie.id,
-      'title': movie.title,
-      'rating': movie.rating,
-      'year': movie.year,
-      'genres': movie.genres,
-      'background_image': movie.backgroundImage,
-      'large_cover_image': movie.largeCoverImage,
+      ModelMoviesConstants.id: movie.id,
+      ModelMoviesConstants.title: movie.title,
+      ModelMoviesConstants.rating: movie.rating,
+      ModelMoviesConstants.year: movie.year,
+      ModelMoviesConstants.genres: movie.genres,
+      ModelMoviesConstants.backgroundImage: movie.backgroundImage,
+      ModelMoviesConstants.largeCoverImage: movie.largeCoverImage,
     };
   }
 
   MovieEntity _mapToMovie(Map map) {
     return MovieEntity(
-      id: map['id'] as int,
-      title: map['title'] as String,
-      rating: (map['rating'] as num).toDouble(),
-      year: map['year'] as int,
-      genres: (map['genres'] as List?)?.map((e) => e.toString()).toList() ?? [],
-      backgroundImage: map['background_image'] as String? ?? '',
-      largeCoverImage: map['large_cover_image'] as String? ?? '',
+      id: map[ModelMoviesConstants.id] as int,
+      title: map[ModelMoviesConstants.title] as String,
+      rating: (map[ModelMoviesConstants.rating] as num).toDouble(),
+      year: map[ModelMoviesConstants.year] as int,
+      genres:
+          (map[ModelMoviesConstants.genres] as List?)
+              ?.map((e) => e.toString())
+              .toList() ??
+          [],
+      backgroundImage:
+          map[ModelMoviesConstants.backgroundImage] as String? ?? '',
+      largeCoverImage:
+          map[ModelMoviesConstants.largeCoverImage] as String? ?? '',
     );
   }
 
@@ -42,8 +49,12 @@ class HistoryOfflineDataSourceImpl extends HistoryOfflineDataSource {
     List<Map<String, dynamic>> history = rawList
         .map((e) => Map<String, dynamic>.from(e as Map))
         .toList();
-    if (history.any((element) => element['id'] == movie.id)) {
-      history.removeWhere((element) => element['id'] == movie.id);
+    if (history.any(
+      (element) => element[ModelMoviesConstants.id] == movie.id,
+    )) {
+      history.removeWhere(
+        (element) => element[ModelMoviesConstants.id] == movie.id,
+      );
     }
 
     history.insert(0, _movieToMap(movie));
