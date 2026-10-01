@@ -123,7 +123,6 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                 child: Column(
                   children: [
                     SizedBox(height: heightQuery * 0.038),
-
                     // Profile Avatar Section
                     Center(
                       child: GestureDetector(

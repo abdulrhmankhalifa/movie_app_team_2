@@ -62,4 +62,44 @@ abstract class FirebaseFirestoreAuthService {
       rethrow;
     }
   }
+
+  static Future<void> addMovieToFavorite({
+    required int id,
+    required String image,
+    required num rating,
+  }) async {
+    print('addMovieToFavorite called: $id');
+
+    if (UserModel.user.favorites.any((m) => m.id == id)) {
+      print('already in favorites, skipping');
+      return;
+    }
+
+    final movie = WatchListMovie(id: id, image: image, rating: rating);
+
+    try {
+      await db
+          .collection(AppConstants.usersCollection)
+          .doc(UserModel.user.id)
+          .update({
+            'favorites': FieldValue.arrayUnion([movie.toJson()]),
+          });
+      UserModel.user.favorites.add(movie);
+      print('added successfully');
+    } catch (e) {
+      print('add failed: $e');
+      rethrow;
+    }
+  }
+
+  static Future<void> removeMovieFromFavorite(int id) async {
+    final updated = UserModel.user.favorites.where((m) => m.id != id).toList();
+
+    await db
+        .collection(AppConstants.usersCollection)
+        .doc(UserModel.user.id)
+        .update({'favorites': updated.map((m) => m.toJson()).toList()});
+
+    UserModel.user.favorites = updated;
+  }
 }
