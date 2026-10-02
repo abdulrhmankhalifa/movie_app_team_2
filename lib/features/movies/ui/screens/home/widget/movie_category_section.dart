@@ -23,9 +23,58 @@ class MovieCategorySection extends StatefulWidget {
 }
 
 class _MovieCategorySectionState extends State<MovieCategorySection> {
+  static const int _previewCount = 3;
+  // static const double _itemWidt = 140; // عدّليها حسب عرض MovieCard عندك
+  static const double _separator = 12;
+
+  final ScrollController _controller = ScrollController();
+  bool _expanded = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _toggle() {
+    setState(() => _expanded = !_expanded);
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_controller.hasClients) return;
+
+      if (_expanded) {
+        // يمشي scroll للأفلام الجديدة اللي ظهرت
+        final target =
+            _previewCount *
+            (MediaQuery.of(context).size.width * 0.33 + _separator);
+        _controller.animateTo(
+          target.clamp(0, _controller.position.maxScrollExtent),
+          duration: const Duration(milliseconds: 400),
+          curve: Curves.easeInOut,
+        );
+      } else {
+        // يرجع لأول القائمة
+        _controller.animateTo(
+          0,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeInOut,
+        );
+      }
+    });
+  }
+
+  void _openDetails(int id) {
+    Navigator.push(context, AppRouter.movieDetails(movieDetailsId: id));
+  }
+
   @override
   Widget build(BuildContext context) {
     if (widget.movies.isEmpty) return const SizedBox.shrink();
+
+    final canExpand = widget.movies.length > _previewCount;
+    final visible = _expanded
+        ? widget.movies
+        : widget.movies.take(_previewCount).toList();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -43,35 +92,38 @@ class _MovieCategorySectionState extends State<MovieCategorySection> {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              InkWell(
-                onTap: widget.onSeeMore ?? () {},
-                borderRadius: BorderRadius.circular(4),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 4.0,
-                    horizontal: 2.0,
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Text(
-                        MoviesConstants.seeMore,
-                        style: TextStyle(
-                          color: AppColors.onPrimary,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
+              if (canExpand)
+                InkWell(
+                  onTap: _toggle,
+                  borderRadius: BorderRadius.circular(4),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 4.0,
+                      horizontal: 2.0,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          _expanded ? 'See less' : MoviesConstants.seeMore,
+                          style: const TextStyle(
+                            color: AppColors.onPrimary,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 4),
-                      const Icon(
-                        Icons.arrow_forward_ios,
-                        color: AppColors.onPrimary,
-                        size: 12,
-                      ),
-                    ],
+                        const SizedBox(width: 4),
+                        Icon(
+                          _expanded
+                              ? Icons.arrow_back_ios
+                              : Icons.arrow_forward_ios,
+                          color: AppColors.onPrimary,
+                          size: 12,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
             ],
           ),
         ),
@@ -79,24 +131,16 @@ class _MovieCategorySectionState extends State<MovieCategorySection> {
         SizedBox(
           height: 220,
           child: ListView.separated(
+            controller: _controller,
             scrollDirection: Axis.horizontal,
             physics: const BouncingScrollPhysics(),
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            itemCount: widget.movies.length,
-            separatorBuilder: (context, index) => const SizedBox(width: 12),
-            itemBuilder: (context, index) {
-              return MovieCard(
-                movie: widget.movies[index],
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    AppRouter.movieDetails(
-                      movieDetailsId: widget.movies[index].id,
-                    ),
-                  );
-                },
-              );
-            },
+            itemCount: visible.length,
+            separatorBuilder: (_, __) => const SizedBox(width: _separator),
+            itemBuilder: (context, i) => MovieCard(
+              movie: visible[i],
+              onTap: () => _openDetails(visible[i].id),
+            ),
           ),
         ),
       ],
