@@ -7,6 +7,7 @@ class MovieDetailsEntity {
   int year;
   int likeCount;
   num rating;
+  int runTime;
 
   MovieDetailsEntity({
     required this.title,
@@ -17,5 +18,6 @@ class MovieDetailsEntity {
     required this.year,
     required this.likeCount,
     required this.rating,
+    required this.runTime,
   });
 }

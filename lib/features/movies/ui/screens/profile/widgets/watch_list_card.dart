@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:movies_app/features/movie_detials/domain/entity/watch_list.dart';
 
 import '../../../../../../core/theme/colors.dart';
-import '../../../../../authentication/domain/entity/user_model.dart';
 
 class WatchListCard extends StatelessWidget {
   final WatchListMovie movie;

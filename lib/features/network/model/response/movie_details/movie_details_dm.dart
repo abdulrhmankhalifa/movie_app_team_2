@@ -86,7 +86,8 @@ class MovieDM {
     slug = json[ModelConstants.slug];
     year = json[ModelConstants.year];
     rating = (json[ModelConstants.rating] as num?)?.toDouble();
-    runtime = json[ModelConstants.runtime];
+    runtime = json[ModelConstants.runtime] as int? ?? 0;
+    // json[ModelConstants.runtime];
     genres = json[ModelConstants.genres].cast<String>();
     likeCount = json[ModelConstants.likeCount];
     descriptionIntro = json[ModelConstants.descriptionIntro];

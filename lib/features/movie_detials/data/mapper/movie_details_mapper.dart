@@ -14,6 +14,7 @@ class MovieDetailsMapper {
       year: movieDm?.year ?? 0,
       likeCount: movieDm?.likeCount ?? 0,
       rating: movieDm?.rating ?? 0.0,
+      runTime: movieDm?.runtime ?? 0,
     );
   }
 }

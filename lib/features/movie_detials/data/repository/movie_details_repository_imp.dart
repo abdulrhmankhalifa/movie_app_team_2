@@ -27,7 +27,7 @@ class MovieDetailsRepositoryImp extends MovieDetailsRepository {
     log(response.getData().toString());
     if (response is SuccessApiResult<MovieDetailsResponse>) {
       var detailMovie = _detailsMapper.toEntity(response.data?.data?.movie);
-      log(detailMovie.toString());
+      log(" runtime${detailMovie.runTime.toString()}");
       return SuccessApiResult(data: detailMovie);
     } else {
       return FailureApiResult((response as FailureApiResult).error);
