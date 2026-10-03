@@ -1,5 +1,6 @@
+import 'package:movies_app/features/movie_detials/domain/entity/watch_list.dart';
+
 import '../../../../core/constants/authentication_constants.dart';
-import '../../../../core/constants/movies_constants.dart';
 
 class UserModel {
   static late UserModel user;
@@ -43,24 +44,4 @@ class UserModel {
   bool isFavorite(int movieId) {
     return favorites.any((m) => m.id == movieId);
   }
-}
-
-class WatchListMovie {
-  late int id;
-  late String image;
-  late num rating;
-
-  WatchListMovie({required this.id, required this.image, required this.rating});
-
-  WatchListMovie.fromJson(Map<String, dynamic> json) {
-    id = json[ModelMoviesConstants.id];
-    image = json[ModelMoviesConstants.largeCoverImage];
-    rating = json[ModelMoviesConstants.rating];
-  }
-
-  Map<String, dynamic> toJson() => {
-    ModelMoviesConstants.id: id,
-    ModelMoviesConstants.largeCoverImage: image,
-    ModelMoviesConstants.rating: rating,
-  };
 }

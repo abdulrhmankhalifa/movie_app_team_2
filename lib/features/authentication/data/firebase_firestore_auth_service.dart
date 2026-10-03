@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:movies_app/features/movie_detials/domain/entity/watch_list.dart';
 
 import '../../../core/constants/app_constants.dart';
 import '../domain/entity/user_model.dart';

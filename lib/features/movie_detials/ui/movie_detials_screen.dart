@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:movies_app/core/common/utils/time_formater.dart';
 import 'package:movies_app/core/di/di.dart';
 import 'package:movies_app/features/movie_detials/domain/entity/suggestions.dart';
 import 'package:movies_app/features/movie_detials/ui/cubit/cubit/movie_details_cubit.dart';
@@ -155,7 +156,8 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
                           SizedBox(width: widthQuery * 0.017),
                           buildDataContainer(
                             HomeAssets.watchIcon,
-                            '${state.movieDetailsEntity.year}',
+                            // "${state.movieDetailsEntity.runTime.toString()}",
+                            '${state.movieDetailsEntity.runTime.toRuntime}',
                             widthQuery,
                             heightQuery,
                           ),
