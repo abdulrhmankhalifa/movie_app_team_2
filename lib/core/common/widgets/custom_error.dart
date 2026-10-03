@@ -39,6 +39,5 @@ class CustomError extends StatelessWidget {
         ),
       ),
     );
-    ;
   }
 }
