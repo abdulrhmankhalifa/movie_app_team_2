@@ -22,9 +22,11 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  var userAvatar = int.parse(UserModel.user.avatar);
-  var userName = UserModel.user.name;
   final List<String> avatars = AuthAssets.avatars;
+
+  // Compute fresh values dynamically on every rebuild
+  int get userAvatar => int.parse(UserModel.user.avatar);
+  String get userName => UserModel.user.name;
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +47,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     SizedBox(height: heightQuery * 0.03),
                     _buildProfileSection(widthQuery, heightQuery),
                     SizedBox(height: heightQuery * 0.012),
-                    _buildEditProfileSection(widthQuery, heightQuery),
+                    _buildEditProfileSection(context, widthQuery, heightQuery),
                     SizedBox(height: heightQuery * 0.02),
                     _buildTabBarSection(),
                   ],
@@ -70,7 +72,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
               labelStyle: AppTheme.appTheme.textTheme.titleMedium!.copyWith(
                 color: AppColors.white,
               ),
-              //labelColor: AppColors.primary,
               unselectedLabelColor: AppColors.white,
               tabs: const [
                 Tab(
@@ -93,6 +94,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 /// watch list
                 _buildWatchList(),
 
+                /// history list
                 BlocBuilder<ProfileCubit, ProfileState>(
                   builder: (context, state) {
                     if (state is ProfileHistoryLoading) {
@@ -122,23 +124,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               mainAxisSpacing: 12,
                             ),
                         itemCount: state.movies.length,
-                        itemBuilder: (context, index) {
+                        itemBuilder: (gridContext, index) {
                           final movie = state.movies[index];
                           return MovieCard(
                             movie: movie,
                             onTap: () async {
                               await Navigator.push(
-                                context,
+                                gridContext,
                                 AppRouter.movieDetails(
                                   movieDetailsId: movie.id,
                                 ),
                               );
+                              if (!mounted) return;
                               setState(() {});
-                              if (context.mounted) {
-                                context.read<ProfileCubit>().getMovieHistory(
-                                  UserModel.user.id,
-                                );
-                              }
+                              gridContext.read<ProfileCubit>().getMovieHistory(
+                                UserModel.user.id,
+                              );
                             },
                           );
                         },
@@ -238,7 +239,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  Widget _buildEditProfileSection(double widthQuery, double heightQuery) {
+  Widget _buildEditProfileSection(
+    BuildContext builderContext,
+    double widthQuery,
+    double heightQuery,
+  ) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: widthQuery * 0.037),
       child: Row(
@@ -256,7 +261,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
               onPressed: () async {
                 await Navigator.push(context, AppRouter.updateProfile);
-                if (mounted) setState(() {});
+                if (!mounted) return;
+                setState(() {});
+                context.read<ProfileCubit>().getMovieHistory(UserModel.user.id);
               },
               child: Text(
                 MoviesConstants.editProfile,
@@ -279,7 +286,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
               ),
               onPressed: () {
-                FirebaseAuthService.logout(context);
+                FirebaseAuthService.logout(builderContext);
               },
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,

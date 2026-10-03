@@ -110,7 +110,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: () {
-              Navigator.pop(context);
+              Navigator.pop(context, true);
             },
           ),
         ),
