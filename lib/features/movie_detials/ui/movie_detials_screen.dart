@@ -4,7 +4,7 @@ import 'package:movies_app/core/common/utils/time_formater.dart';
 import 'package:movies_app/core/di/di.dart';
 import 'package:movies_app/features/movie_detials/domain/entity/suggestions.dart';
 import 'package:movies_app/features/movie_detials/ui/cubit/cubit/movie_details_cubit.dart';
-import 'package:movies_app/features/movie_detials/ui/widgets/get_movie_url.dart';
+import 'package:movies_app/core/common/utils/get_movie_url.dart';
 import 'package:movies_app/features/movie_detials/ui/widgets/movie_poster.dart';
 import 'package:movies_app/features/movie_detials/ui/widgets/similar_movie_grid.dart';
 

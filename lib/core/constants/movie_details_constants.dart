@@ -1,4 +1,4 @@
-abstract class MovieDetailsConstants {
+abstract final class MovieDetailsConstants {
   static const String retry = 'Retry';
   static const String watch = 'Watch';
   static const String similar = 'Similar';
