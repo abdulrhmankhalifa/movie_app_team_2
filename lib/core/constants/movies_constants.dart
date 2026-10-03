@@ -1,4 +1,4 @@
-abstract class ModelMoviesConstants {
+abstract final class ModelMoviesConstants {
   static const movies = 'movies';
   static const id = 'id';
   static const title = 'title';
@@ -9,7 +9,7 @@ abstract class ModelMoviesConstants {
   static const largeCoverImage = 'large_cover_image';
 }
 
-abstract class MoviesConstants {
+abstract final class MoviesConstants {
   static const noGenreAvailable = 'No genres available';
   static const noMovieAvailableInGenre = 'No movies in this genre';
   static const retry = 'Retry';

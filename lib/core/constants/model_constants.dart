@@ -1,4 +1,4 @@
-abstract class ModelConstants {
+abstract final class ModelConstants {
   // Response Keys
   static const String status = 'status';
   static const String statusMessage = 'status_message';

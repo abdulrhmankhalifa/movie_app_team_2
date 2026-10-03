@@ -1,4 +1,4 @@
-abstract class OnboardingConstants {
+abstract final class OnboardingConstants {
   // Screen 1
   static const String findYourNext = "Find Your Next";
   static const String favouriteMovieHere = "Favourite Movie Here";

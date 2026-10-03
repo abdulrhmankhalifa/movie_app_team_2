@@ -1,4 +1,4 @@
-abstract class UserHardCoded {
+abstract final class UserHardCoded {
   static const String id = "id";
   static const String name = "name";
   static const String email = "email";
@@ -7,7 +7,7 @@ abstract class UserHardCoded {
   static const String favorites = "favorites";
 }
 
-abstract class AuthHardCoded {
+abstract final class AuthHardCoded {
   static const String forgetPasswordReset =
       "Password reset email sent! Please check your inbox.";
   static const String forgetPassword = "Forget Password";
@@ -31,7 +31,7 @@ abstract class AuthHardCoded {
   static const String alreadyHaveAccount = 'Already Have Account ?';
 }
 
-abstract class ValidatorHardCoded {
+abstract final class ValidatorHardCoded {
   static const String nameRequiredMsg = 'Please enter your name';
   static const String nameTooShortMsg = 'Name must be at least 3 characters';
   static const String emailRequiredMsg = 'Please enter your email';

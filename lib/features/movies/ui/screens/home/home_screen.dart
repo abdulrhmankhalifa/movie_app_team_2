@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:movies_app/core/common/widgets/custom_error.dart';
 import 'package:movies_app/core/di/di.dart';
 import 'package:movies_app/core/routes/app_router.dart';
 import 'package:movies_app/core/theme/colors.dart';
@@ -33,43 +34,9 @@ class _HomeState extends State<HomeScreen> {
                 child: CircularProgressIndicator(color: AppColors.onPrimary),
               );
             } else if (state is HomeError) {
-              return Center(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24.0),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(
-                        Icons.error_outline,
-                        color: AppColors.red,
-                        size: 48,
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        state.message,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: AppColors.white,
-                          fontSize: 16,
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.onPrimary,
-                        ),
-                        onPressed: () => context.read<HomeCubit>().getMovies(),
-                        child: const Text(
-                          'Retry',
-                          style: TextStyle(
-                            color: AppColors.primary,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+              return CustomError(
+                text: state.message,
+                onTap: () => context.read<HomeCubit>().getMovies(),
               );
             } else if (state is HomeSuccess) {
               final movies = state.movies;

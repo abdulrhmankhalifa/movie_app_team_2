@@ -1,4 +1,4 @@
-class AppConstants {
+abstract final class AppConstants {
   static const String usersCollection = "users";
   static const String userIdKey = "userId";
 

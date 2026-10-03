@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movies_app/core/common/utils/time_formater.dart';
+import 'package:movies_app/core/common/widgets/custom_error.dart';
 import 'package:movies_app/core/di/di.dart';
 import 'package:movies_app/features/movie_detials/domain/entity/suggestions.dart';
 import 'package:movies_app/features/movie_detials/ui/cubit/cubit/movie_details_cubit.dart';
-import 'package:movies_app/features/movie_detials/ui/widgets/get_movie_url.dart';
+import 'package:movies_app/core/common/utils/get_movie_url.dart';
 import 'package:movies_app/features/movie_detials/ui/widgets/movie_poster.dart';
 import 'package:movies_app/features/movie_detials/ui/widgets/similar_movie_grid.dart';
 
@@ -62,45 +63,10 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
                 child: CircularProgressIndicator(color: AppColors.onPrimary),
               );
             } else if (state is MovieDetailsFailure) {
-              return Center(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24.0),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(
-                        Icons.error_outline,
-                        color: AppColors.red,
-                        size: 48,
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        state.messageError,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: AppColors.white,
-                          fontSize: 16,
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.onPrimary,
-                        ),
-                        onPressed: () =>
-                            context.read<MovieDetailsCubit>().getMovieDetails(
-                              movieDetailsId: widget.movieDetailsId,
-                            ),
-                        child: const Text(
-                          MovieDetailsConstants.retry,
-                          style: TextStyle(
-                            color: AppColors.primary,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+              return CustomError(
+                text: state.messageError,
+                onTap: () => context.read<MovieDetailsCubit>().getMovieDetails(
+                  movieDetailsId: widget.movieDetailsId,
                 ),
               );
             } else if (state is MovieDetailsSuccess) {
@@ -303,6 +269,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
         ],
       ),
     );
+    // create
   }
 
   Widget buildGenreContainer(
