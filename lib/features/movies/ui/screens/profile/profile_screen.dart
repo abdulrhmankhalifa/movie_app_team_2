@@ -135,11 +135,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   movieDetailsId: movie.id,
                                 ),
                               );
-                              if (!mounted) return;
-                              setState(() {});
-                              gridContext.read<ProfileCubit>().getMovieHistory(
-                                UserModel.user.id,
-                              );
+                              if (!mounted) {
+                                return;
+                              } else {
+                                setState(() {});
+                                if (mounted) {
+                                  // ignore: use_build_context_synchronously
+                                  context.read<ProfileCubit>().getMovieHistory(
+                                    UserModel.user.id,
+                                  );
+                                }
+                              }
                             },
                           );
                         },
@@ -263,7 +269,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 await Navigator.push(context, AppRouter.updateProfile);
                 if (!mounted) return;
                 setState(() {});
-                context.read<ProfileCubit>().getMovieHistory(UserModel.user.id);
               },
               child: Text(
                 MoviesConstants.editProfile,

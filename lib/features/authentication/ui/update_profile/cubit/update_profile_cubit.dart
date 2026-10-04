@@ -1,5 +1,6 @@
 // ignore_for_file: void_checks
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:injectable/injectable.dart';
@@ -77,10 +78,16 @@ class UpdateProfileCubit extends Cubit<UpdateProfileState> {
     }
   }
 
-  Future<void> deleteAccount({required String id}) async {
+  Future<void> deleteAccount({
+    required String id,
+    required AuthCredential credential,
+  }) async {
     emit(state.copyWith(deleteAccountResource: BaseState.loading()));
     try {
-      final user = await _deleteAccountUsecase.call(id: id);
+      final user = await _deleteAccountUsecase.call(
+        id: id,
+        credential: credential,
+      );
       if (user) {
         emit(
           state.copyWith(deleteAccountResource: BaseState.success(data: user)),

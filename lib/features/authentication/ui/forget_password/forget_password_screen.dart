@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:movies_app/features/authentication/ui/forget_password/cubit/forget_password_cubit.dart';
 
 import '../../../../core/assets/auth_assets.dart';
@@ -36,18 +37,14 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
       bloc: _forgetPasswordCubit,
       listener: (context, state) {
         if (state.forgetPasswordResource.hasError) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(state.forgetPasswordResource.errorMessage),
-              backgroundColor: Colors.red,
-            ),
+          Fluttertoast.showToast(
+            msg: state.forgetPasswordResource.errorMessage,
+            toastLength: Toast.LENGTH_LONG,
           );
         } else if (state.forgetPasswordResource.isSuccess) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text(AuthHardCoded.forgetPasswordReset),
-              backgroundColor: Colors.green,
-            ),
+          Fluttertoast.showToast(
+            msg: AuthHardCoded.forgetPasswordReset,
+            toastLength: Toast.LENGTH_LONG,
           );
           Navigator.pushReplacement(context, AppRouter.loginScreen);
         }

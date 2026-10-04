@@ -21,14 +21,6 @@ class LoginCubit extends Cubit<LoginState> {
       final user = await _loginUsecase.call(email: email, password: password);
       if (user != null) {
         emit(LoginState(loginResource: BaseState.success(data: user)));
-        Fluttertoast.showToast(
-          msg: AppConstants.loginSuccess,
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
-          backgroundColor: AppColors.green,
-          textColor: AppColors.white,
-          fontSize: 16,
-        );
       } else {
         emit(
           LoginState(
@@ -36,14 +28,6 @@ class LoginCubit extends Cubit<LoginState> {
               errorMessage: AppConstants.loginFailed,
             ),
           ),
-        );
-        Fluttertoast.showToast(
-          msg: AppConstants.loginFailed,
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
-          backgroundColor: AppColors.red,
-          textColor: AppColors.white,
-          fontSize: 16,
         );
       }
     } catch (e) {

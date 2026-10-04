@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:movies_app/core/routes/app_router.dart';
 import 'package:movies_app/core/theme/colors.dart';
 import 'package:movies_app/features/authentication/ui/register/cubit/register_cubit.dart';
@@ -42,10 +43,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
       bloc: _registerCubit,
       listener: (context, state) {
         if (state.registerResource.hasError) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.registerResource.errorMessage)),
+          Fluttertoast.showToast(
+            msg: state.registerResource.errorMessage,
+            toastLength: Toast.LENGTH_LONG,
           );
         } else if (state.registerResource.isSuccess) {
+          Fluttertoast.showToast(
+            msg: "Registration successful.",
+            toastLength: Toast.LENGTH_LONG,
+          );
           Navigator.pushReplacement(context, AppRouter.main());
         }
       },

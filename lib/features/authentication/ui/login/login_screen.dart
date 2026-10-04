@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:movies_app/core/routes/app_router.dart';
 import 'package:movies_app/core/theme/app_theme.dart';
 import 'package:movies_app/core/theme/colors.dart';
@@ -45,10 +46,15 @@ class _LoginScreenState extends State<LoginScreen> {
           bloc: loginCubit,
           listener: (context, state) {
             if (state.loginResource.hasError) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(state.loginResource.errorMessage)),
+              Fluttertoast.showToast(
+                msg: state.loginResource.errorMessage,
+                toastLength: Toast.LENGTH_LONG,
               );
             } else if (state.loginResource.isSuccess) {
+              Fluttertoast.showToast(
+                msg: "Login successful.",
+                toastLength: Toast.LENGTH_LONG,
+              );
               Navigator.pushReplacement(context, AppRouter.main());
             }
           },
@@ -57,7 +63,15 @@ class _LoginScreenState extends State<LoginScreen> {
           bloc: googleSignInCubit,
           listener: (context, state) {
             if (state.googleSignInResource.hasError) {
+              Fluttertoast.showToast(
+                msg: state.googleSignInResource.errorMessage,
+                toastLength: Toast.LENGTH_LONG,
+              );
             } else if (state.googleSignInResource.isSuccess) {
+              Fluttertoast.showToast(
+                msg: "Google sign-in successful.",
+                toastLength: Toast.LENGTH_LONG,
+              );
               Navigator.pushReplacement(context, AppRouter.main());
             }
           },
