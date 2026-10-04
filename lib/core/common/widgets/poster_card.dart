@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movies_app/core/common/widgets/poster_image.dart';
 import 'package:movies_app/core/common/widgets/rating_badge.dart';
-import 'package:movies_app/core/theme/colors.dart';
 
 class PosterCard extends StatelessWidget {
   final String imageUrl;

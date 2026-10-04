@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:movies_app/features/movie_detials/domain/entity/movie_details.dart';
 
 import '../../../../core/theme/app_theme.dart';
@@ -79,7 +80,14 @@ class _MoviePosterState extends State<MoviePoster> {
                           }
                           setState(() {});
                         } catch (e) {
-                          print('favorite toggle failed: $e');
+                          Fluttertoast.showToast(
+                            msg: e.toString(),
+                            toastLength: Toast.LENGTH_SHORT,
+                            gravity: ToastGravity.BOTTOM,
+                            backgroundColor: AppColors.red,
+                            textColor: AppColors.white,
+                            fontSize: 16,
+                          );
                         }
                       },
                       icon: Icon(

@@ -24,14 +24,6 @@ class ForgetPasswordCubit extends Cubit<ForgetPasswordState> {
     try {
       await _forgetPasswordUsecase.call(context, email: email);
       emit(ForgetPasswordState(forgetPasswordResource: BaseState.success()));
-      Fluttertoast.showToast(
-        msg: AppConstants.resetPasswordSent,
-        toastLength: Toast.LENGTH_SHORT,
-        gravity: ToastGravity.BOTTOM,
-        backgroundColor: AppColors.green,
-        textColor: AppColors.white,
-        fontSize: 16,
-      );
     } catch (e) {
       emit(
         ForgetPasswordState(

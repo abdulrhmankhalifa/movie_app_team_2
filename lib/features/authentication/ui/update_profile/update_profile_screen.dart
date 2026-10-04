@@ -1,6 +1,10 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:movies_app/core/theme/app_theme.dart';
 import 'package:movies_app/core/theme/colors.dart';
+import 'package:movies_app/features/authentication/data/firebase_auth_service.dart';
 import 'package:movies_app/features/authentication/ui/update_profile/cubit/update_profile_cubit.dart';
 import 'package:movies_app/features/authentication/ui/update_profile/cubit/update_profile_state.dart';
 import 'package:movies_app/features/authentication/ui/update_profile/widgets/avatar_option.dart';
@@ -78,12 +82,15 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
           bloc: _updateProfileCubit,
           listener: (context, state) {
             if (state.updateProfileResource.hasError) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(state.updateProfileResource.errorMessage),
-                ),
+              Fluttertoast.showToast(
+                msg: state.updateProfileResource.errorMessage,
+                toastLength: Toast.LENGTH_LONG,
               );
             } else if (state.updateProfileResource.isSuccess) {
+              Fluttertoast.showToast(
+                msg: "Profile updated successfully.",
+                toastLength: Toast.LENGTH_LONG,
+              );
               setState(() {});
             }
           },
@@ -92,12 +99,15 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
           bloc: _updateProfileCubit,
           listener: (context, state) {
             if (state.deleteAccountResource.hasError) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(state.deleteAccountResource.errorMessage),
-                ),
+              Fluttertoast.showToast(
+                msg: "Error deleting account from Firebase Auth.",
+                toastLength: Toast.LENGTH_LONG,
               );
             } else if (state.deleteAccountResource.isSuccess) {
+              Fluttertoast.showToast(
+                msg: "Account deleted successfully.",
+                toastLength: Toast.LENGTH_LONG,
+              );
               Navigator.pushReplacement(context, AppRouter.loginScreen);
             }
           },
@@ -156,55 +166,77 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                       icon: const Icon(Icons.phone_rounded, size: 30),
                       controller: phoneNumberEditingController,
                     ),
-
                     // 👈 This pushes the buttons to the bottom when space is available
                     const Spacer(),
-
                     // Action Buttons Section
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 16.0),
-                      child:
-                          BlocBuilder<UpdateProfileCubit, UpdateProfileState>(
-                            bloc: _updateProfileCubit,
-                            builder: (context, state) {
-                              return Column(
-                                children: [
-                                  CustomElevatedButton(
-                                    onPressed: () {
-                                      _updateProfileCubit.deleteAccount(
-                                        id: UserModel.user.id,
-                                      );
-                                    },
-                                    text: AuthHardCoded.deleteAccount,
-                                    bottomColor: AppColors.red,
-                                    textColor: AppColors.white,
-                                  ),
-                                  SizedBox(height: heightQuery * 0.021),
-                                  CustomElevatedButton(
-                                    onPressed:
-                                        state.updateProfileResource.isLoading ||
-                                            isDataChanged &&
-                                                !state
-                                                    .updateProfileResource
-                                                    .isLoading
-                                        ? () {
-                                            _updateProfileCubit.updateProfile(
-                                              name: nameEditingController.text
+                      child: BlocBuilder<UpdateProfileCubit, UpdateProfileState>(
+                        bloc: _updateProfileCubit,
+                        builder: (context, state) {
+                          return Column(
+                            children: [
+                              CustomElevatedButton(
+                                onPressed: () async {
+                                  final user =
+                                      FirebaseAuth.instance.currentUser;
+                                  if (user == null) return;
+                                  AuthCredential? credential;
+                                  final providerId =
+                                      user.providerData.isNotEmpty
+                                      ? user.providerData.first.providerId
+                                      : '';
+                                  if (providerId == 'google.com') {
+                                    credential =
+                                        await FirebaseAuthService.getGoogleCredential();
+                                  } else if (providerId == 'password') {
+                                    final String? password =
+                                        await _showPasswordDialog(context);
+                                    if (password == null || password.isEmpty) {
+                                      return; // User canceled
+                                    }
+
+                                    credential = EmailAuthProvider.credential(
+                                      email: user.email!,
+                                      password: password,
+                                    );
+                                  }
+                                  if (credential != null) {
+                                    _updateProfileCubit.deleteAccount(
+                                      id: UserModel.user.id,
+                                      credential: credential,
+                                    );
+                                  }
+                                },
+                                text: AuthHardCoded.deleteAccount,
+                                bottomColor: AppColors.red,
+                                textColor: AppColors.white,
+                              ),
+                              SizedBox(height: heightQuery * 0.021),
+                              CustomElevatedButton(
+                                onPressed:
+                                    state.updateProfileResource.isLoading ||
+                                        isDataChanged &&
+                                            !state
+                                                .updateProfileResource
+                                                .isLoading
+                                    ? () {
+                                        _updateProfileCubit.updateProfile(
+                                          name: nameEditingController.text
+                                              .trim(),
+                                          phoneNumber:
+                                              phoneNumberEditingController.text
                                                   .trim(),
-                                              phoneNumber:
-                                                  phoneNumberEditingController
-                                                      .text
-                                                      .trim(),
-                                              avatar: selectedAvatar.toString(),
-                                            );
-                                          }
-                                        : null,
-                                    text: AuthHardCoded.updateData,
-                                  ),
-                                ],
-                              );
-                            },
-                          ),
+                                          avatar: selectedAvatar.toString(),
+                                        );
+                                      }
+                                    : null,
+                                text: AuthHardCoded.updateData,
+                              ),
+                            ],
+                          );
+                        },
+                      ),
                     ),
                   ],
                 ),
@@ -303,6 +335,62 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
               ),
             );
           },
+        );
+      },
+    );
+  }
+
+  Future<String?> _showPasswordDialog(BuildContext context) {
+    final TextEditingController controller = TextEditingController();
+
+    return showDialog<String>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          backgroundColor: AppColors.primary,
+          titleTextStyle: AppTheme.appTheme.textTheme.labelSmall?.copyWith(
+            color: AppColors.onPrimary,
+          ),
+          title: const Text('Re-authenticate Account'),
+          content: TextField(
+            obscureText: true,
+            controller: controller,
+            cursorColor: AppColors.onPrimary,
+            cursorHeight: 20,
+            style: AppTheme.appTheme.textTheme.labelSmall?.copyWith(
+              color: AppColors.onPrimary,
+            ),
+            decoration: InputDecoration(
+              labelText: 'Enter your password',
+              border: OutlineInputBorder(
+                borderSide: BorderSide(color: AppColors.onPrimary),
+              ),
+              labelStyle: AppTheme.appTheme.textTheme.labelSmall?.copyWith(
+                color: AppColors.onPrimary,
+              ),
+            ),
+          ),
+          actions: [
+            ElevatedButton(
+              onPressed: () => Navigator.pop(context, controller.text.trim()),
+              child: Text(
+                'Confirm',
+                style: AppTheme.appTheme.textTheme.labelSmall?.copyWith(
+                  color: AppColors.primary,
+                ),
+              ),
+            ),
+            SizedBox(width: MediaQuery.of(context).size.width * 0.1),
+            ElevatedButton(
+              onPressed: () => Navigator.pop(context, null),
+              child: Text(
+                'Cancel',
+                style: AppTheme.appTheme.textTheme.labelSmall?.copyWith(
+                  color: AppColors.primary,
+                ),
+              ),
+            ),
+          ],
         );
       },
     );

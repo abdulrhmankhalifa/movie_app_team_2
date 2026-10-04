@@ -119,6 +119,26 @@ abstract class FirebaseAuthService {
     }
   }
 
+  /// Helper method to authenticate with Google and return an AuthCredential
+  static Future<AuthCredential?> getGoogleCredential() async {
+    try {
+      final GoogleSignInAccount? googleUser = await GoogleSignIn.instance
+          .authenticate();
+      if (googleUser == null) return null; // User canceled sign-in
+      final GoogleSignInAuthentication googleAuth = googleUser.authentication;
+      if (googleAuth.idToken == null) {
+        throw "Failed to obtain Google ID token. Please verify Web Client ID configuration.";
+      }
+      return GoogleAuthProvider.credential(idToken: googleAuth.idToken);
+    } on GoogleSignInException catch (e) {
+      log("Google sign-in error ${e.code}");
+      throw "Google Sign-In failed [${e.code}]: ${e.description ?? e.toString()}";
+    } catch (e) {
+      log("Unexpected error getting Google credential: $e");
+      rethrow;
+    }
+  }
+
   /// Create Account
   static Future<User?> signup({
     required String name,
@@ -167,7 +187,6 @@ abstract class FirebaseAuthService {
       log('check your email');
     } on FirebaseAuthException catch (e) {
       String errorMessage = 'Something went wrong';
-
       switch (e.code) {
         case 'invalid-email':
           errorMessage = 'Invalid email address.';
@@ -184,7 +203,6 @@ abstract class FirebaseAuthService {
           errorMessage = e.message ?? 'An error occurred. Please try again.';
           break;
       }
-
       log('wrong: $errorMessage');
       throw errorMessage;
     } catch (e) {
@@ -194,23 +212,18 @@ abstract class FirebaseAuthService {
   }
 
   /// Delete Account
-  static Future<void> deleteAccount() async {
+  static Future<void> deleteAccount({
+    required AuthCredential credential,
+  }) async {
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) {
       log('deleteAccount error: FirebaseAuth.instance.currentUser is null');
       throw 'No user is currently signed in to Firebase Auth.';
     }
     try {
-      log('Attempting to delete Firebase Auth user: ${user.uid}');
+      /// re auth
+      await user.reauthenticateWithCredential(credential);
       await user.delete();
-      log('User account deleted from Firebase Auth successfully.');
-    } on FirebaseAuthException catch (e) {
-      log('FirebaseAuthException code: ${e.code}, message: ${e.message}');
-      if (e.code == 'requires-recent-login') {
-        throw 'This operation is sensitive and requires recent authentication. Please log out and log in again before deleting your account.';
-      } else {
-        rethrow;
-      }
     } catch (e) {
       log('Error deleting account from Firebase Auth: ${e.toString()}');
       rethrow;

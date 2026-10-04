@@ -69,10 +69,10 @@ abstract class FirebaseFirestoreAuthService {
     required String image,
     required num rating,
   }) async {
-    print('addMovieToFavorite called: $id');
+    log('addMovieToFavorite called: $id');
 
     if (UserModel.user.favorites.any((m) => m.id == id)) {
-      print('already in favorites, skipping');
+      log('already in favorites, skipping');
       return;
     }
 
@@ -86,9 +86,9 @@ abstract class FirebaseFirestoreAuthService {
             'favorites': FieldValue.arrayUnion([movie.toJson()]),
           });
       UserModel.user.favorites.add(movie);
-      print('added successfully');
+      log('added successfully');
     } catch (e) {
-      print('add failed: $e');
+      log('add failed: $e');
       rethrow;
     }
   }

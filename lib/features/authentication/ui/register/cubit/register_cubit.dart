@@ -33,14 +33,6 @@ class RegisterCubit extends Cubit<RegisterState> {
       );
       if (user != null) {
         emit(RegisterState(registerResource: BaseState.success(data: user)));
-        Fluttertoast.showToast(
-          msg: AppConstants.registerSuccess,
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
-          backgroundColor: AppColors.green,
-          textColor: AppColors.white,
-          fontSize: 16,
-        );
       } else {
         emit(
           RegisterState(
@@ -48,14 +40,6 @@ class RegisterCubit extends Cubit<RegisterState> {
               errorMessage: AppConstants.registerFailed,
             ),
           ),
-        );
-        Fluttertoast.showToast(
-          msg: AppConstants.registerFailed,
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
-          backgroundColor: AppColors.red,
-          textColor: AppColors.white,
-          fontSize: 16,
         );
       }
     } catch (e) {
