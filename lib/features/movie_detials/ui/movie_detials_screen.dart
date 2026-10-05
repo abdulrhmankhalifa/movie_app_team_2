@@ -121,8 +121,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
                           SizedBox(width: widthQuery * 0.017),
                           buildDataContainer(
                             HomeAssets.watchIcon,
-                            // "${state.movieDetailsEntity.runTime.toString()}",
-                            'state.movieDetailsEntity.runTime.toRuntime',
+                            "${state.movieDetailsEntity.runTime.toString()} min",
                             widthQuery,
                             heightQuery,
                           ),
