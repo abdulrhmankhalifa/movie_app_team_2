@@ -117,6 +117,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
                             '${state.movieDetailsEntity.likeCount}',
                             widthQuery,
                             heightQuery,
+                            30,
                           ),
                           SizedBox(width: widthQuery * 0.017),
                           buildDataContainer(
@@ -124,6 +125,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
                             "${state.movieDetailsEntity.runTime.toString()} min",
                             widthQuery,
                             heightQuery,
+                            40,
                           ),
                           SizedBox(width: widthQuery * 0.017),
                           buildDataContainer(
@@ -131,6 +133,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
                             '${state.movieDetailsEntity.rating}',
                             widthQuery,
                             heightQuery,
+                            30,
                           ),
                         ],
                       ),
@@ -180,28 +183,29 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
     String text,
     double widthQuery,
     double heightQuery,
+    int flexData,
   ) {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: widthQuery * 0.05,
-        vertical: heightQuery * 0.012,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.gray,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Image.asset(icon),
-          SizedBox(width: widthQuery * 0.017),
-          Text(
-            text,
-            style: AppTheme.appTheme.textTheme.displaySmall!.copyWith(
-              color: AppColors.white,
+    return Expanded(
+      flex: flexData,
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: heightQuery * 0.012),
+        decoration: BoxDecoration(
+          color: AppColors.gray,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Image.asset(icon),
+            SizedBox(width: widthQuery * 0.017),
+            Text(
+              text,
+              style: AppTheme.appTheme.textTheme.displaySmall!.copyWith(
+                color: AppColors.white,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
