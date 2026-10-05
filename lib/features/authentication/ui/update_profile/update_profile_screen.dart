@@ -108,7 +108,11 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                 msg: "Account deleted successfully.",
                 toastLength: Toast.LENGTH_LONG,
               );
-              Navigator.pushReplacement(context, AppRouter.loginScreen);
+              Navigator.pushAndRemoveUntil(
+                context,
+                AppRouter.loginScreen,
+                (route) => false,
+              );
             }
           },
         ),
