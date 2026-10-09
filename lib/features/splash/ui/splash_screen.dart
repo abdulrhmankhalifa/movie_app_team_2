@@ -47,10 +47,10 @@ class _SplashScreenState extends State<SplashScreen>
                 ))!;
             Navigator.pushReplacement(context, AppRouter.main());
           } catch (e) {
-            Navigator.pushReplacement(context, AppRouter.loginScreen);
+            Navigator.pushReplacement(context, AppRouter.onboarding);
           }
         } else {
-          Navigator.pushReplacement(context, AppRouter.loginScreen);
+          Navigator.pushReplacement(context, AppRouter.onboarding);
         }
       }
     });
