@@ -64,7 +64,7 @@ class _LoginScreenState extends State<LoginScreen> {
           listener: (context, state) {
             if (state.googleSignInResource.hasError) {
               Fluttertoast.showToast(
-                msg: state.googleSignInResource.errorMessage,
+                msg: 'Google sign-in canceled.',
                 toastLength: Toast.LENGTH_LONG,
               );
             } else if (state.googleSignInResource.isSuccess) {

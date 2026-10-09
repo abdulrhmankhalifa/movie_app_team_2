@@ -1,4 +1,4 @@
-import '../../../../../core/common/utils/resource.dart';
+import '../../../../../core/common/utils/base_state.dart';
 
 class UpdateProfileState {
   late BaseState<void> updateProfileResource;

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:injectable/injectable.dart';
-import 'package:movies_app/core/common/utils/resource.dart';
+import 'package:movies_app/core/common/utils/base_state.dart';
 import 'package:movies_app/core/constants/app_constants.dart';
 import 'package:movies_app/features/authentication/domain/usecases/forget_password_usecase.dart';
 import 'package:movies_app/features/authentication/ui/forget_password/cubit/forget_password_state.dart';

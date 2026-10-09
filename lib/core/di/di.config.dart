@@ -59,7 +59,7 @@ import '../../features/movie_detials/domain/usecases/get_movie_details_usecase.d
     as _i108;
 import '../../features/movie_detials/domain/usecases/get_suggetions_movie_usecase.dart'
     as _i19;
-import '../../features/movie_detials/ui/cubit/cubit/movie_details_cubit.dart'
+import '../../features/movie_detials/ui/cubit/movie_details_cubit.dart'
     as _i136;
 import '../../features/movies/data/mapper/movie_mapper.dart' as _i133;
 import '../../features/movies/data/repository/home_repository/data_sources/remote_data_source/home_remote_data_source.dart'

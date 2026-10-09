@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:injectable/injectable.dart';
-import 'package:movies_app/core/common/utils/resource.dart';
+import 'package:movies_app/core/common/utils/base_state.dart';
 import 'package:movies_app/features/authentication/domain/usecases/login_usecase.dart';
 import 'package:movies_app/features/authentication/ui/login/cubit/login_state.dart';
 

@@ -8,7 +8,7 @@ import 'package:movies_app/features/authentication/domain/usecases/delete_accoun
 import 'package:movies_app/features/authentication/domain/usecases/update_profile_usecase.dart';
 import 'package:movies_app/features/authentication/ui/update_profile/cubit/update_profile_state.dart';
 
-import '../../../../../core/common/utils/resource.dart';
+import '../../../../../core/common/utils/base_state.dart';
 import '../../../../../core/constants/app_constants.dart';
 import '../../../../../core/theme/colors.dart';
 

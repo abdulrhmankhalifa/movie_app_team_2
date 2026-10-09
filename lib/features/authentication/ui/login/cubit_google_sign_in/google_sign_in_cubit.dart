@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:injectable/injectable.dart';
-import 'package:movies_app/core/common/utils/resource.dart';
+import 'package:movies_app/core/common/utils/base_state.dart';
 import 'package:movies_app/features/authentication/domain/usecases/google_sign_In_usecase.dart';
 import 'package:movies_app/features/authentication/ui/login/cubit_google_sign_in/google_sign_in_state.dart';
 
@@ -39,11 +39,9 @@ class GoogleSignInCubit extends Cubit<GoogleSignInState> {
         ),
       );
       Fluttertoast.showToast(
-        msg: e.toString(),
+        msg: AppConstants.loginFailed,
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
-        backgroundColor: AppColors.red,
-        textColor: AppColors.white,
         fontSize: 16,
       );
     }
