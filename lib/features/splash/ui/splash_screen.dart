@@ -36,20 +36,21 @@ class _SplashScreenState extends State<SplashScreen>
     _controller.forward();
 
     Future.delayed(const Duration(seconds: 3), () async {
-      if (mounted) {
-        if (FirebaseAuth.instance.currentUser != null) {
-          try {
-            UserModel.user =
-                (await FirebaseFirestoreAuthService.getUserFromFirestore(
-                  FirebaseAuth.instance.currentUser!.uid,
-                ))!;
-            Navigator.pushReplacement(context, AppRouter.main());
-          } catch (e) {
-            Navigator.pushReplacement(context, AppRouter.onboarding);
-          }
-        } else {
+      if (FirebaseAuth.instance.currentUser != null) {
+        try {
+          UserModel.user =
+              (await FirebaseFirestoreAuthService.getUserFromFirestore(
+                FirebaseAuth.instance.currentUser!.uid,
+              ))!;
+          if (!mounted) return;
+          Navigator.pushReplacement(context, AppRouter.main());
+        } catch (e) {
+          if (!mounted) return;
           Navigator.pushReplacement(context, AppRouter.onboarding);
         }
+      } else {
+        if (!mounted) return;
+        Navigator.pushReplacement(context, AppRouter.onboarding);
       }
     });
   }
